@@ -157,7 +157,7 @@ void main() {
     await tester.tap(find.text('Digitar endereço'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Rua Independência 100');
-    await tester.tap(find.text('Salvar'));
+    await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(repo.patches.last, {'start_address': 'Rua Independência 100'});
     expect(find.text('Rua Independência 100'), findsOneWidget);

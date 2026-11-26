@@ -76,7 +76,8 @@ async def current_user(
             prefs={},
         )
         session.add(user)
-        await session.flush()
+        # Grava já: outros serviços abrem sessões próprias e precisam enxergar o usuário.
+        await session.commit()
     elif email and user.email != email:
         user.email = email
     return user

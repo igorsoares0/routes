@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from app.config import get_settings
 from app.core.errors import DomainError
 from app.db import dispose
+from app.geocoding.router import router as geocode_router
 from app.jobs.router import router as jobs_router
 from app.routes.router import router as routes_router
 from app.services import build_services
@@ -39,6 +40,7 @@ app.include_router(users_router)
 app.include_router(routes_router)
 app.include_router(stops_router)
 app.include_router(jobs_router)
+app.include_router(geocode_router)
 
 
 def _error(status: int, code: str, message: str, details: dict) -> JSONResponse:

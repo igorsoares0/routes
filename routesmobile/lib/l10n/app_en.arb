@@ -226,5 +226,8 @@
   "deleteConfirm": "Delete forever",
   "deleteDone": "Account deleted.",
   "settingsVersion": "version {version}",
-  "exportSubject": "My Rotas data"
+  "exportSubject": "My Rotas data",
+  "suggestExact": "number confirmed",
+  "suggestApprox": "approximate number",
+  "suggestStreet": "pick it and type the number"
 }

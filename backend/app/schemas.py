@@ -142,9 +142,37 @@ class RouteSummaryOut(BaseModel):
 # --- Paradas ---
 
 
+class SuggestionPick(BaseModel):
+    """Sugestão escolhida no autocompletar: a parada entra já localizada, sem nova consulta."""
+
+    lon: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=-90, le=90)
+    label: str = Field(max_length=300)
+    district: str | None = Field(default=None, max_length=120)
+    source: Literal["cnefe", "here"]
+    number_status: Literal["exact", "approx"] | None = None
+
+
 class NewStop(BaseModel):
     raw_address: str = Field(min_length=1, max_length=500)
     notes: str | None = Field(default=None, max_length=1000)
+    pick: SuggestionPick | None = None
+
+
+class SuggestionOut(BaseModel):
+    label: str
+    district: str | None
+    city: str | None
+    location: LonLat | None
+    kind: Literal["street", "address"]
+    number_status: str | None
+    source: str
+    text: str
+
+
+class SuggestOut(BaseModel):
+    source: Literal["local", "here", "none", "limit"]
+    suggestions: list[SuggestionOut]
 
 
 class StopsCreate(BaseModel):

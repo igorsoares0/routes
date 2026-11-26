@@ -178,6 +178,8 @@ async def main() -> None:
                 f"[{i}/{len(codes)}] {code}: {n:,} endereços em {time.time() - t:.0f}s", flush=True
             )
         await conn.execute("ANALYZE addresses_br")
+        # Índice de ruas do autocompletar (migração 0004)
+        await conn.execute("REFRESH MATERIALIZED VIEW street_index")
         print(f"Total: {grand:,} endereços.")
     finally:
         await conn.close()

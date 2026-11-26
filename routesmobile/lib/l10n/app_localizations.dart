@@ -1461,6 +1461,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Meus dados do Rotas'**
   String get exportSubject;
+
+  /// No description provided for @suggestExact.
+  ///
+  /// In pt, this message translates to:
+  /// **'número confirmado'**
+  String get suggestExact;
+
+  /// No description provided for @suggestApprox.
+  ///
+  /// In pt, this message translates to:
+  /// **'número aproximado'**
+  String get suggestApprox;
+
+  /// No description provided for @suggestStreet.
+  ///
+  /// In pt, this message translates to:
+  /// **'escolha e digite o número'**
+  String get suggestStreet;
 }
 
 class _AppLocalizationsDelegate

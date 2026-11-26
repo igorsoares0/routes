@@ -9,6 +9,9 @@ import '../../../core/widgets/callout.dart';
 import '../../../core/widgets/info_chip.dart';
 import '../../../core/widgets/stop_list_tile.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/location/location_service.dart';
+import '../../address/data/suggest_repository.dart';
+import '../../address/presentation/address_field.dart';
 import '../../stops/presentation/stop_edit_sheet.dart';
 import '../domain/route_detail.dart';
 import 'route_controller.dart';
@@ -24,7 +27,7 @@ class RouteScreen extends ConsumerStatefulWidget {
 }
 
 class _RouteScreenState extends ConsumerState<RouteScreen> {
-  final _address = TextEditingController();
+  LonLat? _here; // posição do celular, para a cidade das sugestões
   final _locating = <String>[];
 
   RouteController get _controller =>
@@ -32,7 +35,6 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
 
   @override
   void dispose() {
-    _address.dispose();
     super.dispose();
   }
 
@@ -65,11 +67,23 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
         .showSnackBar(SnackBar(content: Text(apiErrorText(l, e))));
   }
 
-  Future<void> _submitAddress() async {
-    final text = _address.text.trim();
-    if (text.isEmpty) return;
-    _address.clear();
-    await _add([text]);
+  @override
+  void initState() {
+    super.initState();
+    ref.read(locationServiceProvider).lastKnown().then((p) {
+      if (mounted && p != null) setState(() => _here = p);
+    });
+  }
+
+  Future<void> _pick(AddressSuggestion s) async {
+    setState(() => _locating.add(s.label));
+    try {
+      await _controller.addPicked(s);
+    } catch (e) {
+      _error(e);
+    } finally {
+      if (mounted) setState(() => _locating.remove(s.label));
+    }
   }
 
   Future<void> _paste() async {
@@ -169,8 +183,9 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                 AsyncData(:final value) => _Body(
                   detail: value,
                   locating: _locating,
-                  address: _address,
-                  onSubmitAddress: _submitAddress,
+                  near: value.start ?? _here,
+                  onSubmitAddress: (text) => _add([text]),
+                  onPick: _pick,
                   onPaste: _paste,
                   onEdit: _edit,
                   onDelete: (s) =>
@@ -220,8 +235,9 @@ class _Body extends StatelessWidget {
   const _Body({
     required this.detail,
     required this.locating,
-    required this.address,
+    required this.near,
     required this.onSubmitAddress,
+    required this.onPick,
     required this.onPaste,
     required this.onEdit,
     required this.onDelete,
@@ -229,8 +245,9 @@ class _Body extends StatelessWidget {
 
   final RouteDetail detail;
   final List<String> locating;
-  final TextEditingController address;
-  final VoidCallback onSubmitAddress;
+  final LonLat? near;
+  final ValueChanged<String> onSubmitAddress;
+  final ValueChanged<AddressSuggestion> onPick;
   final VoidCallback onPaste;
   final void Function(Stop) onEdit;
   final void Function(Stop) onDelete;
@@ -247,21 +264,14 @@ class _Body extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-          child: TextField(
-            controller: address,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => onSubmitAddress(),
-            style: const TextStyle(fontSize: 16.5),
-            decoration: InputDecoration(
-              labelText: l.routeAddAddressLabel,
-              floatingLabelBehavior: FloatingLabelBehavior.never,
-              hintText: l.routeAddAddressHint,
+          child: AddressField(
+            near: near,
+            label: l.routeAddAddressLabel,
+            hint: l.routeAddAddressHint,
+            onPicked: onPick,
+            onSubmitted: onSubmitAddress,
+            inputDecoration: InputDecoration(
               prefixIcon: const Icon(Icons.search),
-              suffixIcon: IconButton(
-                tooltip: l.routeAddAddressLabel,
-                icon: Icon(Icons.add_circle, color: c.accentText),
-                onPressed: onSubmitAddress,
-              ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide(color: c.ink, width: 1.5),

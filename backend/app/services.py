@@ -10,8 +10,10 @@ from app.geocoding.budget import PgCallBudget
 from app.geocoding.cache import PgGeocodeCache
 from app.geocoding.local_cnefe import CnefeGeocoder
 from app.geocoding.providers.here import HereGeocoder
+from app.geocoding.providers.here_suggest import HereSuggester
 from app.geocoding.service import GeocodingService, ReviewPolicy
-from app.geocoding.types import Geocoder
+from app.geocoding.suggest import SuggestService
+from app.geocoding.types import Geocoder, Suggester
 from app.optimization.valhalla import ValhallaClient
 from app.optimization.vroom import VroomClient
 
@@ -21,12 +23,16 @@ class Services:
     settings: Settings
     geocoding: GeocodingService
     budget: PgCallBudget
+    suggest: SuggestService
     valhalla: ValhallaClient
     vroom: VroomClient
 
 
 def build_services(
-    cfg: Settings, client: httpx.AsyncClient, paid_geocoder: Geocoder | None = None
+    cfg: Settings,
+    client: httpx.AsyncClient,
+    paid_geocoder: Geocoder | None = None,
+    paid_suggester: Suggester | None = None,
 ) -> Services:
     sm = sessionmaker()
     budget = PgCallBudget(sm, cfg.here_max_calls_per_day)
@@ -38,10 +44,18 @@ def build_services(
         max_concurrency=cfg.here_max_concurrency,
         local=CnefeGeocoder(sm),
     )
+    suggest = SuggestService(
+        sm,
+        CnefeGeocoder(sm),
+        paid_suggester or HereSuggester(client, cfg.here_api_key, cfg.here_autosuggest_url),
+        budget,
+        cfg,
+    )
     return Services(
         settings=cfg,
         geocoding=geocoding,
         budget=budget,
+        suggest=suggest,
         valhalla=ValhallaClient(client, cfg.valhalla_url),
         vroom=VroomClient(client, cfg.vroom_url),
     )

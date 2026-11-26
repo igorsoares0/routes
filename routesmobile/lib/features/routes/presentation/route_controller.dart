@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../address/data/suggest_repository.dart';
 import '../data/route_repository.dart';
 import '../domain/route_detail.dart';
 import 'routes_controller.dart';
@@ -25,6 +26,14 @@ class RouteController extends AsyncNotifier<RouteDetail> {
   Future<AddSummary> addAddresses(List<String> addresses) async {
     try {
       return await _repo.addStops(routeId, addresses);
+    } finally {
+      await reload();
+    }
+  }
+
+  Future<void> addPicked(AddressSuggestion s) async {
+    try {
+      await _repo.addPicked(routeId, s);
     } finally {
       await reload();
     }

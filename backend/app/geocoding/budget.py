@@ -23,7 +23,7 @@ class PgCallBudget:
         async with self._sm() as s:
             return await _count_today(s)
 
-    async def reserve(self, country: str, n: int) -> None:
+    async def reserve(self, country: str, n: int, source: str = "here") -> None:
         if n <= 0:
             return
         async with self._sm() as s:
@@ -39,9 +39,9 @@ class PgCallBudget:
             await s.execute(
                 text(
                     """INSERT INTO geocode_log (country, source, paid_call)
-                       SELECT :country, 'here', true FROM generate_series(1, :n)"""
+                       SELECT :country, :source, true FROM generate_series(1, :n)"""
                 ),
-                {"country": country, "n": n},
+                {"country": country, "n": n, "source": source},
             )
             await s.commit()
 

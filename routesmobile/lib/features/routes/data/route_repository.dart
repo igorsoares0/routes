@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/api/api_error.dart';
+import '../../address/data/suggest_repository.dart';
 import '../domain/route_detail.dart';
 
 /// Rota completa e suas paradas (doc §14).
@@ -71,6 +72,17 @@ class RouteRepository {
       grouped: result['grouped'] as int,
     );
   }
+
+  /// Parada escolhida no autocompletar: entra já localizada (sem nova consulta paga).
+  Future<void> addPicked(String routeId, AddressSuggestion s) =>
+      _api.post<Map<String, dynamic>>(
+        '/v1/routes/$routeId/stops',
+        data: {
+          'stops': [
+            {'raw_address': s.text, 'pick': s.toPick()},
+          ],
+        },
+      );
 
   Future<Map<String, dynamic>> waitForJob(
     int jobId, {

@@ -824,4 +824,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportSubject => 'Mis datos de Rotas';
+
+  @override
+  String get suggestExact => 'número confirmado';
+
+  @override
+  String get suggestApprox => 'número aproximado';
+
+  @override
+  String get suggestStreet => 'elígela y escribe el número';
 }

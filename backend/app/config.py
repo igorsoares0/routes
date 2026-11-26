@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     here_max_concurrency: int = 5
     # Teto de consultas pagas à HERE por dia, somando todos os usuários.
     here_max_calls_per_day: int = 300
+    here_autosuggest_url: str = "https://autosuggest.search.hereapi.com/v1/autosuggest"
+    # Autocompletar (RF-11): a HERE só entra com texto deste tamanho e até este limite por
+    # usuário e dia. A base local (CNEFE) não tem limite. [calibrar]
+    suggest_paid_min_chars: int = 4
+    suggest_paid_per_user_day: int = 100
 
     valhalla_url: str = "http://localhost:8002"
     vroom_url: str = "http://localhost:3000"

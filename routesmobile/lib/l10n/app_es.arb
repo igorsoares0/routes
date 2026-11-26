@@ -226,5 +226,8 @@
   "deleteConfirm": "Eliminar para siempre",
   "deleteDone": "Cuenta eliminada.",
   "settingsVersion": "versión {version}",
-  "exportSubject": "Mis datos de Rotas"
+  "exportSubject": "Mis datos de Rotas",
+  "suggestExact": "número confirmado",
+  "suggestApprox": "número aproximado",
+  "suggestStreet": "elígela y escribe el número"
 }

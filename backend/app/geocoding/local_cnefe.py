@@ -81,14 +81,17 @@ class CnefeGeocoder:
         return None
 
     async def nearest_city(self, lon: float, lat: float, max_m: float = 20_000) -> City | None:
-        """Cidade do endereço do CNEFE mais próximo de um ponto (ex.: a partida da rota)."""
+        """Cidade da rua mais próxima de um ponto (ex.: a partida da rota).
+
+        Usa o índice de ruas (street_index, com índice espacial), não os milhões de endereços.
+        """
         async with self._sm() as s:
             row = await s.execute(
                 text(
                     """WITH p AS (SELECT ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography g)
-                       SELECT city_code FROM addresses_br, p
-                       WHERE ST_DWithin(location, p.g, :m)
-                       ORDER BY location <-> p.g
+                       SELECT city_code FROM street_index, p
+                       WHERE ST_DWithin(center, p.g, :m)
+                       ORDER BY center <-> p.g
                        LIMIT 1"""
                 ),
                 {"lon": lon, "lat": lat, "m": max_m},

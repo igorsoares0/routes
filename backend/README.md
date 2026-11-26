@@ -52,6 +52,7 @@ Configuração do Firebase: `FIREBASE_PROJECT_ID` no `.env` e a chave de serviç
 | GET / PATCH | `/v1/me` | Conta e preferências: idioma, unidade, app de navegação, tempo em cada parada (RF-02, RF-05) |
 | GET | `/v1/me/export` | Exportar dados em JSON (RF-04) |
 | DELETE | `/v1/me` | Excluir conta: apaga rotas e paradas, anonimiza o registro, remove do Firebase (RF-03) |
+| GET | `/v1/geocode/suggest?q=&lon=&lat=` | Autocompletar (RF-11): base local (CNEFE) primeiro; HERE só se não achar, com 4+ letras, até 100 por usuário/dia e dentro do teto diário |
 | GET / POST | `/v1/routes` | Listar / criar rota (partida por coordenada ou endereço; chegada: nenhuma, voltar, endereço) |
 | GET / PATCH / DELETE | `/v1/routes/{id}` | Ver (com paradas, trechos e não encaixadas) / editar / excluir |
 | POST | `/v1/routes/{id}/duplicate` | Duplicar (RF-10) |
@@ -110,6 +111,8 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 | `geocode_cache` | Colunas `label`, `district`, `result_type` | Mostrar e conferir sem nova consulta |
 | `stops.created_at` | Coluna nova (migração 0002) | Ordem estável das paradas antes de otimizar |
 | `stops.geocode_label`, `stops.district` | Colunas novas (migração 0003) | Mostrar "Rua X, 123 · Bairro" na lista, como nos mockups |
+| `street_index` (view materializada), `usage_daily.suggestions_paid` | Migrações 0004 e 0005 | Autocompletar rápido (44 mil ruas em vez de 2 milhões de endereços) e limite diário de sugestões pagas por usuário |
+| `pick` em `POST /stops` | Parada escolhida no autocompletar entra já localizada | Não pagar a HERE de novo pela mesma parada |
 | `app/models.py` | Um arquivo de modelos em vez de um por módulo | Evita importações circulares; o resto segue a estrutura do §10 |
 | Testes | Banco `rotas_test` no Postgres do compose, em vez de testcontainers | Menos memória nesta máquina |
 | País e fuso | Fixos (`BR`, `America/Sao_Paulo`) | Detecção pelo polígono do país (`country_boundaries`) fica para depois |

@@ -362,5 +362,8 @@
       }
     }
   },
-  "exportSubject": "Meus dados do Rotas"
+  "exportSubject": "Meus dados do Rotas",
+  "suggestExact": "número confirmado",
+  "suggestApprox": "número aproximado",
+  "suggestStreet": "escolha e digite o número"
 }

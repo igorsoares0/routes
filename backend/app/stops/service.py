@@ -19,7 +19,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.errors import InvalidState, NotFound, RouteTooLarge, ValidationError
+from app.geocoding.normalize import cache_key, normalize
 from app.geocoding.service import GeocodedStop, GeocodeUsage, GeoContext
+from app.geocoding.types import GeocodeResult
 from app.models import Route, Stop, User, point_wkt
 from app.schemas import AddSummary, LonLat, NewStop, StopOut, StopPatch
 from app.services import Services
@@ -110,7 +112,10 @@ async def add_stops(
     ensure_editable(route)
     ctx = await route_context(svc, route)
     usage = GeocodeUsage()
-    geocoded = await svc.geocoding.geocode_many([e.raw_address for e in entries], usage, ctx)
+    # Escolhidas no autocompletar já vêm localizadas; as outras passam pela cadeia (doc §12).
+    typed = [e.raw_address for e in entries if e.pick is None]
+    found = iter(await svc.geocoding.geocode_many(typed, usage, ctx) if typed else [])
+    geocoded = [_picked(e, ctx) if e.pick else next(found) for e in entries]
 
     existing = (
         (await session.execute(select(Stop).where(Stop.route_id == route.id))).scalars().all()
@@ -146,6 +151,31 @@ async def add_stops(
         stops=stops,
         summary=AddSummary(entries=len(entries), stops=len(stops), grouped=grouped),
         usage=usage,
+    )
+
+
+def _picked(entry: NewStop, ctx: GeoContext) -> GeocodedStop:
+    """Parada vinda de uma sugestão escolhida pelo motorista: não precisa de conferência."""
+    pick = entry.pick
+    assert pick is not None
+    norm = normalize(entry.raw_address, ctx.city_hint)
+    approx = pick.number_status == "approx"
+    return GeocodedStop(
+        input_index=0,
+        raw_address=entry.raw_address,
+        query=norm.query,
+        address_key=cache_key(norm.query),
+        complement=norm.complement,
+        result=GeocodeResult(
+            lon=pick.lon,
+            lat=pick.lat,
+            label=pick.label,
+            district=pick.district,
+            confidence=0.75 if approx else 0.95,
+            source=pick.source,
+            result_type="interpolated" if approx else "houseNumber",
+        ),
+        review_reasons=(),
     )
 
 

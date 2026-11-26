@@ -25,7 +25,7 @@ from alembic.config import Config  # noqa: E402
 
 from app.config import get_settings  # noqa: E402
 from app.db import dispose  # noqa: E402
-from app.geocoding.types import GeocodeResult  # noqa: E402
+from app.geocoding.types import GeocodeResult, Suggestion  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "fixtures" / "4399999_TESTOPOLIS.csv"
 BACKEND = Path(__file__).parent.parent
@@ -38,6 +38,8 @@ class FakeHere:
         self.answers: dict[str, GeocodeResult | None] = {}
         self.default: GeocodeResult | None = None
         self.calls: list[str] = []
+        self.suggestions: list[Suggestion] = []
+        self.suggest_calls: list[str] = []
 
     async def geocode(
         self, query: str, near: tuple[float, float] | None = None
@@ -47,6 +49,12 @@ class FakeHere:
             if needle.lower() in query.lower():
                 return result
         return self.default
+
+    async def suggest(
+        self, query: str, near: tuple[float, float], country3: str | None, lang: str, limit: int
+    ) -> list[Suggestion]:
+        self.suggest_calls.append(query)
+        return self.suggestions
 
 
 def _run_migrations() -> None:
@@ -71,6 +79,7 @@ async def database() -> None:
 
     conn = await asyncpg.connect(os.environ["DATABASE_URL"].replace("+asyncpg", ""))
     await load(conn, "4399999", FIXTURE)
+    await conn.execute("REFRESH MATERIALIZED VIEW street_index")
     await conn.close()
     yield
     await dispose()
@@ -95,7 +104,9 @@ async def svc(fake_here: FakeHere):  # type: ignore[no-untyped-def]
     from app.services import build_services
 
     async with httpx.AsyncClient() as client:
-        yield build_services(get_settings(), client, paid_geocoder=fake_here)
+        yield build_services(
+            get_settings(), client, paid_geocoder=fake_here, paid_suggester=fake_here
+        )
 
 
 @pytest.fixture

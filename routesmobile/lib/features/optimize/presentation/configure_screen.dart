@@ -9,6 +9,8 @@ import '../../../core/location/location_service.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../address/data/suggest_repository.dart';
+import '../../address/presentation/address_field.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/route_controller.dart';
@@ -48,27 +50,44 @@ class _ConfigureScreenState extends ConsumerState<ConfigureScreen> {
     }
   }
 
-  Future<String?> _askAddress(String title, String? current) {
+  /// Endereço com autocompletar (RF-11). Devolve a sugestão escolhida (já localizada) ou o
+  /// texto digitado.
+  Future<Object?> _askAddress(String title, String? current, LonLat? near) {
     final l = AppLocalizations.of(context);
-    final text = TextEditingController(text: current ?? '');
-    return showDialog<String>(
+    return showDialog<Object>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(title),
-        content: TextField(controller: text, autofocus: true),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: AddressField(
+              near: near,
+              initialText: current,
+              autofocus: true,
+              onPicked: (s) => Navigator.pop(context, s),
+              onSubmitted: (text) => Navigator.pop(context, text),
+            ),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(l.commonCancel),
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, text.text.trim()),
-            child: Text(l.commonSave),
-          ),
         ],
       ),
     );
   }
+
+  /// Corpo do PATCH para um lugar: coordenada da sugestão ou endereço a geocodificar.
+  Map<String, dynamic> _place(String field, Object answer) =>
+      answer is AddressSuggestion
+      ? {
+          field: {'lon': answer.location!.lon, 'lat': answer.location!.lat},
+          '${field}_address': answer.text,
+        }
+      : {'${field}_address': answer as String};
 
   Future<void> _pickStart(RouteDetail r) async {
     final l = AppLocalizations.of(context);
@@ -95,10 +114,12 @@ class _ConfigureScreenState extends ConsumerState<ConfigureScreen> {
     );
     if (choice == 'location') return _useLocation();
     if (choice != 'address' || !mounted) return;
-    final address = await _askAddress(l.configStartPrompt, r.startAddress);
-    if (address != null && address.isNotEmpty) {
-      await _save({'start_address': address});
-    }
+    final answer = await _askAddress(
+      l.configStartPrompt,
+      r.startAddress,
+      r.start,
+    );
+    if (answer != null && answer != '') await _save(_place('start', answer));
   }
 
   /// RF-16: partida pela localização atual. [auto] = tentativa silenciosa ao abrir a tela
@@ -149,9 +170,9 @@ class _ConfigureScreenState extends ConsumerState<ConfigureScreen> {
   Future<void> _setEnd(RouteDetail r, String mode) async {
     if (mode != 'address') return _save({'end_mode': mode});
     final l = AppLocalizations.of(context);
-    final address = await _askAddress(l.configEndPrompt, r.endAddress);
-    if (address != null && address.isNotEmpty) {
-      await _save({'end_mode': 'address', 'end_address': address});
+    final answer = await _askAddress(l.configEndPrompt, r.endAddress, r.start);
+    if (answer != null && answer != '') {
+      await _save({'end_mode': 'address', ..._place('end', answer)});
     }
   }
 

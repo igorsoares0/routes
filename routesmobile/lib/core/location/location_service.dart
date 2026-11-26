@@ -41,6 +41,17 @@ class LocationService {
     }
   }
 
+  /// Última posição conhecida, sem esperar o GPS (só com permissão já dada).
+  Future<LonLat?> lastKnown() async {
+    try {
+      if (await status() != LocationAccess.granted) return null;
+      final p = await Geolocator.getLastKnownPosition();
+      return p == null ? null : LonLat(lon: p.longitude, lat: p.latitude);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> openAppSettings() => Geolocator.openAppSettings();
 
   Future<void> openLocationSettings() => Geolocator.openLocationSettings();
