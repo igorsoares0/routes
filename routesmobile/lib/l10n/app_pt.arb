@@ -1,0 +1,299 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Rotas",
+  "commonBack": "Voltar",
+  "commonRemove": "Remover",
+  "commonRetry": "Tentar de novo",
+  "packagesCount": "{count, plural, =1{1 pacote} other{{count} pacotes}}",
+  "@packagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stopsCount": "{count, plural, =0{Nenhuma parada} =1{1 parada} other{{count} paradas}}",
+  "@stopsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stopLocating": "Localizando {address}…",
+  "@stopLocating": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "stopReviewHint": "Posição aproximada · conferir",
+  "devComponentsTitle": "Componentes",
+  "routesTitle": "Rotas",
+  "routesNew": "Nova rota",
+  "routesCreateFirst": "Criar primeira rota",
+  "routesEmptyTitle": "Nenhuma rota por aqui.",
+  "routesEmptyBody": "A primeira sai em menos de um minuto.",
+  "routesEmptyStep1Title": "Adicione os endereços",
+  "routesEmptyStep1Body": "Digite ou cole a lista do WhatsApp",
+  "routesEmptyStep2Title": "Confira os duvidosos",
+  "routesEmptyStep2Body": "Só os que o app não achou com certeza",
+  "routesEmptyStep3Title": "Otimize e saia",
+  "routesEmptyStep3Body": "A ordem e os horários ficam prontos",
+  "routesSectionAll": "Suas rotas",
+  "routeNotOptimized": "ainda não otimizada",
+  "routeDistanceKm": "{km} km",
+  "@routeDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "routeDefaultName": "Rota de {date}",
+  "@routeDefaultName": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "routeStatusDraft": "Rascunho",
+  "routeStatusOptimizing": "Otimizando",
+  "routeStatusOptimized": "Otimizada",
+  "routeStatusInProgress": "Em andamento",
+  "routeStatusDone": "Concluída",
+  "routeActionRename": "Renomear",
+  "routeActionDuplicate": "Duplicar",
+  "routeActionDelete": "Excluir",
+  "routeDeleteConfirmTitle": "Excluir “{name}”?",
+  "@routeDeleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routeDeleteConfirmBody": "A rota e as paradas somem do aparelho e do servidor.",
+  "routeRenameTitle": "Nome da rota",
+  "commonCancel": "Cancelar",
+  "commonSave": "Salvar",
+  "commonMoreActions": "Mais ações",
+  "errorNetwork": "Sem conexão com o servidor. Confira a internet e tente de novo.",
+  "errorGeneric": "Algo deu errado. Tente de novo.",
+  "routeAddAddressLabel": "Adicionar endereço",
+  "routeAddAddressHint": "Rua, número e bairro",
+  "routePasteList": "Colar lista",
+  "routeRename": "Renomear rota",
+  "routeStopsHeader": "Paradas",
+  "routeReviewTitle": "{count, plural, =1{1 endereço para conferir.} other{{count} endereços para conferir.}}",
+  "@routeReviewTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeReviewBody": "O pino pode estar fora da porta.",
+  "routeContinue": "{count, plural, =0{Adicione paradas} =1{Continuar com 1 parada} other{Continuar com {count} paradas}}",
+  "@routeContinue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeEmptyStops": "Nenhuma parada ainda. Digite um endereço acima ou cole a lista.",
+  "stopNotFound": "Não encontrado · conferir",
+  "pasteTitle": "Colar lista",
+  "pasteClear": "Limpar",
+  "pasteHelp": "Um endereço por linha. Pode colar do WhatsApp do jeito que veio.",
+  "pasteFieldLabel": "Lista de endereços",
+  "pasteHint": "Cole aqui os endereços, um por linha",
+  "pasteLines": "{count, plural, =0{Nenhuma linha} =1{1 linha} other{{count} linhas}}",
+  "@pasteLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteAdd": "{count, plural, =0{Adicionar} =1{Adicionar 1 endereço} other{Adicionar {count} endereços}}",
+  "@pasteAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteResult": "{lines} viraram {stops}.",
+  "@pasteResult": {
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      },
+      "stops": {
+        "type": "String"
+      }
+    }
+  },
+  "pasteResultGrouped": "{count, plural, =1{1 endereço repetido foi juntado.} other{{count} endereços repetidos foram juntados.}}",
+  "@pasteResultGrouped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stopEditTitle": "Editar parada",
+  "stopFieldAddress": "Endereço",
+  "stopFieldComplements": "Complementos (separe por vírgula)",
+  "stopFieldNotes": "Observação",
+  "stopFieldPackages": "Pacotes",
+  "stopFieldWindow": "Janela de horário",
+  "stopWindowFrom": "De",
+  "stopWindowTo": "Até",
+  "stopWindowNone": "Sem janela",
+  "stopFieldPriority": "Prioridade alta",
+  "stopPriorityHint": "Tenta encaixar esta parada mais cedo na rota.",
+  "stopUngroup": "{count, plural, other{Separar em {count} paradas}}",
+  "@stopUngroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stopDelete": "Excluir parada",
+  "commonLess": "Menos",
+  "commonMore": "Mais",
+  "errorRouteTooLarge": "Máximo de 250 paradas por rota.",
+  "errorInvalidState": "Esta rota não pode ser editada agora.",
+  "errorBudget": "Não deu para localizar agora. Tente mais tarde.",
+  "errorValidation": "Confira os dados e tente de novo.",
+  "routeReviewAction": "Revisar",
+  "reviewTitle": "Conferindo",
+  "reviewClose": "Fechar revisão",
+  "reviewDragHint": "Arraste o mapa até a porta",
+  "reviewTagApprox": "Posição aproximada",
+  "reviewTagNotFound": "Não encontrado",
+  "reviewWhyStreet": "Achamos a rua, mas não o número. Coloque o pino na porta certa e ele fica salvo para as próximas vezes.",
+  "reviewWhyAmbiguous": "Tem rua com este nome em mais de um bairro. Confira se é este o lugar.",
+  "reviewWhyNeighbor": "Usamos um número vizinho. Confira se o pino está na porta.",
+  "reviewWhyApprox": "A posição pode estar fora da porta. Coloque o pino no lugar certo e ele fica salvo para as próximas vezes.",
+  "reviewWhyNotFound": "Não achamos este endereço. Arraste o mapa até a porta, ou corrija o endereço.",
+  "reviewConfirm": "Está certo",
+  "reviewUseHere": "Usar esta posição",
+  "reviewEditAddress": "Editar endereço",
+  "reviewRemove": "Remover parada",
+  "reviewDone": "Tudo conferido.",
+  "configTitle": "Antes de sair",
+  "configStart": "PARTIDA",
+  "configStartNone": "Escolher partida",
+  "configStartPrompt": "Endereço de onde você sai",
+  "configEnd": "CHEGADA",
+  "configEndNone": "Sem chegada",
+  "configEndReturn": "Voltar ao início",
+  "configEndOther": "Outro lugar",
+  "configEndPrompt": "Endereço de chegada",
+  "configDeparture": "Saída",
+  "configDepartureHint": "Os horários previstos partem daqui",
+  "configNow": "Agora",
+  "configStops": "paradas",
+  "configPackages": "pacotes",
+  "configWindows": "com horário",
+  "configOptimize": "Otimizar rota",
+  "configNeedStart": "Escolha a partida para otimizar.",
+  "configPlaceNotFound": "Não achamos esse endereço. Confira e tente de novo.",
+  "optimizingOverline": "OTIMIZANDO",
+  "optimizingTitle": "{count, plural, =1{Achando a melhor ordem para 1 parada.} other{Achando a melhor ordem para {count} paradas.}}",
+  "@optimizingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "optimizingStepAddresses": "Endereços no mapa",
+  "optimizingStepTimes": "Tempo entre cada parada",
+  "optimizingStepWindows": "Encaixando janelas de horário…",
+  "optimizingHint": "Leva poucos segundos. Pode deixar o app aberto.",
+  "optimizingCancel": "Cancelar",
+  "optimizingDone": "Pronto · ver a rota",
+  "optimizingFailed": "Não deu para otimizar agora. Tente de novo em instantes.",
+  "optimizedTitle": "Rota otimizada",
+  "optimizedDistance": "distância",
+  "optimizedDuration": "duração",
+  "optimizedEnd": "término",
+  "optimizedSaved": "−{km} km",
+  "@optimizedSaved": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "optimizedOutTitle": "{count, plural, =1{1 parada ficou de fora.} other{{count} paradas ficaram de fora.}}",
+  "@optimizedOutTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "optimizedOutBody": "Veja o motivo e resolva.",
+  "optimizedOutAction": "Ver",
+  "optimizedStale": "A rota mudou depois de otimizar.",
+  "optimizedStaleBody": "Reotimize para atualizar a ordem e os horários.",
+  "optimizedReoptimize": "Reotimizar",
+  "optimizedReorder": "Reordenar à mão",
+  "optimizedEditStops": "Editar paradas",
+  "optimizedStart": "Iniciar rota",
+  "optimizedStartSoon": "Iniciar a rota (entregar, comprovante) chega na etapa 4.",
+  "optimizedFrom": "Partida",
+  "optimizedBackToStart": "Volta ao início",
+  "optimizedArrival": "Chegada",
+  "outTitle": "Fora da rota",
+  "outIntro": "{count, plural, =1{1 parada não coube. Resolva e reotimize.} other{{count} paradas não couberam. Resolva e reotimize.}}",
+  "@outIntro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outWindow": "Janela {window}, mas a rota passa por ali fora desse horário.",
+  "@outWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "outNoPin": "Ainda sem posição no mapa. Coloque o pino e ela entra na rota.",
+  "outUnreachable": "Não achamos caminho de carro até aqui. Confira o pino.",
+  "outChangeTime": "Mudar horário",
+  "outRemoveWindow": "Tirar a janela",
+  "outRemove": "Remover da rota",
+  "outPlacePin": "Colocar o pino",
+  "outContinue": "Seguir sem elas",
+  "reorderTitle": "Reordenar",
+  "reorderHint": "Arraste para mudar a ordem. Os horários são recalculados.",
+  "reorderSave": "Salvar ordem",
+  "permTitle": "Sua localização, só com o app aberto.",
+  "permBenefit1": "Partida da rota sem digitar nada",
+  "permBenefit2": "Você no mapa durante as entregas",
+  "permBenefit3": "Aviso quando chegar na parada",
+  "permPrivacy": "Sua posição não sai do celular. Ninguém acompanha você.",
+  "permAllow": "Permitir localização",
+  "permNotNow": "Agora não",
+  "permDeniedForever": "A localização está bloqueada para o Rotas. Libere nos ajustes do celular.",
+  "permServiceOff": "A localização do celular está desligada.",
+  "permOpenSettings": "Abrir ajustes",
+  "permNoFix": "Não deu para pegar sua posição agora. Tente de novo ou digite o endereço.",
+  "configUseLocation": "Usar minha localização",
+  "configTypeAddress": "Digitar endereço",
+  "configMyLocation": "Minha localização",
+  "configLocating": "Pegando sua posição…"
+}

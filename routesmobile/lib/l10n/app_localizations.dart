@@ -1,0 +1,1140 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+    Locale('pt'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rotas'**
+  String get appTitle;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get commonBack;
+
+  /// No description provided for @commonRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover'**
+  String get commonRemove;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get commonRetry;
+
+  /// No description provided for @packagesCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 pacote} other{{count} pacotes}}'**
+  String packagesCount(int count);
+
+  /// No description provided for @stopsCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhuma parada} =1{1 parada} other{{count} paradas}}'**
+  String stopsCount(int count);
+
+  /// No description provided for @stopLocating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Localizando {address}…'**
+  String stopLocating(String address);
+
+  /// No description provided for @stopReviewHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição aproximada · conferir'**
+  String get stopReviewHint;
+
+  /// No description provided for @devComponentsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Componentes'**
+  String get devComponentsTitle;
+
+  /// No description provided for @routesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rotas'**
+  String get routesTitle;
+
+  /// No description provided for @routesNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova rota'**
+  String get routesNew;
+
+  /// No description provided for @routesCreateFirst.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar primeira rota'**
+  String get routesCreateFirst;
+
+  /// No description provided for @routesEmptyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma rota por aqui.'**
+  String get routesEmptyTitle;
+
+  /// No description provided for @routesEmptyBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'A primeira sai em menos de um minuto.'**
+  String get routesEmptyBody;
+
+  /// No description provided for @routesEmptyStep1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione os endereços'**
+  String get routesEmptyStep1Title;
+
+  /// No description provided for @routesEmptyStep1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite ou cole a lista do WhatsApp'**
+  String get routesEmptyStep1Body;
+
+  /// No description provided for @routesEmptyStep2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira os duvidosos'**
+  String get routesEmptyStep2Title;
+
+  /// No description provided for @routesEmptyStep2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só os que o app não achou com certeza'**
+  String get routesEmptyStep2Body;
+
+  /// No description provided for @routesEmptyStep3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimize e saia'**
+  String get routesEmptyStep3Title;
+
+  /// No description provided for @routesEmptyStep3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'A ordem e os horários ficam prontos'**
+  String get routesEmptyStep3Body;
+
+  /// No description provided for @routesSectionAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas rotas'**
+  String get routesSectionAll;
+
+  /// No description provided for @routeNotOptimized.
+  ///
+  /// In pt, this message translates to:
+  /// **'ainda não otimizada'**
+  String get routeNotOptimized;
+
+  /// No description provided for @routeDistanceKm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{km} km'**
+  String routeDistanceKm(String km);
+
+  /// No description provided for @routeDefaultName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rota de {date}'**
+  String routeDefaultName(String date);
+
+  /// No description provided for @routeStatusDraft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rascunho'**
+  String get routeStatusDraft;
+
+  /// No description provided for @routeStatusOptimizing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimizando'**
+  String get routeStatusOptimizing;
+
+  /// No description provided for @routeStatusOptimized.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimizada'**
+  String get routeStatusOptimized;
+
+  /// No description provided for @routeStatusInProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em andamento'**
+  String get routeStatusInProgress;
+
+  /// No description provided for @routeStatusDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluída'**
+  String get routeStatusDone;
+
+  /// No description provided for @routeActionRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear'**
+  String get routeActionRename;
+
+  /// No description provided for @routeActionDuplicate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar'**
+  String get routeActionDuplicate;
+
+  /// No description provided for @routeActionDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get routeActionDelete;
+
+  /// No description provided for @routeDeleteConfirmTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir “{name}”?'**
+  String routeDeleteConfirmTitle(String name);
+
+  /// No description provided for @routeDeleteConfirmBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'A rota e as paradas somem do aparelho e do servidor.'**
+  String get routeDeleteConfirmBody;
+
+  /// No description provided for @routeRenameTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da rota'**
+  String get routeRenameTitle;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get commonCancel;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get commonSave;
+
+  /// No description provided for @commonMoreActions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais ações'**
+  String get commonMoreActions;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão com o servidor. Confira a internet e tente de novo.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado. Tente de novo.'**
+  String get errorGeneric;
+
+  /// No description provided for @routeAddAddressLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar endereço'**
+  String get routeAddAddressLabel;
+
+  /// No description provided for @routeAddAddressHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rua, número e bairro'**
+  String get routeAddAddressHint;
+
+  /// No description provided for @routePasteList.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colar lista'**
+  String get routePasteList;
+
+  /// No description provided for @routeRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear rota'**
+  String get routeRename;
+
+  /// No description provided for @routeStopsHeader.
+  ///
+  /// In pt, this message translates to:
+  /// **'Paradas'**
+  String get routeStopsHeader;
+
+  /// No description provided for @routeReviewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 endereço para conferir.} other{{count} endereços para conferir.}}'**
+  String routeReviewTitle(int count);
+
+  /// No description provided for @routeReviewBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O pino pode estar fora da porta.'**
+  String get routeReviewBody;
+
+  /// No description provided for @routeContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Adicione paradas} =1{Continuar com 1 parada} other{Continuar com {count} paradas}}'**
+  String routeContinue(int count);
+
+  /// No description provided for @routeEmptyStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma parada ainda. Digite um endereço acima ou cole a lista.'**
+  String get routeEmptyStops;
+
+  /// No description provided for @stopNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não encontrado · conferir'**
+  String get stopNotFound;
+
+  /// No description provided for @pasteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colar lista'**
+  String get pasteTitle;
+
+  /// No description provided for @pasteClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get pasteClear;
+
+  /// No description provided for @pasteHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um endereço por linha. Pode colar do WhatsApp do jeito que veio.'**
+  String get pasteHelp;
+
+  /// No description provided for @pasteFieldLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de endereços'**
+  String get pasteFieldLabel;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cole aqui os endereços, um por linha'**
+  String get pasteHint;
+
+  /// No description provided for @pasteLines.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhuma linha} =1{1 linha} other{{count} linhas}}'**
+  String pasteLines(int count);
+
+  /// No description provided for @pasteAdd.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Adicionar} =1{Adicionar 1 endereço} other{Adicionar {count} endereços}}'**
+  String pasteAdd(int count);
+
+  /// No description provided for @pasteResult.
+  ///
+  /// In pt, this message translates to:
+  /// **'{lines} viraram {stops}.'**
+  String pasteResult(String lines, String stops);
+
+  /// No description provided for @pasteResultGrouped.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 endereço repetido foi juntado.} other{{count} endereços repetidos foram juntados.}}'**
+  String pasteResultGrouped(int count);
+
+  /// No description provided for @stopEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar parada'**
+  String get stopEditTitle;
+
+  /// No description provided for @stopFieldAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço'**
+  String get stopFieldAddress;
+
+  /// No description provided for @stopFieldComplements.
+  ///
+  /// In pt, this message translates to:
+  /// **'Complementos (separe por vírgula)'**
+  String get stopFieldComplements;
+
+  /// No description provided for @stopFieldNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Observação'**
+  String get stopFieldNotes;
+
+  /// No description provided for @stopFieldPackages.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacotes'**
+  String get stopFieldPackages;
+
+  /// No description provided for @stopFieldWindow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Janela de horário'**
+  String get stopFieldWindow;
+
+  /// No description provided for @stopWindowFrom.
+  ///
+  /// In pt, this message translates to:
+  /// **'De'**
+  String get stopWindowFrom;
+
+  /// No description provided for @stopWindowTo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Até'**
+  String get stopWindowTo;
+
+  /// No description provided for @stopWindowNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem janela'**
+  String get stopWindowNone;
+
+  /// No description provided for @stopFieldPriority.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prioridade alta'**
+  String get stopFieldPriority;
+
+  /// No description provided for @stopPriorityHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tenta encaixar esta parada mais cedo na rota.'**
+  String get stopPriorityHint;
+
+  /// No description provided for @stopUngroup.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{Separar em {count} paradas}}'**
+  String stopUngroup(int count);
+
+  /// No description provided for @stopDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir parada'**
+  String get stopDelete;
+
+  /// No description provided for @commonLess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos'**
+  String get commonLess;
+
+  /// No description provided for @commonMore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais'**
+  String get commonMore;
+
+  /// No description provided for @errorRouteTooLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Máximo de 250 paradas por rota.'**
+  String get errorRouteTooLarge;
+
+  /// No description provided for @errorInvalidState.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta rota não pode ser editada agora.'**
+  String get errorInvalidState;
+
+  /// No description provided for @errorBudget.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para localizar agora. Tente mais tarde.'**
+  String get errorBudget;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira os dados e tente de novo.'**
+  String get errorValidation;
+
+  /// No description provided for @routeReviewAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisar'**
+  String get routeReviewAction;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferindo'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar revisão'**
+  String get reviewClose;
+
+  /// No description provided for @reviewDragHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste o mapa até a porta'**
+  String get reviewDragHint;
+
+  /// No description provided for @reviewTagApprox.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição aproximada'**
+  String get reviewTagApprox;
+
+  /// No description provided for @reviewTagNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não encontrado'**
+  String get reviewTagNotFound;
+
+  /// No description provided for @reviewWhyStreet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Achamos a rua, mas não o número. Coloque o pino na porta certa e ele fica salvo para as próximas vezes.'**
+  String get reviewWhyStreet;
+
+  /// No description provided for @reviewWhyAmbiguous.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem rua com este nome em mais de um bairro. Confira se é este o lugar.'**
+  String get reviewWhyAmbiguous;
+
+  /// No description provided for @reviewWhyNeighbor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usamos um número vizinho. Confira se o pino está na porta.'**
+  String get reviewWhyNeighbor;
+
+  /// No description provided for @reviewWhyApprox.
+  ///
+  /// In pt, this message translates to:
+  /// **'A posição pode estar fora da porta. Coloque o pino no lugar certo e ele fica salvo para as próximas vezes.'**
+  String get reviewWhyApprox;
+
+  /// No description provided for @reviewWhyNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achamos este endereço. Arraste o mapa até a porta, ou corrija o endereço.'**
+  String get reviewWhyNotFound;
+
+  /// No description provided for @reviewConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Está certo'**
+  String get reviewConfirm;
+
+  /// No description provided for @reviewUseHere.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar esta posição'**
+  String get reviewUseHere;
+
+  /// No description provided for @reviewEditAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar endereço'**
+  String get reviewEditAddress;
+
+  /// No description provided for @reviewRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover parada'**
+  String get reviewRemove;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo conferido.'**
+  String get reviewDone;
+
+  /// No description provided for @configTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes de sair'**
+  String get configTitle;
+
+  /// No description provided for @configStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'PARTIDA'**
+  String get configStart;
+
+  /// No description provided for @configStartNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher partida'**
+  String get configStartNone;
+
+  /// No description provided for @configStartPrompt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço de onde você sai'**
+  String get configStartPrompt;
+
+  /// No description provided for @configEnd.
+  ///
+  /// In pt, this message translates to:
+  /// **'CHEGADA'**
+  String get configEnd;
+
+  /// No description provided for @configEndNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem chegada'**
+  String get configEndNone;
+
+  /// No description provided for @configEndReturn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar ao início'**
+  String get configEndReturn;
+
+  /// No description provided for @configEndOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro lugar'**
+  String get configEndOther;
+
+  /// No description provided for @configEndPrompt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço de chegada'**
+  String get configEndPrompt;
+
+  /// No description provided for @configDeparture.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída'**
+  String get configDeparture;
+
+  /// No description provided for @configDepartureHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os horários previstos partem daqui'**
+  String get configDepartureHint;
+
+  /// No description provided for @configNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora'**
+  String get configNow;
+
+  /// No description provided for @configStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'paradas'**
+  String get configStops;
+
+  /// No description provided for @configPackages.
+  ///
+  /// In pt, this message translates to:
+  /// **'pacotes'**
+  String get configPackages;
+
+  /// No description provided for @configWindows.
+  ///
+  /// In pt, this message translates to:
+  /// **'com horário'**
+  String get configWindows;
+
+  /// No description provided for @configOptimize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimizar rota'**
+  String get configOptimize;
+
+  /// No description provided for @configNeedStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha a partida para otimizar.'**
+  String get configNeedStart;
+
+  /// No description provided for @configPlaceNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achamos esse endereço. Confira e tente de novo.'**
+  String get configPlaceNotFound;
+
+  /// No description provided for @optimizingOverline.
+  ///
+  /// In pt, this message translates to:
+  /// **'OTIMIZANDO'**
+  String get optimizingOverline;
+
+  /// No description provided for @optimizingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Achando a melhor ordem para 1 parada.} other{Achando a melhor ordem para {count} paradas.}}'**
+  String optimizingTitle(int count);
+
+  /// No description provided for @optimizingStepAddresses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereços no mapa'**
+  String get optimizingStepAddresses;
+
+  /// No description provided for @optimizingStepTimes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo entre cada parada'**
+  String get optimizingStepTimes;
+
+  /// No description provided for @optimizingStepWindows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encaixando janelas de horário…'**
+  String get optimizingStepWindows;
+
+  /// No description provided for @optimizingHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leva poucos segundos. Pode deixar o app aberto.'**
+  String get optimizingHint;
+
+  /// No description provided for @optimizingCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get optimizingCancel;
+
+  /// No description provided for @optimizingDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto · ver a rota'**
+  String get optimizingDone;
+
+  /// No description provided for @optimizingFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para otimizar agora. Tente de novo em instantes.'**
+  String get optimizingFailed;
+
+  /// No description provided for @optimizedTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rota otimizada'**
+  String get optimizedTitle;
+
+  /// No description provided for @optimizedDistance.
+  ///
+  /// In pt, this message translates to:
+  /// **'distância'**
+  String get optimizedDistance;
+
+  /// No description provided for @optimizedDuration.
+  ///
+  /// In pt, this message translates to:
+  /// **'duração'**
+  String get optimizedDuration;
+
+  /// No description provided for @optimizedEnd.
+  ///
+  /// In pt, this message translates to:
+  /// **'término'**
+  String get optimizedEnd;
+
+  /// No description provided for @optimizedSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'−{km} km'**
+  String optimizedSaved(String km);
+
+  /// No description provided for @optimizedOutTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 parada ficou de fora.} other{{count} paradas ficaram de fora.}}'**
+  String optimizedOutTitle(int count);
+
+  /// No description provided for @optimizedOutBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja o motivo e resolva.'**
+  String get optimizedOutBody;
+
+  /// No description provided for @optimizedOutAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver'**
+  String get optimizedOutAction;
+
+  /// No description provided for @optimizedStale.
+  ///
+  /// In pt, this message translates to:
+  /// **'A rota mudou depois de otimizar.'**
+  String get optimizedStale;
+
+  /// No description provided for @optimizedStaleBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reotimize para atualizar a ordem e os horários.'**
+  String get optimizedStaleBody;
+
+  /// No description provided for @optimizedReoptimize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reotimizar'**
+  String get optimizedReoptimize;
+
+  /// No description provided for @optimizedReorder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reordenar à mão'**
+  String get optimizedReorder;
+
+  /// No description provided for @optimizedEditStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar paradas'**
+  String get optimizedEditStops;
+
+  /// No description provided for @optimizedStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciar rota'**
+  String get optimizedStart;
+
+  /// No description provided for @optimizedStartSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciar a rota (entregar, comprovante) chega na etapa 4.'**
+  String get optimizedStartSoon;
+
+  /// No description provided for @optimizedFrom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Partida'**
+  String get optimizedFrom;
+
+  /// No description provided for @optimizedBackToStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volta ao início'**
+  String get optimizedBackToStart;
+
+  /// No description provided for @optimizedArrival.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chegada'**
+  String get optimizedArrival;
+
+  /// No description provided for @outTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da rota'**
+  String get outTitle;
+
+  /// No description provided for @outIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 parada não coube. Resolva e reotimize.} other{{count} paradas não couberam. Resolva e reotimize.}}'**
+  String outIntro(int count);
+
+  /// No description provided for @outWindow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Janela {window}, mas a rota passa por ali fora desse horário.'**
+  String outWindow(String window);
+
+  /// No description provided for @outNoPin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda sem posição no mapa. Coloque o pino e ela entra na rota.'**
+  String get outNoPin;
+
+  /// No description provided for @outUnreachable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achamos caminho de carro até aqui. Confira o pino.'**
+  String get outUnreachable;
+
+  /// No description provided for @outChangeTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar horário'**
+  String get outChangeTime;
+
+  /// No description provided for @outRemoveWindow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar a janela'**
+  String get outRemoveWindow;
+
+  /// No description provided for @outRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover da rota'**
+  String get outRemove;
+
+  /// No description provided for @outPlacePin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colocar o pino'**
+  String get outPlacePin;
+
+  /// No description provided for @outContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seguir sem elas'**
+  String get outContinue;
+
+  /// No description provided for @reorderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reordenar'**
+  String get reorderTitle;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste para mudar a ordem. Os horários são recalculados.'**
+  String get reorderHint;
+
+  /// No description provided for @reorderSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar ordem'**
+  String get reorderSave;
+
+  /// No description provided for @permTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua localização, só com o app aberto.'**
+  String get permTitle;
+
+  /// No description provided for @permBenefit1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Partida da rota sem digitar nada'**
+  String get permBenefit1;
+
+  /// No description provided for @permBenefit2.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você no mapa durante as entregas'**
+  String get permBenefit2;
+
+  /// No description provided for @permBenefit3.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aviso quando chegar na parada'**
+  String get permBenefit3;
+
+  /// No description provided for @permPrivacy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua posição não sai do celular. Ninguém acompanha você.'**
+  String get permPrivacy;
+
+  /// No description provided for @permAllow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir localização'**
+  String get permAllow;
+
+  /// No description provided for @permNotNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get permNotNow;
+
+  /// No description provided for @permDeniedForever.
+  ///
+  /// In pt, this message translates to:
+  /// **'A localização está bloqueada para o Rotas. Libere nos ajustes do celular.'**
+  String get permDeniedForever;
+
+  /// No description provided for @permServiceOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'A localização do celular está desligada.'**
+  String get permServiceOff;
+
+  /// No description provided for @permOpenSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ajustes'**
+  String get permOpenSettings;
+
+  /// No description provided for @permNoFix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para pegar sua posição agora. Tente de novo ou digite o endereço.'**
+  String get permNoFix;
+
+  /// No description provided for @configUseLocation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar minha localização'**
+  String get configUseLocation;
+
+  /// No description provided for @configTypeAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digitar endereço'**
+  String get configTypeAddress;
+
+  /// No description provided for @configMyLocation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Minha localização'**
+  String get configMyLocation;
+
+  /// No description provided for @configLocating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pegando sua posição…'**
+  String get configLocating;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

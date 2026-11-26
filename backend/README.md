@@ -1,0 +1,114 @@
+# Rotas — backend
+
+API do app Rotas (FastAPI + Postgres/PostGIS), conforme o documento de projeto (§7 a §14).
+Etapa 1 concluída: banco, rotas, paradas, geocodificação CNEFE + HERE, otimização em segundo plano.
+
+## Como rodar
+
+Pré-requisitos: Docker e [uv](https://docs.astral.sh/uv/). Dados pesados ficam em `~/rotas-data` (fora do projeto).
+
+```bash
+cd backend
+
+# 1. Mapa da região (uma vez): Sul do Brasil recortado em São Leopoldo + Grande POA
+./scripts/prepare_osm.sh
+
+# 2. Banco, Valhalla e VROOM
+docker compose up -d
+./scripts/tune_valhalla.sh            # uma vez, depois do primeiro start do Valhalla
+
+# 3. Configuração: copie e preencha a chave da HERE
+cp .env.example .env
+
+# 4. Tabelas e base de endereços (uma vez)
+uv sync
+PYTHONPATH=. uv run alembic upgrade head
+PYTHONPATH=. uv run python scripts/load_cnefe.py --region grande-poa   # 31 cidades, ~2 mi endereços, ~2 min
+
+# 5. API e worker (dois terminais)
+PYTHONPATH=. uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+PYTHONPATH=. uv run python -m app.worker
+```
+
+O Postgres usa a porta **5440** (5432–5435 já são usadas por outros projetos nesta máquina) e no máximo 512 MB de memória.
+
+Os containers **não ligam sozinhos** com o Docker (economia de memória). Para ligar e desligar:
+
+```bash
+docker compose up -d     # liga banco, Valhalla e VROOM (~800 MB)
+docker compose stop      # desliga e libera a memória; os dados ficam
+```
+
+O worker reconecta sozinho se o banco reiniciar.
+
+## API v1 (doc §14)
+
+Login provisório: todas as chamadas são do usuário de teste `dev` (o cabeçalho `X-Dev-User` troca o usuário, útil em testes). O Firebase entra na etapa 3.
+
+| Método | Endpoint | O que faz |
+| --- | --- | --- |
+| GET / POST | `/v1/routes` | Listar / criar rota (partida por coordenada ou endereço; chegada: nenhuma, voltar, endereço) |
+| GET / PATCH / DELETE | `/v1/routes/{id}` | Ver (com paradas, trechos e não encaixadas) / editar / excluir |
+| POST | `/v1/routes/{id}/duplicate` | Duplicar (RF-10) |
+| POST | `/v1/routes/{id}/stops` | Colar paradas. Até 50: na hora (200). Acima: job (202). Agrupa endereços repetidos (RF-18) |
+| PATCH / DELETE | `/v1/stops/{id}` | Editar (endereço, complementos, janela, tempo de serviço, prioridade, pacotes, mover pino) / excluir |
+| POST | `/v1/stops/{id}/ungroup` | Separar parada agrupada (RF-18) |
+| PUT | `/v1/routes/{id}/order` | Reordenar à mão, sem reotimizar (RF-34) |
+| POST | `/v1/routes/{id}/optimize` | Otimizar (`full` ou `remaining` a partir de `from`); responde 202 com o job |
+| GET | `/v1/jobs/{id}` · POST `/v1/jobs/{id}/cancel` | Acompanhar / cancelar job |
+
+Erros no formato `{"error": {"code", "message", "details"}}`, com os códigos do catálogo do doc.
+
+## Geocodificação (doc §12)
+
+Cadeia: **CNEFE (grátis) → cache → HERE (paga) → conferência**.
+
+- CNEFE: número exato, interpolação, vizinho, rua; ruas homônimas desempatadas pelo bairro.
+- HERE só entra quando o CNEFE não tem confiança ≥ 0,7. Resultados ficam 30 dias no cache (inclusive "não encontrado").
+- Bairro digitado diferente do encontrado → conferência (`district_mismatch`).
+- Pino movido pelo usuário vira referência permanente (RF-22).
+- Teto diário de consultas pagas (`HERE_MAX_CALLS_PER_DAY`), contado em `geocode_log`. Se não couber, nada é chamado.
+
+## Testes
+
+```bash
+PYTHONPATH=. uv run pytest -m "not slow"   # banco de teste rotas_test, HERE falsa
+PYTHONPATH=. uv run pytest                 # inclui otimização com Valhalla e VROOM reais
+uv run ruff check . && uv run ruff format --check .
+```
+
+Os testes recriam o banco `rotas_test` a cada execução e nunca usam a chave da HERE.
+
+## Medição de geocodificação
+
+```bash
+# simulação (mostra quantas consultas pagas gastaria) e depois --run
+PYTHONPATH=. uv run python scripts/eval_geocoding.py ~/rotas-data/eval/macapa.csv \
+    --center=-51.07,0.04 --city-hint "Macapá - AP" --chain here
+```
+
+Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
+
+| | São Leopoldo | Macapá |
+| --- | --- | --- |
+| Na porta (≤ 50 m) | 86% | 70% |
+| Errado sem aviso, sem a regra do bairro | 4% | 12% |
+| Errado sem aviso, com a regra do bairro | 4% | 4% |
+| Marcados para conferir, com a regra | 14% | 38% |
+
+## Diferenças em relação ao documento (registradas como ADRs 015 a 020, doc v1.4)
+
+| Onde | Diferença | Motivo |
+| --- | --- | --- |
+| `addresses.street_type` | Tipo do logradouro em coluna própria | Achar "Passagem Paraíba" quando a base tem "Avenida Paraíba" |
+| `geocode_cache.location` | Aceita NULL | Guardar "não encontrado" e não pagar de novo |
+| `geocode_cache` | Colunas `label`, `district`, `result_type` | Mostrar e conferir sem nova consulta |
+| `stops.created_at` | Coluna nova (migração 0002) | Ordem estável das paradas antes de otimizar |
+| `stops.geocode_label`, `stops.district` | Colunas novas (migração 0003) | Mostrar "Rua X, 123 · Bairro" na lista, como nos mockups |
+| `app/models.py` | Um arquivo de modelos em vez de um por módulo | Evita importações circulares; o resto segue a estrutura do §10 |
+| Testes | Banco `rotas_test` no Postgres do compose, em vez de testcontainers | Menos memória nesta máquina |
+| País e fuso | Fixos (`BR`, `America/Sao_Paulo`) | Detecção pelo polígono do país (`country_boundaries`) fica para depois |
+
+## Fora da etapa 1
+
+Login real (etapa 3), execução da rota e comprovante (etapa 4), assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.

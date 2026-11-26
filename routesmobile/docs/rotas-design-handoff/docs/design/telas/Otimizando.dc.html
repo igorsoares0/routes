@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Otimizando</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC}
+a{color:#B83607}a:hover{color:#8F2A03}
+button,input,textarea{font-family:inherit}
+@keyframes rt-draw{0%{stroke-dashoffset:760}70%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes rt-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.rt-draw{stroke-dasharray:760;animation:rt-draw 2.4s ease-in-out infinite}
+.rt-pulse{animation:rt-pulse 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.rt-draw,.rt-pulse{animation:none;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EC; color: #16140F; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column; padding: 0 24px 24px">
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center">
+    <svg width="320" height="320" viewBox="0 0 320 320" aria-hidden="true">
+      <g stroke="#E6E0D4" stroke-width="1.5"><path d="M0 60H320M0 140H320M0 220H320M0 300H320M50 0V320M130 0V320M210 0V320M290 0V320"></path></g>
+      <path d="M40 280 L95 240 L70 170 L150 140 L205 195 L270 165 L285 85 L200 45 L120 60" fill="none" stroke="#DDD7CB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path class="rt-draw" d="M40 280 L95 240 L70 170 L150 140 L205 195 L270 165 L285 85 L200 45 L120 60" fill="none" stroke="#F04A0C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <circle cx="40" cy="280" r="9" fill="#F5F2EC" stroke="#16140F" stroke-width="4"></circle>
+      <g fill="#16140F" stroke="#F5F2EC" stroke-width="3">
+        <rect x="85" y="230" width="20" height="20" rx="6"></rect><rect x="60" y="160" width="20" height="20" rx="6"></rect><rect x="140" y="130" width="20" height="20" rx="6"></rect><rect x="195" y="185" width="20" height="20" rx="6"></rect><rect x="260" y="155" width="20" height="20" rx="6"></rect><rect x="275" y="75" width="20" height="20" rx="6"></rect><rect x="190" y="35" width="20" height="20" rx="6"></rect><rect x="110" y="50" width="20" height="20" rx="6"></rect>
+      </g>
+    </svg>
+  </div>
+
+  <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #B83607">OTIMIZANDO</div>
+  <h1 style="margin: 6px 0 0; font-size: 32px; line-height: 1.08; font-weight: 650; letter-spacing: -0.035em">Achando a melhor ordem para 12 paradas.</h1>
+
+  <ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px">
+    <li style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 24px; height: 24px; border-radius: 12px; background: #16140F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+      Endereços no mapa
+    </li>
+    <li style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 24px; height: 24px; border-radius: 12px; background: #16140F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+      Tempo entre cada parada
+    </li>
+    <li style="display: flex; align-items: center; gap: 12px; font-weight: 600">
+      <span class="rt-pulse" style="width: 24px; height: 24px; border-radius: 12px; border: 3px solid #F04A0C; box-sizing: border-box"></span>
+      Encaixando janelas de horário…
+    </li>
+  </ul>
+
+  <div style="flex: 0.35"></div>
+  <p style="margin: 0 0 10px; text-align: center; font-size: 13px; color: #6E685D">Leva poucos segundos. Pode deixar o app aberto.</p>
+  <sc-if value="{{ working }}" hint-placeholder-val="{{ true }}">
+    <a href="Configurar.dc.html" style="height: 56px; border-radius: 16px; border: 1.5px solid #DDD7CB; box-sizing: border-box; background: #FFFFFF; color: #16140F; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 600">Cancelar</a>
+  </sc-if>
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <a href="RotaOtimizada.dc.html" style="height: 56px; border-radius: 16px; background: #F04A0C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 650">Pronto · ver a rota</a>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._t = setTimeout(() => this.setState({ done: true }), 3000);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+  }
+  renderVals() {
+    const done = !!(this.state && this.state.done);
+    return { done: done, working: !done };
+  }
+}
+</script>
+</body>
+</html>

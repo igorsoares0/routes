@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Comprovante</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC}
+a{color:#B83607}a:hover{color:#8F2A03}
+button,input,textarea{font-family:inherit}
+textarea::placeholder{color:#7A7468}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EC; color: #16140F; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="padding: 14px 12px 0; display: flex; align-items: center; gap: 8px">
+    <a href="Execucao.dc.html" aria-label="Fechar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #16140F">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <span style="width: 34px; height: 34px; border-radius: 10px; background: #F04A0C; color: #FFFFFF; font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">14</span>
+    <div style="min-width: 0"><div style="font-size: 16px; font-weight: 650">R. Joaquim Floriano, 466</div><div style="font-size: 13px; color: #6E685D">Apto 52 · 3 pacotes</div></div>
+  </div>
+
+  <div style="margin: 16px 16px 0; padding: 4px; border-radius: 16px; background: #E8E3D9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ setOk }}" style="height: 50px; border: 0; border-radius: 12px; background: #16140F; color: #FFFFFF; font-size: 16px; font-weight: 650">Entregue</button>
+    </sc-if>
+    <sc-if value="{{ isFail }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ setOk }}" style="height: 50px; border: 0; border-radius: 12px; background: transparent; color: #4A463E; font-size: 16px; font-weight: 600">Entregue</button>
+    </sc-if>
+    <sc-if value="{{ isFail }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ setFail }}" style="height: 50px; border: 0; border-radius: 12px; background: #16140F; color: #FFFFFF; font-size: 16px; font-weight: 650">Não entregue</button>
+    </sc-if>
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ setFail }}" style="height: 50px; border: 0; border-radius: 12px; background: transparent; color: #4A463E; font-size: 16px; font-weight: 600">Não entregue</button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 12px">
+      <button type="button" style="height: 260px; border-radius: 20px; border: 2px dashed #C9C2B5; background: #FFFFFF; color: #16140F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+        <span style="width: 64px; height: 64px; border-radius: 32px; background: #FFE9DF; color: #B83607; display: flex; align-items: center; justify-content: center">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+        </span>
+        <span style="font-size: 17px; font-weight: 650">Tirar foto</span>
+        <span style="font-size: 13.5px; color: #6E685D">Opcional · porta, pacote ou quem recebeu</span>
+      </button>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 600; color: #6E685D">Observação</span>
+        <textarea rows="3" placeholder="Ex.: deixado com o porteiro Jorge" style="border-radius: 14px; border: 1px solid #E0DACF; background: #FFFFFF; padding: 12px 14px; font-size: 16px; color: #16140F; resize: none"></textarea>
+      </label>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFail }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 8px">
+      <div style="padding: 0 4px 2px; font-size: 18px; font-weight: 650">O que aconteceu?</div>
+      <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4">
+        <sc-if value="{{ r.selected }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ r.pick }}" style="height: 56px; padding: 0 16px; border-radius: 14px; border: 2px solid #16140F; background: #FFFFFF; color: #16140F; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 650; text-align: left">
+            <span style="width: 22px; height: 22px; border-radius: 11px; border: 7px solid #16140F; box-sizing: border-box"></span>{{ r.label }}
+          </button>
+        </sc-if>
+        <sc-if value="{{ r.notSelected }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ r.pick }}" style="height: 56px; padding: 0 16px; border-radius: 14px; border: 1px solid #E0DACF; background: #FFFFFF; color: #16140F; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; text-align: left">
+            <span style="width: 22px; height: 22px; border-radius: 11px; border: 2px solid #A39C90; box-sizing: border-box"></span>{{ r.label }}
+          </button>
+        </sc-if>
+      </sc-for>
+      <div style="margin-top: 6px; display: flex; gap: 8px">
+        <button type="button" aria-label="Adicionar foto" style="width: 76px; height: 76px; border-radius: 14px; border: 2px dashed #C9C2B5; background: #FFFFFF; color: #4A463E; display: flex; align-items: center; justify-content: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+        </button>
+        <label style="flex: 1; display: flex">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Observação</span>
+          <textarea rows="2" placeholder="Observação (opcional)" style="flex: 1; border-radius: 14px; border: 1px solid #E0DACF; background: #FFFFFF; padding: 12px 14px; font-size: 15.5px; color: #16140F; resize: none"></textarea>
+        </label>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1"></div>
+  <div style="padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+      <a href="Execucao.dc.html" style="height: 62px; border-radius: 18px; background: #F04A0C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 650">Confirmar e ir para a 15</a>
+    </sc-if>
+    <sc-if value="{{ isFail }}" hint-placeholder-val="{{ true }}">
+      <a href="Execucao.dc.html" style="height: 62px; border-radius: 18px; background: #16140F; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 650">Registrar e ir para a 15</a>
+    </sc-if>
+    <p style="margin: 0; text-align: center; font-size: 12.5px; color: #6E685D">Salvo no aparelho. Sobe quando o sinal voltar.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["ok","fail"],"default":"fail"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || this.props.mode || 'fail';
+    const reason = st.reason || 'absent';
+    const list = [
+      { id: 'absent', label: 'Ninguém atendeu' },
+      { id: 'notfound', label: 'Endereço não encontrado' },
+      { id: 'refused', label: 'Recusado' },
+      { id: 'other', label: 'Outro motivo' }
+    ];
+    const reasons = list.map((r) => ({
+      id: r.id,
+      label: r.label,
+      selected: r.id === reason,
+      notSelected: r.id !== reason,
+      pick: () => this.setState({ reason: r.id })
+    }));
+    return {
+      isOk: mode === 'ok',
+      isFail: mode !== 'ok',
+      setOk: () => this.setState({ mode: 'ok' }),
+      setFail: () => this.setState({ mode: 'fail' }),
+      reasons: reasons
+    };
+  }
+}
+</script>
+</body>
+</html>

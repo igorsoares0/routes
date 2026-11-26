@@ -1,0 +1,56 @@
+# Ambiente local: banco e serviços de mapa. A API e o worker rodam fora do docker (uv run).
+# Os dados pesados ficam no disco do WSL (${HOME}/rotas-data), não em /mnt/c.
+#
+# Antes do primeiro `docker compose up`, rode scripts/prepare_osm.sh.
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    ports:
+      - "5440:5432"  # 5432–5435 já são usadas por outros projetos nesta máquina
+    environment:
+      - POSTGRES_USER=rotas
+      - POSTGRES_PASSWORD=rotas
+      - POSTGRES_DB=rotas
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Pouca memória: o WSL desta máquina tem ~4 GB e divide com Valhalla.
+    command: >
+      postgres -c shared_buffers=128MB -c work_mem=8MB -c maintenance_work_mem=128MB
+      -c effective_cache_size=512MB -c max_connections=30
+    mem_limit: 512m
+    restart: "no"  # não liga sozinho com o Docker: suba com `docker compose up -d`
+
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:latest
+    ports:
+      - "8002:8002"
+    volumes:
+      - ${ROTAS_DATA:-${HOME}/rotas-data}/valhalla:/custom_files
+    environment:
+      # Constrói os tiles uma vez a partir do .pbf em /custom_files; depois só serve.
+      - serve_tiles=True
+      - build_elevation=False
+      - build_admins=True
+      - build_time_zones=False
+      - force_rebuild=False
+      - use_tiles_ignore_pbf=True
+      - server_threads=8
+      - update_existing_config=True
+      # Limites e algoritmo da matriz: ver scripts/tune_valhalla.sh
+    restart: "no"  # não liga sozinho com o Docker: suba com `docker compose up -d`
+
+  vroom:
+    image: ghcr.io/vroom-project/vroom-docker:v1.14.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./vroom-conf:/conf
+    environment:
+      - VROOM_ROUTER=valhalla
+    depends_on:
+      - valhalla
+    restart: "no"  # não liga sozinho com o Docker: suba com `docker compose up -d`
+
+volumes:
+  pgdata:

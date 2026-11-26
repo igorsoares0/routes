@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurar e otimizar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC}
+a{color:#B83607}a:hover{color:#8F2A03}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EC; color: #16140F; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="padding: 14px 12px 0; display: flex; align-items: center; gap: 6px">
+    <a href="NovaRota.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #16140F">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <div style="font-size: 22px; font-weight: 650; letter-spacing: -0.02em">Antes de sair</div>
+  </div>
+
+  <div style="margin: 14px 16px 0; background: #FFFFFF; border: 1px solid #E8E3D9; border-radius: 18px; padding: 6px 0">
+    <div style="display: flex; gap: 14px; padding: 12px 16px 12px">
+      <div style="display: flex; flex-direction: column; align-items: center; padding-top: 4px">
+        <span style="width: 14px; height: 14px; border-radius: 7px; border: 3.5px solid #16140F; box-sizing: border-box"></span>
+        <span style="width: 2px; flex: 1; margin: 4px 0; background: repeating-linear-gradient(#C9C2B5 0 4px, transparent 4px 8px)"></span>
+        <span style="width: 14px; height: 14px; border-radius: 3px; background: #16140F"></span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 18px">
+        <button type="button" style="border: 0; background: transparent; padding: 0; text-align: left; color: #16140F; display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1"><div style="font-size: 12.5px; font-weight: 600; color: #6E685D">PARTIDA</div><div style="margin-top: 3px; font-size: 16.5px; font-weight: 600">Minha localização</div><div style="margin-top: 1px; font-size: 13.5px; color: #6E685D">R. Tabapuã, 1123 · Itaim Bibi</div></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E685D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <div>
+          <div style="font-size: 12.5px; font-weight: 600; color: #6E685D">CHEGADA</div>
+          <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F2EEE6">
+            <button type="button" style="height: 40px; border: 0; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(22,20,15,0.12); font-size: 13.5px; font-weight: 650; color: #16140F">Sem chegada</button>
+            <button type="button" style="height: 40px; border: 0; border-radius: 9px; background: transparent; font-size: 13.5px; font-weight: 500; color: #4A463E">Voltar ao início</button>
+            <button type="button" style="height: 40px; border: 0; border-radius: 9px; background: transparent; font-size: 13.5px; font-weight: 500; color: #4A463E">Outro lugar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin: 12px 16px 0; background: #FFFFFF; border: 1px solid #E8E3D9; border-radius: 18px; display: flex; flex-direction: column">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #EFEBE3">
+      <div><div style="font-size: 16px; font-weight: 600">Saída</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">Os horários previstos partem daqui</div></div>
+      <button type="button" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E0DACF; background: #FFFFFF; font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 600; color: #16140F">Agora</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px">
+      <div><div style="font-size: 16px; font-weight: 600">Tempo em cada parada</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">Estacionar e entregar</div></div>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <button type="button" aria-label="Diminuir" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E0DACF; background: #FFFFFF; color: #16140F; font-size: 20px">−</button>
+        <span style="width: 54px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 600">2 min</span>
+        <button type="button" aria-label="Aumentar" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E0DACF; background: #FFFFFF; color: #16140F; font-size: 20px">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin: 18px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div><div style="font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 600">12</div><div style="font-size: 12.5px; color: #6E685D">paradas</div></div>
+    <div><div style="font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 600">16</div><div style="font-size: 12.5px; color: #6E685D">pacotes</div></div>
+    <div><div style="font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 600">1</div><div style="font-size: 12.5px; color: #6E685D">com horário</div></div>
+  </div>
+
+  <div style="flex: 1"></div>
+  <div style="padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #6E685D">Plano grátis: 1 otimização por dia</p>
+    <a href="Otimizando.dc.html" style="height: 62px; border-radius: 18px; background: #F04A0C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 650">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="6" r="2"></circle><path d="M7 18h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6"></path></svg>
+      Otimizar rota
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

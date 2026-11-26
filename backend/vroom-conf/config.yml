@@ -1,0 +1,23 @@
+# vroom-express. A API manda a matriz pronta (calculada no Valhalla), então o roteador
+# abaixo só seria usado se um pedido viesse sem matriz.
+cliArgs:
+  geometry: false
+  planmode: false
+  threads: 4
+  explore: 5
+  limit: '5mb'
+  logdir: '/..'
+  logsize: '100M'
+  maxlocations: 1000
+  maxvehicles: 200
+  override: true
+  path: ''
+  port: 3000
+  router: 'valhalla'
+  timeout: 300000
+  baseurl: '/'
+routingServers:
+  valhalla:
+    auto:
+      host: 'valhalla'
+      port: '8002'

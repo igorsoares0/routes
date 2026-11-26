@@ -1,0 +1,168 @@
+"""Formatos da API v1 (doc §14). Distâncias em metros, durações em segundos, datas ISO 8601."""
+
+import uuid
+from datetime import datetime, time
+from typing import Literal
+
+from pydantic import BaseModel, Field, model_validator
+
+
+class LonLat(BaseModel):
+    lon: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=-90, le=90)
+
+
+# --- Rotas ---
+
+
+class RouteCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    departure_at: datetime | None = None
+    start: LonLat | None = None
+    start_address: str | None = None
+    end_mode: Literal["none", "return", "address"] = "none"
+    end: LonLat | None = None
+    end_address: str | None = None
+
+    @model_validator(mode="after")
+    def check_end(self) -> "RouteCreate":
+        if self.end_mode == "address" and not (self.end or self.end_address):
+            raise ValueError("end_mode=address needs end or end_address")
+        return self
+
+
+class RoutePatch(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    departure_at: datetime | None = None
+    start: LonLat | None = None
+    start_address: str | None = None
+    end_mode: Literal["none", "return", "address"] | None = None
+    end: LonLat | None = None
+    end_address: str | None = None
+
+
+class StopOut(BaseModel):
+    id: uuid.UUID
+    raw_address: str
+    complements: list[str]
+    package_count: int
+    location: LonLat | None
+    geocode_source: str | None
+    geocode_confidence: float | None
+    label: str | None  # endereço como foi encontrado ("Rua Independência, 1234")
+    district: str | None
+    needs_review: bool
+    time_window_start: time | None
+    time_window_end: time | None
+    service_time_s: int
+    priority: int
+    sequence: int | None
+    eta: datetime | None
+    status: str
+    notes: str | None
+
+
+class LegOut(BaseModel):
+    idx: int
+    from_stop_id: uuid.UUID | None
+    to_stop_id: uuid.UUID | None
+    polyline6: str
+    distance_m: int
+    duration_s: int
+
+
+class UnassignedOut(BaseModel):
+    stop_id: uuid.UUID
+    reason: str
+
+
+class RouteOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    status: str
+    country: str | None
+    timezone: str | None
+    departure_at: datetime | None
+    start: LonLat | None
+    start_address: str | None
+    end_mode: str
+    end: LonLat | None
+    end_address: str | None
+    current_leg: int
+    total_distance_m: int | None
+    total_duration_s: int | None
+    original_distance_m: int | None
+    stops: list[StopOut]
+    legs: list[LegOut]
+    unassigned: list[UnassignedOut]
+
+
+class RouteSummaryOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    status: str
+    departure_at: datetime | None
+    stop_count: int
+    total_distance_m: int | None
+    created_at: datetime
+
+
+# --- Paradas ---
+
+
+class NewStop(BaseModel):
+    raw_address: str = Field(min_length=1, max_length=500)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class StopsCreate(BaseModel):
+    stops: list[NewStop] = Field(min_length=1, max_length=1000)
+
+
+class AddSummary(BaseModel):
+    entries: int
+    stops: int  # paradas criadas ou que receberam pacotes nesta requisição
+    grouped: int  # entradas que viraram pacote de uma parada existente
+
+
+class StopsAdded(BaseModel):
+    stops: list[StopOut]
+    summary: AddSummary
+
+
+class StopPatch(BaseModel):
+    raw_address: str | None = Field(default=None, min_length=1, max_length=500)
+    complements: list[str] | None = None
+    notes: str | None = None
+    time_window_start: time | None = None
+    time_window_end: time | None = None
+    service_time_s: int | None = Field(default=None, ge=0, le=3600)
+    priority: int | None = Field(default=None, ge=0, le=100)
+    package_count: int | None = Field(default=None, ge=1, le=999)
+    location: LonLat | None = None
+    pin_moved: bool = False
+
+
+class OrderIn(BaseModel):
+    stop_ids: list[uuid.UUID] = Field(min_length=1)
+
+
+class OptimizeIn(BaseModel):
+    mode: Literal["full", "remaining"] = "full"
+    from_: LonLat | None = Field(default=None, alias="from")
+
+
+# --- Jobs ---
+
+
+class JobAccepted(BaseModel):
+    job_id: int
+    status: str
+
+
+class JobOut(BaseModel):
+    id: int
+    kind: str
+    status: str
+    result: dict | None
+    error: str | None = None

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minhas rotas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC}
+a{color:#B83607}a:hover{color:#8F2A03}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2EC; color: #16140F; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="padding: 22px 20px 0; display: flex; align-items: flex-start; justify-content: space-between">
+    <div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E685D">Terça, 24 nov</div>
+      <h1 style="margin: 4px 0 0; font-size: 34px; font-weight: 650; letter-spacing: -0.035em">Rotas</h1>
+    </div>
+    <a href="Ajustes.dc.html" aria-label="Ajustes e conta" style="width: 44px; height: 44px; border-radius: 22px; background: #16140F; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">CA</a>
+  </div>
+
+  <div style="margin: 18px 16px 0; background: #16140F; color: #FFFFFF; border-radius: 22px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; color: #FF8A5C; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #FF8A5C"></span>EM ANDAMENTO</span>
+      <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #BDB6A9">fim 17:05</span>
+    </div>
+    <div>
+      <div style="font-size: 23px; font-weight: 650; letter-spacing: -0.02em">Rota da tarde</div>
+      <div style="margin-top: 4px; font-size: 14.5px; color: #D4CEC2">Próxima: R. Joaquim Floriano, 466</div>
+    </div>
+    <div>
+      <div style="height: 8px; border-radius: 4px; background: #34302A; overflow: hidden"><div style="width: 31%; height: 8px; background: #F04A0C; border-radius: 4px"></div></div>
+      <div style="margin-top: 8px; display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12.5px; color: #D4CEC2"><span>13 de 42 entregues</span><span>31,2 km restantes</span></div>
+    </div>
+    <a href="Execucao.dc.html" style="height: 54px; border-radius: 14px; background: #F04A0C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 650">
+      Continuar rota
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+
+  <div style="padding: 26px 20px 10px; display: flex; align-items: baseline; justify-content: space-between">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600">Esta semana</h2>
+    <span style="font-size: 13px; color: #6E685D">Histórico</span>
+  </div>
+
+  <div style="margin: 0 16px; background: #FFFFFF; border-radius: 18px; border: 1px solid #E8E3D9; display: flex; flex-direction: column">
+    <a href="NovaRota.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-decoration: none; color: #16140F; border-bottom: 1px solid #EFEBE3">
+      <div style="width: 44px; text-align: center; font-family: 'Geist Mono', monospace; line-height: 1.1"><div style="font-size: 19px; font-weight: 600">24</div><div style="font-size: 10.5px; color: #6E685D">NOV</div></div>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 600">Rota de amanhã</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">6 paradas · ainda não otimizada</div></div>
+      <span style="padding: 4px 9px; border-radius: 8px; background: #EFEBE3; color: #4A463E; font-size: 12px; font-weight: 600">Rascunho</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid #EFEBE3">
+      <div style="width: 44px; text-align: center; font-family: 'Geist Mono', monospace; line-height: 1.1"><div style="font-size: 19px; font-weight: 600">24</div><div style="font-size: 10.5px; color: #6E685D">NOV</div></div>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 600">Rota da manhã</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">38 paradas · 41,2 km</div></div>
+      <span style="padding: 4px 9px; border-radius: 8px; background: #E3F2E8; color: #17663C; font-size: 12px; font-weight: 600">Concluída</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid #EFEBE3">
+      <div style="width: 44px; text-align: center; font-family: 'Geist Mono', monospace; line-height: 1.1"><div style="font-size: 19px; font-weight: 600">23</div><div style="font-size: 10.5px; color: #6E685D">NOV</div></div>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 600">Segunda</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">112 paradas · 88,5 km</div></div>
+      <span style="padding: 4px 9px; border-radius: 8px; background: #E3F2E8; color: #17663C; font-size: 12px; font-weight: 600">Concluída</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px">
+      <div style="width: 44px; text-align: center; font-family: 'Geist Mono', monospace; line-height: 1.1"><div style="font-size: 19px; font-weight: 600">21</div><div style="font-size: 10.5px; color: #6E685D">NOV</div></div>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 600">Sábado</div><div style="margin-top: 2px; font-size: 13.5px; color: #6E685D">64 paradas · 52,0 km</div></div>
+      <span style="padding: 4px 9px; border-radius: 8px; background: #E3F2E8; color: #17663C; font-size: 12px; font-weight: 600">Concluída</span>
+    </div>
+  </div>
+
+  <div style="flex: 1"></div>
+  <div style="padding: 12px 16px 24px">
+    <a href="NovaRota.dc.html" style="height: 62px; border-radius: 18px; background: #F04A0C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 650">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Nova rota
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Rotas';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonRemove => 'Remove';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String packagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count packages',
+      one: '1 package',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stopsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop',
+      zero: 'No stops',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stopLocating(String address) {
+    return 'Locating $address…';
+  }
+
+  @override
+  String get stopReviewHint => 'Approximate position · check';
+
+  @override
+  String get devComponentsTitle => 'Components';
+
+  @override
+  String get routesTitle => 'Routes';
+
+  @override
+  String get routesNew => 'New route';
+
+  @override
+  String get routesCreateFirst => 'Create first route';
+
+  @override
+  String get routesEmptyTitle => 'No routes here yet.';
+
+  @override
+  String get routesEmptyBody => 'Your first one takes less than a minute.';
+
+  @override
+  String get routesEmptyStep1Title => 'Add the addresses';
+
+  @override
+  String get routesEmptyStep1Body =>
+      'Type them or paste the list from WhatsApp';
+
+  @override
+  String get routesEmptyStep2Title => 'Check the doubtful ones';
+
+  @override
+  String get routesEmptyStep2Body => 'Only the ones the app couldn\'t pin down';
+
+  @override
+  String get routesEmptyStep3Title => 'Optimize and go';
+
+  @override
+  String get routesEmptyStep3Body => 'Order and arrival times are ready';
+
+  @override
+  String get routesSectionAll => 'Your routes';
+
+  @override
+  String get routeNotOptimized => 'not optimized yet';
+
+  @override
+  String routeDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String routeDefaultName(String date) {
+    return 'Route for $date';
+  }
+
+  @override
+  String get routeStatusDraft => 'Draft';
+
+  @override
+  String get routeStatusOptimizing => 'Optimizing';
+
+  @override
+  String get routeStatusOptimized => 'Optimized';
+
+  @override
+  String get routeStatusInProgress => 'In progress';
+
+  @override
+  String get routeStatusDone => 'Done';
+
+  @override
+  String get routeActionRename => 'Rename';
+
+  @override
+  String get routeActionDuplicate => 'Duplicate';
+
+  @override
+  String get routeActionDelete => 'Delete';
+
+  @override
+  String routeDeleteConfirmTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get routeDeleteConfirmBody =>
+      'The route and its stops are removed from this device and the server.';
+
+  @override
+  String get routeRenameTitle => 'Route name';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonMoreActions => 'More actions';
+
+  @override
+  String get errorNetwork =>
+      'Can\'t reach the server. Check your connection and try again.';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get routeAddAddressLabel => 'Add address';
+
+  @override
+  String get routeAddAddressHint => 'Street, number and district';
+
+  @override
+  String get routePasteList => 'Paste list';
+
+  @override
+  String get routeRename => 'Rename route';
+
+  @override
+  String get routeStopsHeader => 'Stops';
+
+  @override
+  String routeReviewTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count addresses to check.',
+      one: '1 address to check.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeReviewBody => 'The pin may not be at the door.';
+
+  @override
+  String routeContinue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Continue with $count stops',
+      one: 'Continue with 1 stop',
+      zero: 'Add stops',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeEmptyStops =>
+      'No stops yet. Type an address above or paste a list.';
+
+  @override
+  String get stopNotFound => 'Not found · check';
+
+  @override
+  String get pasteTitle => 'Paste list';
+
+  @override
+  String get pasteClear => 'Clear';
+
+  @override
+  String get pasteHelp =>
+      'One address per line. Paste it from WhatsApp just as it came.';
+
+  @override
+  String get pasteFieldLabel => 'Address list';
+
+  @override
+  String get pasteHint => 'Paste the addresses here, one per line';
+
+  @override
+  String pasteLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+      zero: 'No lines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pasteAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count addresses',
+      one: 'Add 1 address',
+      zero: 'Add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pasteResult(String lines, String stops) {
+    return '$lines became $stops.';
+  }
+
+  @override
+  String pasteResultGrouped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeated addresses were merged.',
+      one: '1 repeated address was merged.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stopEditTitle => 'Edit stop';
+
+  @override
+  String get stopFieldAddress => 'Address';
+
+  @override
+  String get stopFieldComplements => 'Unit details (separate with commas)';
+
+  @override
+  String get stopFieldNotes => 'Note';
+
+  @override
+  String get stopFieldPackages => 'Packages';
+
+  @override
+  String get stopFieldWindow => 'Time window';
+
+  @override
+  String get stopWindowFrom => 'From';
+
+  @override
+  String get stopWindowTo => 'To';
+
+  @override
+  String get stopWindowNone => 'No window';
+
+  @override
+  String get stopFieldPriority => 'High priority';
+
+  @override
+  String get stopPriorityHint => 'Tries to fit this stop earlier in the route.';
+
+  @override
+  String stopUngroup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Split into $count stops',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stopDelete => 'Delete stop';
+
+  @override
+  String get commonLess => 'Less';
+
+  @override
+  String get commonMore => 'More';
+
+  @override
+  String get errorRouteTooLarge => 'A route can have up to 250 stops.';
+
+  @override
+  String get errorInvalidState => 'This route can\'t be edited right now.';
+
+  @override
+  String get errorBudget =>
+      'Couldn\'t locate addresses right now. Try again later.';
+
+  @override
+  String get errorValidation => 'Check the details and try again.';
+
+  @override
+  String get routeReviewAction => 'Review';
+
+  @override
+  String get reviewTitle => 'Checking';
+
+  @override
+  String get reviewClose => 'Close review';
+
+  @override
+  String get reviewDragHint => 'Drag the map to the door';
+
+  @override
+  String get reviewTagApprox => 'Approximate position';
+
+  @override
+  String get reviewTagNotFound => 'Not found';
+
+  @override
+  String get reviewWhyStreet =>
+      'We found the street but not the number. Put the pin on the right door and it\'s saved for next time.';
+
+  @override
+  String get reviewWhyAmbiguous =>
+      'There\'s a street with this name in more than one district. Check this is the right place.';
+
+  @override
+  String get reviewWhyNeighbor =>
+      'We used a neighboring number. Check the pin is at the door.';
+
+  @override
+  String get reviewWhyApprox =>
+      'The position may be off the door. Put the pin in the right place and it\'s saved for next time.';
+
+  @override
+  String get reviewWhyNotFound =>
+      'We couldn\'t find this address. Drag the map to the door, or fix the address.';
+
+  @override
+  String get reviewConfirm => 'Looks right';
+
+  @override
+  String get reviewUseHere => 'Use this position';
+
+  @override
+  String get reviewEditAddress => 'Edit address';
+
+  @override
+  String get reviewRemove => 'Remove stop';
+
+  @override
+  String get reviewDone => 'All checked.';
+
+  @override
+  String get configTitle => 'Before you go';
+
+  @override
+  String get configStart => 'START';
+
+  @override
+  String get configStartNone => 'Choose start';
+
+  @override
+  String get configStartPrompt => 'Address you\'re leaving from';
+
+  @override
+  String get configEnd => 'FINISH';
+
+  @override
+  String get configEndNone => 'No finish';
+
+  @override
+  String get configEndReturn => 'Back to start';
+
+  @override
+  String get configEndOther => 'Another place';
+
+  @override
+  String get configEndPrompt => 'Finish address';
+
+  @override
+  String get configDeparture => 'Departure';
+
+  @override
+  String get configDepartureHint => 'Arrival times are counted from here';
+
+  @override
+  String get configNow => 'Now';
+
+  @override
+  String get configStops => 'stops';
+
+  @override
+  String get configPackages => 'packages';
+
+  @override
+  String get configWindows => 'with time window';
+
+  @override
+  String get configOptimize => 'Optimize route';
+
+  @override
+  String get configNeedStart => 'Choose a start to optimize.';
+
+  @override
+  String get configPlaceNotFound =>
+      'We couldn\'t find that address. Check it and try again.';
+
+  @override
+  String get optimizingOverline => 'OPTIMIZING';
+
+  @override
+  String optimizingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Finding the best order for $count stops.',
+      one: 'Finding the best order for 1 stop.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get optimizingStepAddresses => 'Addresses on the map';
+
+  @override
+  String get optimizingStepTimes => 'Time between stops';
+
+  @override
+  String get optimizingStepWindows => 'Fitting time windows…';
+
+  @override
+  String get optimizingHint =>
+      'Takes a few seconds. You can keep the app open.';
+
+  @override
+  String get optimizingCancel => 'Cancel';
+
+  @override
+  String get optimizingDone => 'Done · see the route';
+
+  @override
+  String get optimizingFailed =>
+      'Couldn\'t optimize right now. Try again in a moment.';
+
+  @override
+  String get optimizedTitle => 'Optimized route';
+
+  @override
+  String get optimizedDistance => 'distance';
+
+  @override
+  String get optimizedDuration => 'duration';
+
+  @override
+  String get optimizedEnd => 'finish';
+
+  @override
+  String optimizedSaved(String km) {
+    return '−$km km';
+  }
+
+  @override
+  String optimizedOutTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops were left out.',
+      one: '1 stop was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get optimizedOutBody => 'See why and fix it.';
+
+  @override
+  String get optimizedOutAction => 'See';
+
+  @override
+  String get optimizedStale => 'The route changed after optimizing.';
+
+  @override
+  String get optimizedStaleBody => 'Re-optimize to update the order and times.';
+
+  @override
+  String get optimizedReoptimize => 'Re-optimize';
+
+  @override
+  String get optimizedReorder => 'Reorder by hand';
+
+  @override
+  String get optimizedEditStops => 'Edit stops';
+
+  @override
+  String get optimizedStart => 'Start route';
+
+  @override
+  String get optimizedStartSoon =>
+      'Running the route (delivered, proof) arrives in stage 4.';
+
+  @override
+  String get optimizedFrom => 'Start';
+
+  @override
+  String get optimizedBackToStart => 'Back to start';
+
+  @override
+  String get optimizedArrival => 'Finish';
+
+  @override
+  String get outTitle => 'Left out';
+
+  @override
+  String outIntro(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops didn\'t fit. Fix them and re-optimize.',
+      one: '1 stop didn\'t fit. Fix it and re-optimize.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outWindow(String window) {
+    return 'Window $window, but the route passes there outside that time.';
+  }
+
+  @override
+  String get outNoPin =>
+      'No position on the map yet. Place the pin and it joins the route.';
+
+  @override
+  String get outUnreachable =>
+      'We couldn\'t find a driving path here. Check the pin.';
+
+  @override
+  String get outChangeTime => 'Change time';
+
+  @override
+  String get outRemoveWindow => 'Remove window';
+
+  @override
+  String get outRemove => 'Remove from route';
+
+  @override
+  String get outPlacePin => 'Place the pin';
+
+  @override
+  String get outContinue => 'Continue without them';
+
+  @override
+  String get reorderTitle => 'Reorder';
+
+  @override
+  String get reorderHint => 'Drag to change the order. Times are recalculated.';
+
+  @override
+  String get reorderSave => 'Save order';
+
+  @override
+  String get permTitle => 'Your location, only while the app is open.';
+
+  @override
+  String get permBenefit1 => 'Route start without typing anything';
+
+  @override
+  String get permBenefit2 => 'You on the map during deliveries';
+
+  @override
+  String get permBenefit3 => 'A heads-up when you reach the stop';
+
+  @override
+  String get permPrivacy =>
+      'Your position never leaves your phone. Nobody tracks you.';
+
+  @override
+  String get permAllow => 'Allow location';
+
+  @override
+  String get permNotNow => 'Not now';
+
+  @override
+  String get permDeniedForever =>
+      'Location is blocked for Rotas. Allow it in your phone settings.';
+
+  @override
+  String get permServiceOff => 'Your phone\'s location is turned off.';
+
+  @override
+  String get permOpenSettings => 'Open settings';
+
+  @override
+  String get permNoFix =>
+      'Couldn\'t get your position right now. Try again or type the address.';
+
+  @override
+  String get configUseLocation => 'Use my location';
+
+  @override
+  String get configTypeAddress => 'Type an address';
+
+  @override
+  String get configMyLocation => 'My location';
+
+  @override
+  String get configLocating => 'Getting your position…';
+}
