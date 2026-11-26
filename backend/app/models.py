@@ -53,6 +53,7 @@ class User(Base):
     locale: Mapped[str] = mapped_column(Text, server_default="pt-BR")
     prefs: Mapped[dict] = mapped_column(JSONB, server_default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Route(Base):

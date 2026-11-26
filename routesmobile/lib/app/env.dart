@@ -9,6 +9,17 @@ class Env {
     defaultValue: 'http://localhost:8000',
   );
 
+  /// Cliente "web" do projeto Firebase (google-services.json, client_type 3): o login com
+  /// Google no Android precisa dele para devolver o token. Não é segredo.
+  static const googleServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+    defaultValue: '639881165162-4o7nieu17v3jo3d7esfalfkq5329uk3r.apps.googleusercontent.com',
+  );
+
+  /// Termos e política de privacidade (doc §21). Vazios até os documentos existirem.
+  static const termsUrl = String.fromEnvironment('TERMS_URL');
+  static const privacyUrl = String.fromEnvironment('PRIVACY_URL');
+
   /// Centro padrão do mapa quando ainda não há partida (São Leopoldo, cidade de teste).
   static const defaultLon = -51.1477;
   static const defaultLat = -29.7604;

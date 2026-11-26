@@ -43,10 +43,15 @@ O worker reconecta sozinho se o banco reiniciar.
 
 ## API v1 (doc §14)
 
-Login provisório: todas as chamadas são do usuário de teste `dev` (o cabeçalho `X-Dev-User` troca o usuário, útil em testes). O Firebase entra na etapa 3.
+Login (doc §16): o app manda `Authorization: Bearer <token do Firebase>`; no primeiro acesso o usuário é criado com o idioma (`Accept-Language`) e o país (`X-Country`) do celular. Com `AUTH_MODE=dev` (só local e testes) todas as chamadas são do usuário de teste `dev` (o cabeçalho `X-Dev-User` troca o usuário).
+
+Configuração do Firebase: `FIREBASE_PROJECT_ID` no `.env` e a chave de serviço em `.secrets/firebase-admin.json` (fora do git; usada para excluir contas).
 
 | Método | Endpoint | O que faz |
 | --- | --- | --- |
+| GET / PATCH | `/v1/me` | Conta e preferências: idioma, unidade, app de navegação, tempo em cada parada (RF-02, RF-05) |
+| GET | `/v1/me/export` | Exportar dados em JSON (RF-04) |
+| DELETE | `/v1/me` | Excluir conta: apaga rotas e paradas, anonimiza o registro, remove do Firebase (RF-03) |
 | GET / POST | `/v1/routes` | Listar / criar rota (partida por coordenada ou endereço; chegada: nenhuma, voltar, endereço) |
 | GET / PATCH / DELETE | `/v1/routes/{id}` | Ver (com paradas, trechos e não encaixadas) / editar / excluir |
 | POST | `/v1/routes/{id}/duplicate` | Duplicar (RF-10) |
@@ -111,4 +116,4 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 
 ## Fora da etapa 1
 
-Login real (etapa 3), execução da rota e comprovante (etapa 4), assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.
+Execução da rota e comprovante (etapa 4), assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.

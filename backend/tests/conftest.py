@@ -14,6 +14,7 @@ os.environ["DATABASE_URL"] = (
     ADMIN_URL.rsplit("/", 1)[0].replace("postgresql://", "postgresql+asyncpg://") + f"/{TEST_DB}"
 )
 os.environ["HERE_API_KEY"] = ""  # garantia extra: nunca a chave real nos testes
+os.environ["AUTH_MODE"] = "dev"  # login de verdade só nos testes de auth (verificador falso)
 os.environ["CITY_HINT"] = "Testopolis, RS"
 
 import asyncpg  # noqa: E402

@@ -14,6 +14,7 @@ from app.jobs.router import router as jobs_router
 from app.routes.router import router as routes_router
 from app.services import build_services
 from app.stops.router import router as stops_router
+from app.users.router import router as users_router
 
 
 @asynccontextmanager
@@ -34,6 +35,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(users_router)
 app.include_router(routes_router)
 app.include_router(stops_router)
 app.include_router(jobs_router)

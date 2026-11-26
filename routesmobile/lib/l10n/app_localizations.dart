@@ -232,12 +232,6 @@ abstract class AppLocalizations {
   /// **'ainda não otimizada'**
   String get routeNotOptimized;
 
-  /// No description provided for @routeDistanceKm.
-  ///
-  /// In pt, this message translates to:
-  /// **'{km} km'**
-  String routeDistanceKm(String km);
-
   /// No description provided for @routeDefaultName.
   ///
   /// In pt, this message translates to:
@@ -853,7 +847,7 @@ abstract class AppLocalizations {
   /// No description provided for @optimizedSaved.
   ///
   /// In pt, this message translates to:
-  /// **'−{km} km'**
+  /// **'−{km}'**
   String optimizedSaved(String km);
 
   /// No description provided for @optimizedOutTitle.
@@ -1101,6 +1095,372 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Pegando sua posição…'**
   String get configLocating;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua rota do dia, na ordem certa.'**
+  String get loginTitle;
+
+  /// No description provided for @loginBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cole a lista, otimize e saia entregando.'**
+  String get loginBody;
+
+  /// No description provided for @loginGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar com Google'**
+  String get loginGoogle;
+
+  /// No description provided for @loginApple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar com Apple'**
+  String get loginApple;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar com e-mail'**
+  String get loginEmail;
+
+  /// No description provided for @loginTermsPrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao continuar, você aceita os '**
+  String get loginTermsPrefix;
+
+  /// No description provided for @loginTerms.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de uso'**
+  String get loginTerms;
+
+  /// No description provided for @loginTermsAnd.
+  ///
+  /// In pt, this message translates to:
+  /// **' e a '**
+  String get loginTermsAnd;
+
+  /// No description provided for @loginPrivacy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get loginPrivacy;
+
+  /// No description provided for @languageName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Português'**
+  String get languageName;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma do celular'**
+  String get languageSystem;
+
+  /// No description provided for @languagePick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get languagePick;
+
+  /// No description provided for @emailTitleSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar com e-mail'**
+  String get emailTitleSignIn;
+
+  /// No description provided for @emailTitleSignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get emailTitleSignUp;
+
+  /// No description provided for @emailField.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get emailField;
+
+  /// No description provided for @passwordField.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get passwordField;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mínimo de 6 caracteres'**
+  String get passwordHint;
+
+  /// No description provided for @emailSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get emailSignIn;
+
+  /// No description provided for @emailSignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get emailSignUp;
+
+  /// No description provided for @emailToSignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não tem conta? Criar conta'**
+  String get emailToSignUp;
+
+  /// No description provided for @emailToSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tem conta? Entrar'**
+  String get emailToSignIn;
+
+  /// No description provided for @emailForgot.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esqueci a senha'**
+  String get emailForgot;
+
+  /// No description provided for @emailResetSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se esse e-mail tiver conta, enviamos um link para criar uma senha nova.'**
+  String get emailResetSent;
+
+  /// No description provided for @authErrorInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail ou senha incorretos.'**
+  String get authErrorInvalid;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta com esse e-mail. Entre com ele.'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorWeak.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha fraca: use pelo menos 6 caracteres.'**
+  String get authErrorWeak;
+
+  /// No description provided for @authErrorEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse e-mail não parece válido.'**
+  String get authErrorEmail;
+
+  /// No description provided for @authErrorTooMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Muitas tentativas. Espere um pouco e tente de novo.'**
+  String get authErrorTooMany;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão. Confira a internet.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para entrar agora. Tente de novo.'**
+  String get authErrorUnknown;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get accountMenu;
+
+  /// No description provided for @signOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get signOut;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustes'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsPlanFree.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grátis'**
+  String get settingsPlanFree;
+
+  /// No description provided for @settingsOnStreet.
+  ///
+  /// In pt, this message translates to:
+  /// **'NA RUA'**
+  String get settingsOnStreet;
+
+  /// No description provided for @settingsNavApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'App de navegação'**
+  String get settingsNavApp;
+
+  /// No description provided for @settingsServiceTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo em cada parada'**
+  String get settingsServiceTime;
+
+  /// No description provided for @settingsDistance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Distância'**
+  String get settingsDistance;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get settingsLanguage;
+
+  /// No description provided for @navAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automático'**
+  String get navAuto;
+
+  /// No description provided for @navWaze.
+  ///
+  /// In pt, this message translates to:
+  /// **'Waze'**
+  String get navWaze;
+
+  /// No description provided for @navGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Google Maps'**
+  String get navGoogle;
+
+  /// No description provided for @navApple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apple Maps'**
+  String get navApple;
+
+  /// No description provided for @unitsKm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quilômetros'**
+  String get unitsKm;
+
+  /// No description provided for @unitsMi.
+  ///
+  /// In pt, this message translates to:
+  /// **'Milhas'**
+  String get unitsMi;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} min'**
+  String minutesShort(int count);
+
+  /// No description provided for @serviceTimeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale para as paradas que você adicionar daqui pra frente.'**
+  String get serviceTimeHint;
+
+  /// No description provided for @settingsSubscription.
+  ///
+  /// In pt, this message translates to:
+  /// **'ASSINATURA'**
+  String get settingsSubscription;
+
+  /// No description provided for @settingsPlanFreeRow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano grátis'**
+  String get settingsPlanFreeRow;
+
+  /// No description provided for @settingsSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em breve'**
+  String get settingsSoon;
+
+  /// No description provided for @settingsRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar compras'**
+  String get settingsRestore;
+
+  /// No description provided for @settingsYourData.
+  ///
+  /// In pt, this message translates to:
+  /// **'SEUS DADOS'**
+  String get settingsYourData;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar meus dados'**
+  String get settingsExport;
+
+  /// No description provided for @settingsExportFormat.
+  ///
+  /// In pt, this message translates to:
+  /// **'JSON'**
+  String get settingsExportFormat;
+
+  /// No description provided for @settingsDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir conta'**
+  String get settingsDelete;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir sua conta?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas rotas e paradas são apagadas na hora e a conta deixa de existir. Não dá para desfazer.'**
+  String get deleteBody;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir para sempre'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleteDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta excluída.'**
+  String get deleteDone;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'versão {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @exportSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meus dados do Rotas'**
+  String get exportSubject;
 }
 
 class _AppLocalizationsDelegate

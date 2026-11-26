@@ -9,8 +9,11 @@ class Settings(BaseSettings):
     # Banco (docker compose: porta 5440 nesta máquina)
     database_url: str = "postgresql+asyncpg://rotas:rotas@localhost:5440/rotas"
 
-    # Autenticação. "dev" = usuário de teste fixo, até o Firebase entrar (etapa 3).
-    auth_mode: str = "dev"
+    # Autenticação (doc §16). "firebase" = token do app; "dev" = usuário de teste (só testes).
+    auth_mode: str = "firebase"
+    firebase_project_id: str = ""
+    # Chave de serviço (para excluir contas no Firebase). Fora do git: backend/.secrets/
+    firebase_credentials_path: str = ".secrets/firebase-admin.json"
 
     here_api_key: str = ""
     here_geocode_url: str = "https://geocode.search.hereapi.com/v1/geocode"

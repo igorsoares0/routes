@@ -10,7 +10,13 @@ import 'package:routesmobile/core/theme/rotas_theme.dart';
 import 'package:routesmobile/features/routes/data/routes_repository.dart';
 import 'package:routesmobile/features/routes/domain/route_summary.dart';
 import 'package:routesmobile/features/routes/presentation/routes_screen.dart';
+import 'package:routesmobile/core/auth/auth_service.dart';
 import 'package:routesmobile/l10n/app_localizations.dart';
+
+import 'package:routesmobile/features/settings/data/me_repository.dart';
+
+import 'fake_auth.dart';
+import 'fake_me.dart';
 
 class FakeRepo extends RoutesRepository {
   FakeRepo(this.routes) : super(ApiClient());
@@ -59,7 +65,11 @@ Widget app(FakeRepo repo, {Locale locale = const Locale('pt')}) {
     ],
   );
   return ProviderScope(
-    overrides: [routesRepositoryProvider.overrideWithValue(repo)],
+    overrides: [
+      routesRepositoryProvider.overrideWithValue(repo),
+      authServiceProvider.overrideWithValue(FakeAuth(user: FakeAuth.driver)),
+      meRepositoryProvider.overrideWithValue(FakeMe()),
+    ],
     child: MaterialApp.router(
       theme: buildRotasTheme(Brightness.light),
       locale: locale,

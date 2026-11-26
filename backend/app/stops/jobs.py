@@ -16,5 +16,5 @@ async def run_geocode_stops(session: AsyncSession, svc: Services, payload: dict)
     if route is None:
         raise NotFound("route gone")
     entries = [NewStop(**e) for e in payload["entries"]]
-    result = await add_stops(session, svc, route, entries)
+    result = await add_stops(session, svc, route, entries, payload.get("service_time_s"))
     return {"route_id": str(route.id), **result.summary.model_dump()}

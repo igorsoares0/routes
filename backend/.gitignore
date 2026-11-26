@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .cache/
+# Chaves e credenciais (ex.: firebase-admin.json): nunca no git
+.secrets/

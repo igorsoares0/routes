@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/auth/auth_service.dart';
 import '../core/prefs.dart';
+import '../features/auth/presentation/email_login_screen.dart';
+import '../features/auth/presentation/login_screen.dart';
 import '../features/location/presentation/permission_screen.dart';
 
 import '../features/dev/components_screen.dart';
@@ -14,19 +19,52 @@ import '../features/optimize/presentation/reorder_screen.dart';
 import '../features/review/presentation/review_screen.dart';
 import '../features/routes/presentation/route_screen.dart';
 import '../features/routes/presentation/routes_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
 import '../features/stops/presentation/paste_stops_screen.dart';
 
-/// Rotas de navegação do app (fluxo do design: docs/design/README.md).
+/// Avisa o roteador quando alguém entra ou sai.
+class _AuthRefresh extends ChangeNotifier {
+  _AuthRefresh(Stream<AuthUser?> changes) {
+    _sub = changes.listen((_) => notifyListeners());
+  }
+
+  late final StreamSubscription<AuthUser?> _sub;
+
+  @override
+  void dispose() {
+    _sub.cancel();
+    super.dispose();
+  }
+}
+
+/// Rotas de navegação do app (fluxo do design: Login → Permissão → Minhas rotas → …).
 final routerProvider = Provider<GoRouter>((ref) {
   final prefs = ref.watch(prefsProvider);
+  final auth = ref.watch(authServiceProvider);
+  final refresh = _AuthRefresh(auth.changes);
+  ref.onDispose(refresh.dispose);
   return GoRouter(
-    // Primeira abertura: explica a localização antes de "Minhas rotas" (fluxo do design).
-    redirect: (_, state) =>
-        state.matchedLocation == '/' &&
-            !(prefs.getBool(permissionIntroShownKey) ?? false)
-        ? '/location-permission'
-        : null,
+    refreshListenable: refresh,
+    redirect: (_, state) {
+      final atLogin = state.matchedLocation.startsWith('/login');
+      if (auth.current == null) return atLogin ? null : '/login';
+      if (atLogin) return '/';
+      // Primeira abertura: explica a localização antes de "Minhas rotas".
+      if (state.matchedLocation == '/' &&
+          !(prefs.getBool(permissionIntroShownKey) ?? false)) {
+        return '/location-permission';
+      }
+      return null;
+    },
     routes: [
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: '/login',
+        builder: (_, _) => const LoginScreen(),
+        routes: [
+          GoRoute(path: 'email', builder: (_, _) => const EmailLoginScreen()),
+        ],
+      ),
       GoRoute(
         path: '/location-permission',
         builder: (_, _) => const PermissionScreen(),

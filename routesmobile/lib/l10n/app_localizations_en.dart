@@ -96,11 +96,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeNotOptimized => 'not optimized yet';
 
   @override
-  String routeDistanceKm(String km) {
-    return '$km km';
-  }
-
-  @override
   String routeDefaultName(String date) {
     return 'Route for $date';
   }
@@ -485,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String optimizedSaved(String km) {
-    return '−$km km';
+    return '−$km';
   }
 
   @override
@@ -634,4 +629,196 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configLocating => 'Getting your position…';
+
+  @override
+  String get loginTitle => 'Your route for the day, in the right order.';
+
+  @override
+  String get loginBody => 'Paste the list, optimize and start delivering.';
+
+  @override
+  String get loginGoogle => 'Continue with Google';
+
+  @override
+  String get loginApple => 'Continue with Apple';
+
+  @override
+  String get loginEmail => 'Sign in with email';
+
+  @override
+  String get loginTermsPrefix => 'By continuing, you accept the ';
+
+  @override
+  String get loginTerms => 'Terms of use';
+
+  @override
+  String get loginTermsAnd => ' and the ';
+
+  @override
+  String get loginPrivacy => 'Privacy policy';
+
+  @override
+  String get languageName => 'English';
+
+  @override
+  String get languageSystem => 'Phone language';
+
+  @override
+  String get languagePick => 'Language';
+
+  @override
+  String get emailTitleSignIn => 'Sign in with email';
+
+  @override
+  String get emailTitleSignUp => 'Create account';
+
+  @override
+  String get emailField => 'Email';
+
+  @override
+  String get passwordField => 'Password';
+
+  @override
+  String get passwordHint => 'At least 6 characters';
+
+  @override
+  String get emailSignIn => 'Sign in';
+
+  @override
+  String get emailSignUp => 'Create account';
+
+  @override
+  String get emailToSignUp => 'No account? Create one';
+
+  @override
+  String get emailToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get emailForgot => 'Forgot password';
+
+  @override
+  String get emailResetSent =>
+      'If this email has an account, we sent a link to set a new password.';
+
+  @override
+  String get authErrorInvalid => 'Wrong email or password.';
+
+  @override
+  String get authErrorEmailInUse =>
+      'There\'s already an account with this email. Sign in instead.';
+
+  @override
+  String get authErrorWeak => 'Weak password: use at least 6 characters.';
+
+  @override
+  String get authErrorEmail => 'This email doesn\'t look valid.';
+
+  @override
+  String get authErrorTooMany =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get authErrorNetwork => 'No connection. Check your internet.';
+
+  @override
+  String get authErrorUnknown =>
+      'Couldn\'t sign in right now. Please try again.';
+
+  @override
+  String get accountMenu => 'Account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsPlanFree => 'Free';
+
+  @override
+  String get settingsOnStreet => 'ON THE STREET';
+
+  @override
+  String get settingsNavApp => 'Navigation app';
+
+  @override
+  String get settingsServiceTime => 'Time at each stop';
+
+  @override
+  String get settingsDistance => 'Distance';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get navAuto => 'Automatic';
+
+  @override
+  String get navWaze => 'Waze';
+
+  @override
+  String get navGoogle => 'Google Maps';
+
+  @override
+  String get navApple => 'Apple Maps';
+
+  @override
+  String get unitsKm => 'Kilometers';
+
+  @override
+  String get unitsMi => 'Miles';
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get serviceTimeHint => 'Applies to stops you add from now on.';
+
+  @override
+  String get settingsSubscription => 'SUBSCRIPTION';
+
+  @override
+  String get settingsPlanFreeRow => 'Free plan';
+
+  @override
+  String get settingsSoon => 'Coming soon';
+
+  @override
+  String get settingsRestore => 'Restore purchases';
+
+  @override
+  String get settingsYourData => 'YOUR DATA';
+
+  @override
+  String get settingsExport => 'Export my data';
+
+  @override
+  String get settingsExportFormat => 'JSON';
+
+  @override
+  String get settingsDelete => 'Delete account';
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String get deleteBody =>
+      'Your routes and stops are erased right away and the account stops existing. This can\'t be undone.';
+
+  @override
+  String get deleteConfirm => 'Delete forever';
+
+  @override
+  String get deleteDone => 'Account deleted.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'version $version';
+  }
+
+  @override
+  String get exportSubject => 'My Rotas data';
 }

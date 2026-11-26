@@ -12,6 +12,38 @@ class LonLat(BaseModel):
     lat: float = Field(ge=-90, le=90)
 
 
+# --- Usuário (doc §14: /me; RF-02, RF-05) ---
+
+
+class Prefs(BaseModel):
+    units: Literal["km", "mi"] = "km"
+    # None = automático (doc §19: Waze se instalado; senão Google Maps; Apple Maps no iOS)
+    nav_app: Literal["waze", "google_maps", "apple_maps"] | None = None
+    service_time_s: int = Field(default=120, ge=0, le=3600)  # tempo em cada parada
+
+
+class PrefsPatch(BaseModel):
+    units: Literal["km", "mi"] | None = None
+    nav_app: Literal["waze", "google_maps", "apple_maps", "auto"] | None = None
+    service_time_s: int | None = Field(default=None, ge=0, le=3600)
+
+
+class UserOut(BaseModel):
+    id: uuid.UUID
+    email: str | None
+    display_name: str | None
+    locale: str
+    country: str | None
+    prefs: Prefs
+    created_at: datetime
+
+
+class MePatch(BaseModel):
+    display_name: str | None = Field(default=None, max_length=120)
+    locale: Literal["pt-BR", "en", "es"] | None = None
+    prefs: PrefsPatch | None = None
+
+
 # --- Rotas ---
 
 

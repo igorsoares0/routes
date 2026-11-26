@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,12 +6,14 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/router.dart';
+import 'core/locale.dart';
 import 'core/prefs.dart';
 import 'core/theme/rotas_theme.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(); // Android: lê android/app/google-services.json
   await initializeDateFormatting(); // datas em pt, en e es (intl)
   final prefs = await SharedPreferences.getInstance();
   runApp(
@@ -40,6 +43,7 @@ class RotasApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: ref.watch(localeProvider),
       routerConfig: ref.watch(routerProvider),
     );
   }

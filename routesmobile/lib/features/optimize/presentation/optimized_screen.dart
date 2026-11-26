@@ -16,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/route_controller.dart';
+import '../../settings/presentation/me_controller.dart';
 
 const _sheetInitial = 0.5;
 
@@ -62,6 +63,7 @@ class _OptimizedScreenState extends ConsumerState<OptimizedScreen> {
     final l = AppLocalizations.of(context);
     final c = Theme.of(context).extension<RotasColors>()!;
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final units = ref.watch(unitsProvider);
     final route = ref.watch(routeControllerProvider(widget.routeId)).value;
     if (route == null) {
       return Scaffold(
@@ -113,7 +115,11 @@ class _OptimizedScreenState extends ConsumerState<OptimizedScreen> {
                             if (route.savedMeters >= 100)
                               InfoChip(
                                 label: l.optimizedSaved(
-                                  formatKm(route.savedMeters, locale),
+                                  formatDistance(
+                                    route.savedMeters,
+                                    units,
+                                    locale,
+                                  ),
                                 ),
                                 variant: InfoChipVariant.ok,
                                 compact: true,
@@ -134,6 +140,7 @@ class _OptimizedScreenState extends ConsumerState<OptimizedScreen> {
                   Expanded(
                     child: _Sheet(
                       route: route,
+                      units: units,
                       scroll: scroll,
                       busy: _busy,
                       onTapStop: (s) => setState(() => _focus = s),
@@ -154,6 +161,7 @@ class _OptimizedScreenState extends ConsumerState<OptimizedScreen> {
 class _Sheet extends StatelessWidget {
   const _Sheet({
     required this.route,
+    required this.units,
     required this.scroll,
     required this.busy,
     required this.onTapStop,
@@ -161,6 +169,7 @@ class _Sheet extends StatelessWidget {
   });
 
   final RouteDetail route;
+  final String units;
   final ScrollController scroll;
   final bool busy;
   final ValueChanged<Stop> onTapStop;
@@ -187,8 +196,8 @@ class _Sheet extends StatelessWidget {
               _Total(
                 value: route.totalDistanceM == null
                     ? '–'
-                    : formatKm(route.totalDistanceM!, locale),
-                unit: ' km',
+                    : formatDistanceValue(route.totalDistanceM!, units, locale),
+                unit: ' ${unitLabel(units)}',
                 label: l.optimizedDistance,
               ),
               _Total(
@@ -238,7 +247,7 @@ class _Sheet extends StatelessWidget {
             subtitle: [
               if (s.district != null) s.district!,
               if (_legDistance(route, s) != null)
-                '${formatKm(_legDistance(route, s)!, locale)} km',
+                formatDistance(_legDistance(route, s)!, units, locale),
             ].join(' · '),
             chips: [
               if (s.packageCount > 1)

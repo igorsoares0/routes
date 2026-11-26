@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_error.dart';
+import '../../../core/auth/auth_service.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/format/units.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../settings/presentation/me_controller.dart';
 import '../domain/route_summary.dart';
 import 'routes_controller.dart';
 
@@ -92,14 +94,15 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
   }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends ConsumerWidget {
   const _Header({required this.date});
   final String date;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final c = Theme.of(context).extension<RotasColors>()!;
+    final user = ref.watch(authStateProvider).value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 22, 12, 6),
       child: Row(
@@ -125,6 +128,27 @@ class _Header extends StatelessWidget {
               onPressed: () => context.push('/dev/components'),
             ),
           ],
+          if (user != null)
+            Semantics(
+              button: true,
+              label: l.accountMenu,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => context.push('/settings'),
+                child: CircleAvatar(
+                  radius: 22,
+                  backgroundColor: c.ink,
+                  child: Text(
+                    user.initials,
+                    style: TextStyle(
+                      color: c.paper,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -194,7 +218,11 @@ class _RouteTile extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final (day, month) = dayAndMonth(route.displayDate, locale);
     final detail = route.totalDistanceM != null
-        ? l.routeDistanceKm(formatKm(route.totalDistanceM!, locale))
+        ? formatDistance(
+            route.totalDistanceM!,
+            ref.watch(unitsProvider),
+            locale,
+          )
         : l.routeNotOptimized;
 
     return InkWell(

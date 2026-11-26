@@ -10,15 +10,28 @@ import 'package:routesmobile/features/routes/domain/route_summary.dart';
 import 'package:routesmobile/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:routesmobile/core/auth/auth_service.dart';
+
+import 'package:routesmobile/features/settings/data/me_repository.dart';
+
+import 'fake_auth.dart';
+import 'fake_me.dart';
 import 'fake_location.dart';
 
 class NoRoutes extends RoutesRepository {
-  NoRoutes() : super(ApiClient());
+  NoRoutes([this.routes = const []]) : super(ApiClient());
+  final List<RouteSummary> routes;
   @override
-  Future<List<RouteSummary>> list() async => [];
+  Future<List<RouteSummary>> list() async => routes;
 }
 
-Future<Widget> start(Map<String, Object> stored, FakeLocation loc) async {
+Future<Widget> start(
+  Map<String, Object> stored,
+  FakeLocation loc, {
+  FakeAuth? auth,
+  FakeMe? me,
+  List<RouteSummary>? routes,
+}) async {
   // Celular em português (o padrão dos testes é inglês).
   TestWidgetsFlutterBinding.instance.platformDispatcher.localesTestValue = [
     const Locale('pt', 'BR'),
@@ -28,8 +41,12 @@ Future<Widget> start(Map<String, Object> stored, FakeLocation loc) async {
   return ProviderScope(
     overrides: [
       prefsProvider.overrideWithValue(prefs),
-      routesRepositoryProvider.overrideWithValue(NoRoutes()),
+      routesRepositoryProvider.overrideWithValue(NoRoutes(routes ?? [])),
+      meRepositoryProvider.overrideWithValue(me ?? FakeMe()),
       locationServiceProvider.overrideWithValue(loc),
+      authServiceProvider.overrideWithValue(
+        auth ?? FakeAuth(user: FakeAuth.driver),
+      ),
     ],
     child: const RotasApp(),
   );

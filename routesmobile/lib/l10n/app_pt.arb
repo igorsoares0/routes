@@ -43,14 +43,6 @@
   "routesEmptyStep3Body": "A ordem e os horários ficam prontos",
   "routesSectionAll": "Suas rotas",
   "routeNotOptimized": "ainda não otimizada",
-  "routeDistanceKm": "{km} km",
-  "@routeDistanceKm": {
-    "placeholders": {
-      "km": {
-        "type": "String"
-      }
-    }
-  },
   "routeDefaultName": "Rota de {date}",
   "@routeDefaultName": {
     "placeholders": {
@@ -226,7 +218,7 @@
   "optimizedDistance": "distância",
   "optimizedDuration": "duração",
   "optimizedEnd": "término",
-  "optimizedSaved": "−{km} km",
+  "optimizedSaved": "−{km}",
   "@optimizedSaved": {
     "placeholders": {
       "km": {
@@ -295,5 +287,80 @@
   "configUseLocation": "Usar minha localização",
   "configTypeAddress": "Digitar endereço",
   "configMyLocation": "Minha localização",
-  "configLocating": "Pegando sua posição…"
+  "configLocating": "Pegando sua posição…",
+  "loginTitle": "Sua rota do dia, na ordem certa.",
+  "loginBody": "Cole a lista, otimize e saia entregando.",
+  "loginGoogle": "Continuar com Google",
+  "loginApple": "Continuar com Apple",
+  "loginEmail": "Entrar com e-mail",
+  "loginTermsPrefix": "Ao continuar, você aceita os ",
+  "loginTerms": "Termos de uso",
+  "loginTermsAnd": " e a ",
+  "loginPrivacy": "Política de privacidade",
+  "languageName": "Português",
+  "languageSystem": "Idioma do celular",
+  "languagePick": "Idioma",
+  "emailTitleSignIn": "Entrar com e-mail",
+  "emailTitleSignUp": "Criar conta",
+  "emailField": "E-mail",
+  "passwordField": "Senha",
+  "passwordHint": "Mínimo de 6 caracteres",
+  "emailSignIn": "Entrar",
+  "emailSignUp": "Criar conta",
+  "emailToSignUp": "Não tem conta? Criar conta",
+  "emailToSignIn": "Já tem conta? Entrar",
+  "emailForgot": "Esqueci a senha",
+  "emailResetSent": "Se esse e-mail tiver conta, enviamos um link para criar uma senha nova.",
+  "authErrorInvalid": "E-mail ou senha incorretos.",
+  "authErrorEmailInUse": "Já existe uma conta com esse e-mail. Entre com ele.",
+  "authErrorWeak": "Senha fraca: use pelo menos 6 caracteres.",
+  "authErrorEmail": "Esse e-mail não parece válido.",
+  "authErrorTooMany": "Muitas tentativas. Espere um pouco e tente de novo.",
+  "authErrorNetwork": "Sem conexão. Confira a internet.",
+  "authErrorUnknown": "Não deu para entrar agora. Tente de novo.",
+  "accountMenu": "Conta",
+  "signOut": "Sair",
+  "settingsTitle": "Ajustes",
+  "settingsPlanFree": "Grátis",
+  "settingsOnStreet": "NA RUA",
+  "settingsNavApp": "App de navegação",
+  "settingsServiceTime": "Tempo em cada parada",
+  "settingsDistance": "Distância",
+  "settingsLanguage": "Idioma",
+  "navAuto": "Automático",
+  "navWaze": "Waze",
+  "navGoogle": "Google Maps",
+  "navApple": "Apple Maps",
+  "unitsKm": "Quilômetros",
+  "unitsMi": "Milhas",
+  "minutesShort": "{count} min",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serviceTimeHint": "Vale para as paradas que você adicionar daqui pra frente.",
+  "settingsSubscription": "ASSINATURA",
+  "settingsPlanFreeRow": "Plano grátis",
+  "settingsSoon": "Em breve",
+  "settingsRestore": "Restaurar compras",
+  "settingsYourData": "SEUS DADOS",
+  "settingsExport": "Exportar meus dados",
+  "settingsExportFormat": "JSON",
+  "settingsDelete": "Excluir conta",
+  "deleteTitle": "Excluir sua conta?",
+  "deleteBody": "Suas rotas e paradas são apagadas na hora e a conta deixa de existir. Não dá para desfazer.",
+  "deleteConfirm": "Excluir para sempre",
+  "deleteDone": "Conta excluída.",
+  "settingsVersion": "versão {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSubject": "Meus dados do Rotas"
 }

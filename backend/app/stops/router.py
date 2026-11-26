@@ -12,6 +12,7 @@ from app.models import User
 from app.schemas import JobAccepted, StopOut, StopPatch, StopsAdded, StopsCreate
 from app.services import Services
 from app.stops import service
+from app.users.service import prefs_of
 
 router = APIRouter(prefix="/v1", tags=["stops"])
 
@@ -32,12 +33,16 @@ async def add_stops(
     route = await service.owned_route(session, user, route_id)
     service.ensure_editable(route)
     if len(body.stops) > svc.settings.sync_geocode_max_entries:
-        payload = {"route_id": str(route.id), "entries": [e.model_dump() for e in body.stops]}
+        payload = {
+            "route_id": str(route.id),
+            "entries": [e.model_dump() for e in body.stops],
+            "service_time_s": prefs_of(user).service_time_s,
+        }
         job = await queue.enqueue(session, "geocode_stops", payload, user.id)
         return JSONResponse(
             status_code=202, content=JobAccepted(job_id=job.id, status=job.status).model_dump()
         )
-    result = await service.add_stops(session, svc, route, body.stops)
+    result = await service.add_stops(session, svc, route, body.stops, prefs_of(user).service_time_s)
     return StopsAdded(
         stops=[service.stop_out(s, route.timezone) for s in result.stops], summary=result.summary
     )

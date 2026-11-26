@@ -96,11 +96,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routeNotOptimized => 'aún sin optimizar';
 
   @override
-  String routeDistanceKm(String km) {
-    return '$km km';
-  }
-
-  @override
   String routeDefaultName(String date) {
     return 'Ruta del $date';
   }
@@ -486,7 +481,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String optimizedSaved(String km) {
-    return '−$km km';
+    return '−$km';
   }
 
   @override
@@ -636,4 +631,197 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get configLocating => 'Obteniendo tu posición…';
+
+  @override
+  String get loginTitle => 'Tu ruta del día, en el orden correcto.';
+
+  @override
+  String get loginBody => 'Pega la lista, optimiza y sal a entregar.';
+
+  @override
+  String get loginGoogle => 'Continuar con Google';
+
+  @override
+  String get loginApple => 'Continuar con Apple';
+
+  @override
+  String get loginEmail => 'Entrar con correo';
+
+  @override
+  String get loginTermsPrefix => 'Al continuar, aceptas los ';
+
+  @override
+  String get loginTerms => 'Términos de uso';
+
+  @override
+  String get loginTermsAnd => ' y la ';
+
+  @override
+  String get loginPrivacy => 'Política de privacidad';
+
+  @override
+  String get languageName => 'Español';
+
+  @override
+  String get languageSystem => 'Idioma del teléfono';
+
+  @override
+  String get languagePick => 'Idioma';
+
+  @override
+  String get emailTitleSignIn => 'Entrar con correo';
+
+  @override
+  String get emailTitleSignUp => 'Crear cuenta';
+
+  @override
+  String get emailField => 'Correo';
+
+  @override
+  String get passwordField => 'Contraseña';
+
+  @override
+  String get passwordHint => 'Mínimo 6 caracteres';
+
+  @override
+  String get emailSignIn => 'Entrar';
+
+  @override
+  String get emailSignUp => 'Crear cuenta';
+
+  @override
+  String get emailToSignUp => '¿No tienes cuenta? Crear cuenta';
+
+  @override
+  String get emailToSignIn => '¿Ya tienes cuenta? Entrar';
+
+  @override
+  String get emailForgot => 'Olvidé mi contraseña';
+
+  @override
+  String get emailResetSent =>
+      'Si este correo tiene cuenta, enviamos un enlace para crear una contraseña nueva.';
+
+  @override
+  String get authErrorInvalid => 'Correo o contraseña incorrectos.';
+
+  @override
+  String get authErrorEmailInUse =>
+      'Ya existe una cuenta con este correo. Entra con ella.';
+
+  @override
+  String get authErrorWeak => 'Contraseña débil: usa al menos 6 caracteres.';
+
+  @override
+  String get authErrorEmail => 'Este correo no parece válido.';
+
+  @override
+  String get authErrorTooMany =>
+      'Demasiados intentos. Espera un poco e inténtalo de nuevo.';
+
+  @override
+  String get authErrorNetwork => 'Sin conexión. Revisa internet.';
+
+  @override
+  String get authErrorUnknown =>
+      'No pudimos iniciar sesión ahora. Inténtalo de nuevo.';
+
+  @override
+  String get accountMenu => 'Cuenta';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsPlanFree => 'Gratis';
+
+  @override
+  String get settingsOnStreet => 'EN LA CALLE';
+
+  @override
+  String get settingsNavApp => 'App de navegación';
+
+  @override
+  String get settingsServiceTime => 'Tiempo en cada parada';
+
+  @override
+  String get settingsDistance => 'Distancia';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get navAuto => 'Automático';
+
+  @override
+  String get navWaze => 'Waze';
+
+  @override
+  String get navGoogle => 'Google Maps';
+
+  @override
+  String get navApple => 'Apple Maps';
+
+  @override
+  String get unitsKm => 'Kilómetros';
+
+  @override
+  String get unitsMi => 'Millas';
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get serviceTimeHint =>
+      'Vale para las paradas que agregues de ahora en adelante.';
+
+  @override
+  String get settingsSubscription => 'SUSCRIPCIÓN';
+
+  @override
+  String get settingsPlanFreeRow => 'Plan gratis';
+
+  @override
+  String get settingsSoon => 'Próximamente';
+
+  @override
+  String get settingsRestore => 'Restaurar compras';
+
+  @override
+  String get settingsYourData => 'TUS DATOS';
+
+  @override
+  String get settingsExport => 'Exportar mis datos';
+
+  @override
+  String get settingsExportFormat => 'JSON';
+
+  @override
+  String get settingsDelete => 'Eliminar cuenta';
+
+  @override
+  String get deleteTitle => '¿Eliminar tu cuenta?';
+
+  @override
+  String get deleteBody =>
+      'Tus rutas y paradas se borran en el acto y la cuenta deja de existir. No se puede deshacer.';
+
+  @override
+  String get deleteConfirm => 'Eliminar para siempre';
+
+  @override
+  String get deleteDone => 'Cuenta eliminada.';
+
+  @override
+  String settingsVersion(String version) {
+    return 'versión $version';
+  }
+
+  @override
+  String get exportSubject => 'Mis datos de Rotas';
 }

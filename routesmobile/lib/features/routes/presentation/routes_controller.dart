@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/auth/auth_service.dart';
 import '../data/routes_repository.dart';
 import '../domain/route_summary.dart';
 
@@ -8,8 +9,10 @@ class RoutesController extends AsyncNotifier<List<RouteSummary>> {
   RoutesRepository get _repo => ref.read(routesRepositoryProvider);
 
   @override
-  Future<List<RouteSummary>> build() =>
-      ref.watch(routesRepositoryProvider).list();
+  Future<List<RouteSummary>> build() {
+    ref.watch(authStateProvider); // outro usuário = outra lista
+    return ref.watch(routesRepositoryProvider).list();
+  }
 
   Future<void> refresh() async {
     state = await AsyncValue.guard(_repo.list);

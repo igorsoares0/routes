@@ -100,8 +100,13 @@ def invalidate_order(route: Route) -> None:
 
 
 async def add_stops(
-    session: AsyncSession, svc: Services, route: Route, entries: list[NewStop]
+    session: AsyncSession,
+    svc: Services,
+    route: Route,
+    entries: list[NewStop],
+    service_s: int | None = None,
 ) -> AddResult:
+    """service_s: tempo em cada parada das paradas novas (preferência do usuário, RF-02)."""
     ensure_editable(route)
     ctx = await route_context(svc, route)
     usage = GeocodeUsage()
@@ -113,7 +118,7 @@ async def add_stops(
     by_key: dict[str, Stop] = {s.address_key: s for s in existing if s.address_key}
     touched: dict[uuid.UUID | int, Stop] = {}
     new_count, grouped = 0, 0
-    default_service = svc.settings.default_service_s
+    default_service = service_s if service_s is not None else svc.settings.default_service_s
 
     for entry, g in zip(entries, geocoded, strict=True):
         stop = by_key.get(g.address_key)
