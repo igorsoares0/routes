@@ -45,7 +45,7 @@ class FakeRepo extends RouteRepository {
   }
 
   @override
-  Future<int> optimize(String id) async {
+  Future<int> optimize(String id, {LonLat? from}) async {
     optimizeCalls++;
     return 42;
   }

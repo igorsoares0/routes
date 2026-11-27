@@ -9,6 +9,7 @@ import 'app/router.dart';
 import 'core/locale.dart';
 import 'core/prefs.dart';
 import 'core/theme/rotas_theme.dart';
+import 'features/run/data/sync_service.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -16,11 +17,13 @@ Future<void> main() async {
   await Firebase.initializeApp(); // Android: lê android/app/google-services.json
   await initializeDateFormatting(); // datas em pt, en e es (intl)
   final prefs = await SharedPreferences.getInstance();
+  final container = ProviderContainer(
+    overrides: [prefsProvider.overrideWithValue(prefs)],
+  );
+  // Fila de ações feitas sem sinal: envia sempre que der (doc §15).
+  container.read(syncServiceProvider).start();
   runApp(
-    ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs)],
-      child: const RotasApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const RotasApp()),
   );
 }
 

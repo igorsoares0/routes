@@ -10,6 +10,7 @@ import '../../../core/format/units.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../run/presentation/run_controller.dart';
 import '../../settings/presentation/me_controller.dart';
 import '../domain/route_summary.dart';
 import 'routes_controller.dart';
@@ -60,6 +61,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Header(date: formatHeaderDate(DateTime.now(), locale)),
+            const _RunningBanner(),
             Expanded(
               child: switch (routes) {
                 AsyncData(:final value) when value.isEmpty =>
@@ -88,6 +90,61 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Rota em andamento guardada no celular: abre mesmo sem sinal (doc §18, offline).
+class _RunningBanner extends ConsumerWidget {
+  const _RunningBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final c = Theme.of(context).extension<RotasColors>()!;
+    final running = ref.watch(localRunningProvider).value ?? const [];
+    if (running.isEmpty) return const SizedBox.shrink();
+    final r = running.first;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Material(
+        color: c.ink,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => context.push('/routes/${r.id}/run'),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+            child: Row(
+              children: [
+                Icon(Icons.local_shipping_outlined, color: c.paper),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l.homeRunning(r.name),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: c.paper,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Text(
+                  l.homeContinue,
+                  style: TextStyle(
+                    color: c.accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: c.accent),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -226,11 +283,11 @@ class _RouteTile extends ConsumerWidget {
         : l.routeNotOptimized;
 
     return InkWell(
-      onTap: () => context.push(
-        route.routeStatus == RouteStatus.optimized
-            ? '/routes/${route.id}/optimized'
-            : '/routes/${route.id}',
-      ),
+      onTap: () => context.push(switch (route.routeStatus) {
+        RouteStatus.optimized => '/routes/${route.id}/optimized',
+        RouteStatus.inProgress || RouteStatus.done => '/routes/${route.id}/run',
+        _ => '/routes/${route.id}',
+      }),
       onLongPress: () => _showActions(context, ref),
       child: Container(
         constraints: const BoxConstraints(minHeight: 64),

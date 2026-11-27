@@ -64,7 +64,7 @@ async def process_one(svc: Services) -> bool:
             if status == "failed" and job["kind"] == "optimize_route":
                 route = await s.get(Route, uuid.UUID(job["payload"]["route_id"]))
                 if route is not None and route.status == "optimizing":
-                    route.status = "draft"
+                    route.status = route.resting_status
             await s.commit()
         log.warning("job %s %s → %s (%s)", job["id"], job["kind"], status, exc)
     return True

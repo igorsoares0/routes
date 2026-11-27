@@ -11,11 +11,16 @@ import '../utils/polyline.dart';
 
 /// Mapa da rota otimizada (guia visual, seção Mapa): trajeto em laranja sobre contorno,
 /// paradas numeradas (âmbar se a posição é duvidosa) e partida.
+///
+/// [run] = execução (guia, "Marcadores"): só o trecho atual em laranja, os próximos
+/// tracejados; parada atual laranja, pendentes brancas com borda, feitas viram ponto cinza;
+/// posição do motorista no mapa (RF-47).
 typedef RouteMapBuilder = Widget Function({
   Key? key,
   required RouteDetail route,
   required double bottomInset,
   Stop? focus,
+  bool run,
 });
 
 Widget _mapLibreRouteMap({
@@ -23,7 +28,14 @@ Widget _mapLibreRouteMap({
   required RouteDetail route,
   required double bottomInset,
   Stop? focus,
-}) => _RouteMap(key: key, route: route, bottomInset: bottomInset, focus: focus);
+  bool run = false,
+}) => _RouteMap(
+  key: key,
+  route: route,
+  bottomInset: bottomInset,
+  focus: focus,
+  run: run,
+);
 
 /// Nos testes, troca-se por um mapa falso (o MapLibre precisa de plataforma nativa).
 final routeMapBuilderProvider = Provider<RouteMapBuilder>(
@@ -36,11 +48,13 @@ class _RouteMap extends StatefulWidget {
     required this.route,
     required this.bottomInset,
     this.focus,
+    this.run = false,
   });
 
   final RouteDetail route;
   final double bottomInset;
   final Stop? focus;
+  final bool run;
 
   @override
   State<_RouteMap> createState() => _RouteMapState();
@@ -70,10 +84,10 @@ class _RouteMapState extends State<_RouteMap> {
     'type': 'FeatureCollection',
     'features': [
       for (final leg in widget.route.legs)
-        if (leg.polyline6.isNotEmpty)
+        if (leg.polyline6.isNotEmpty && _legKind(leg) != 'done')
           {
             'type': 'Feature',
-            'properties': <String, dynamic>{},
+            'properties': <String, dynamic>{'kind': _legKind(leg)},
             'geometry': {
               'type': 'LineString',
               'coordinates': decodePolyline(leg.polyline6),
@@ -87,9 +101,27 @@ class _RouteMapState extends State<_RouteMap> {
     'features': [
       for (final s in widget.route.ordered)
         if (s.location != null)
-          _point(s.location!, {'n': '${s.sequence}', 'review': s.needsReview}),
+          _point(s.location!, {
+            'n': '${s.sequence}',
+            'review': s.needsReview,
+            'state': _stopState(s),
+          }),
     ],
   };
+
+  /// plan = mapa da rota otimizada; na execução: current | pending | done.
+  String _legKind(Leg leg) {
+    if (!widget.run) return 'plan';
+    final cur = widget.route.currentLeg;
+    if (widget.route.isDone || leg.idx < cur) return 'done';
+    return leg.idx == cur ? 'current' : 'next';
+  }
+
+  String _stopState(Stop s) {
+    if (!widget.run) return 'plan';
+    if (!s.isPending) return 'done';
+    return s.id == widget.route.nextStop?.id ? 'current' : 'pending';
+  }
 
   Map<String, dynamic> _startGeoJson() => {
     'type': 'FeatureCollection',
@@ -109,15 +141,40 @@ class _RouteMapState extends State<_RouteMap> {
     if (map == null) return;
     final c = RotasColors.light;
     await map.addGeoJsonSource('route', _routeGeoJson());
+    const solid = [
+      'in',
+      ['get', 'kind'],
+      [
+        'literal',
+        ['plan', 'current'],
+      ],
+    ];
+    await map.addLineLayer(
+      'route',
+      'route-next',
+      const LineLayerProperties(
+        lineColor: '#9C958A',
+        lineWidth: 4,
+        lineDasharray: [0.5, 2],
+        lineCap: 'round',
+      ),
+      filter: [
+        '==',
+        ['get', 'kind'],
+        'next',
+      ],
+      enableInteraction: false,
+    );
     await map.addLineLayer(
       'route',
       'route-casing',
-      const LineLayerProperties(
-        lineColor: '#ECE8E0',
+      LineLayerProperties(
+        lineColor: widget.run ? '#FFFFFF' : '#ECE8E0',
         lineWidth: 10,
         lineJoin: 'round',
         lineCap: 'round',
       ),
+      filter: solid,
       enableInteraction: false,
     );
     await map.addLineLayer(
@@ -129,6 +186,7 @@ class _RouteMapState extends State<_RouteMap> {
         lineJoin: 'round',
         lineCap: 'round',
       ),
+      filter: solid,
       enableInteraction: false,
     );
     await map.addGeoJsonSource('start', _startGeoJson());
@@ -148,33 +206,88 @@ class _RouteMapState extends State<_RouteMap> {
       'stops',
       'stops-badge',
       CircleLayerProperties(
-        circleRadius: 12,
-        circleColor: [
-          'case',
-          ['get', 'review'],
-          _hex(c.warnMark),
-          _hex(c.ink),
+        circleRadius: [
+          'match',
+          ['get', 'state'],
+          'current',
+          16,
+          'done',
+          6,
+          12,
         ],
-        circleStrokeColor: '#FFFFFF',
-        circleStrokeWidth: 2,
+        circleColor: [
+          'match',
+          ['get', 'state'],
+          'current',
+          _hex(c.accent),
+          'done',
+          '#B5AEA1',
+          'pending',
+          '#FFFFFF',
+          [
+            'case',
+            ['get', 'review'],
+            _hex(c.warnMark),
+            _hex(c.ink),
+          ],
+        ],
+        circleStrokeColor: [
+          'match',
+          ['get', 'state'],
+          'pending',
+          _hex(c.ink),
+          '#FFFFFF',
+        ],
+        circleStrokeWidth: [
+          'match',
+          ['get', 'state'],
+          'done',
+          0,
+          2,
+        ],
       ),
       enableInteraction: false,
     );
     await map.addSymbolLayer(
       'stops',
       'stops-number',
-      const SymbolLayerProperties(
-        textField: ['get', 'n'],
-        textFont: ['Noto Sans Bold'],
-        textSize: 11,
-        textColor: '#FFFFFF',
+      SymbolLayerProperties(
+        textField: [
+          'match',
+          ['get', 'state'],
+          'done',
+          '',
+          ['get', 'n'],
+        ],
+        textFont: const ['Noto Sans Bold'],
+        textSize: [
+          'match',
+          ['get', 'state'],
+          'current',
+          14,
+          11,
+        ],
+        textColor: [
+          'match',
+          ['get', 'state'],
+          'pending',
+          _hex(c.ink),
+          '#FFFFFF',
+        ],
         textAllowOverlap: true,
         textIgnorePlacement: true,
       ),
       enableInteraction: false,
     );
     _ready = true;
-    await _fit();
+    final f = widget.focus?.location;
+    if (widget.run && f != null) {
+      await _map?.animateCamera(
+        CameraUpdate.newLatLngZoom(LatLng(f.lat, f.lon), 15),
+      );
+    } else {
+      await _fit();
+    }
   }
 
   Future<void> _fit() async {
@@ -220,6 +333,9 @@ class _RouteMapState extends State<_RouteMap> {
       onMapCreated: (m) => _map = m,
       onStyleLoadedCallback: _onStyleLoaded,
       compassEnabled: false,
+      // Execução: ponto azul do motorista (permissão "durante o uso" já pedida no início)
+      myLocationEnabled: widget.run,
+      myLocationRenderMode: MyLocationRenderMode.normal,
       rotateGesturesEnabled: false,
       tiltGesturesEnabled: false,
       attributionButtonPosition: AttributionButtonPosition.topRight,

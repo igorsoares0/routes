@@ -14,7 +14,10 @@ import 'package:routesmobile/features/routes/data/route_repository.dart';
 import 'package:routesmobile/features/routes/data/routes_repository.dart';
 import 'package:routesmobile/features/routes/domain/route_detail.dart';
 import 'package:routesmobile/features/routes/domain/route_summary.dart';
+import 'package:routesmobile/features/run/data/run_repository.dart';
 import 'package:routesmobile/l10n/app_localizations.dart';
+
+import 'fake_run.dart';
 
 class FakeRepo extends RouteRepository {
   FakeRepo(this.detail) : super(ApiClient());
@@ -49,6 +52,7 @@ Widget fakeMap({
   required RouteDetail route,
   required double bottomInset,
   Stop? focus,
+  bool run = false,
 }) => Container(
   key: key,
   color: Colors.grey,
@@ -102,7 +106,11 @@ RouteDetail optimized({String status = 'optimized'}) => RouteDetail(
   unassigned: const [Unassigned(stopId: 'c', reason: 'time_window')],
 ); // fmt: skip
 
-Widget app(FakeRepo repo, {String at = '/routes/r1/optimized'}) {
+Widget app(
+  FakeRepo repo, {
+  String at = '/routes/r1/optimized',
+  FakeRunRepository? run,
+}) {
   final router = GoRouter(
     initialLocation: at,
     routes: [
@@ -124,6 +132,7 @@ Widget app(FakeRepo repo, {String at = '/routes/r1/optimized'}) {
             builder: (_, _) => const ReorderScreen(routeId: 'r1'),
           ),
           GoRoute(path: 'review', builder: (_, _) => const Text('revisão')),
+          GoRoute(path: 'run', builder: (_, _) => const Text('execução')),
         ],
       ),
     ],
@@ -133,6 +142,7 @@ Widget app(FakeRepo repo, {String at = '/routes/r1/optimized'}) {
       routeRepositoryProvider.overrideWithValue(repo),
       routesRepositoryProvider.overrideWithValue(NoRoutes()),
       routeMapBuilderProvider.overrideWithValue(fakeMap),
+      if (run != null) runRepositoryProvider.overrideWithValue(run),
     ],
     child: MaterialApp.router(
       theme: buildRotasTheme(Brightness.light),
@@ -186,6 +196,20 @@ void main() {
     await tester.tap(find.text('Avenida Unisinos, 950'));
     await tester.pump();
     expect(find.text('foco: a'), findsOneWidget);
+  });
+
+  testWidgets('iniciar rota guarda no celular e abre a execução', (
+    tester,
+  ) async {
+    await tall(tester);
+    final run = FakeRunRepository(optimized());
+    await tester.pumpWidget(app(FakeRepo(optimized()), run: run));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Iniciar rota'));
+    await tester.pumpAndSettle();
+    expect(find.text('execução'), findsOneWidget);
+    expect(run.saved, isNotNull);
+    expect(run.current!.status, 'in_progress');
   });
 
   testWidgets('rota mudou depois de otimizar: avisa para reotimizar', (

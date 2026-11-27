@@ -10,6 +10,8 @@ abstract class Prefs with _$Prefs {
     @Default('km') String units,
     String? navApp,
     @Default(120) int serviceTimeS,
+    // "Entregue" abre o comprovante (foto, observação); desligado marca direto (ADR-023)
+    @Default(true) bool proofOnDelivery,
   }) = _Prefs;
 
   factory Prefs.fromJson(Map<String, dynamic> json) => _$PrefsFromJson(json);

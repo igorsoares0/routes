@@ -29,11 +29,18 @@ class RouteRepository {
 
   /// Pede a otimização e devolve o job. Se a rota já estava otimizando, devolve o job em
   /// andamento (route_busy traz o id nos detalhes).
-  Future<int> optimize(String id) async {
+  ///
+  /// [from] = reotimizar só o que falta a partir de onde o motorista está (rota em andamento).
+  Future<int> optimize(String id, {LonLat? from}) async {
     try {
       final data = await _api.post<Map<String, dynamic>>(
         '/v1/routes/$id/optimize',
-        data: {'mode': 'full'},
+        data: from == null
+            ? {'mode': 'full'}
+            : {
+                'mode': 'remaining',
+                'from': {'lon': from.lon, 'lat': from.lat},
+              },
       );
       return data['job_id'] as int;
     } on ApiError catch (e) {

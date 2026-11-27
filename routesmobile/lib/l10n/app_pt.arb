@@ -242,7 +242,6 @@
   "optimizedReorder": "Reordenar à mão",
   "optimizedEditStops": "Editar paradas",
   "optimizedStart": "Iniciar rota",
-  "optimizedStartSoon": "Iniciar a rota (entregar, comprovante) chega na etapa 4.",
   "optimizedFrom": "Partida",
   "optimizedBackToStart": "Volta ao início",
   "optimizedArrival": "Chegada",
@@ -365,5 +364,177 @@
   "exportSubject": "Meus dados do Rotas",
   "suggestExact": "número confirmado",
   "suggestApprox": "número aproximado",
-  "suggestStreet": "escolha e digite o número"
+  "suggestStreet": "escolha e digite o número",
+  "runProgress": "{done} de {total}",
+  "@runProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "runEndsAt": "fim {time}",
+  "@runEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "runNextStop": "Próxima parada",
+  "runEtaCaption": "previsto",
+  "runNavigate": "Navegar",
+  "runNavigateIn": "no {app}",
+  "@runNavigateIn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "runNavigateFailed": "Não foi possível abrir o app de navegação.",
+  "runDelivered": "Entregue",
+  "runNotDelivered": "Não entregue",
+  "runSkip": "Pular",
+  "runSkipped": "Pulada",
+  "runReoptimize": "Reotimizar",
+  "runFinishDay": "Encerrar dia",
+  "runArrived": "Chegou? Está a {meters} m.",
+  "@runArrived": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "runMarkDelivered": "Marcar entregue",
+  "runPendingSync": "{count, plural, =1{1 ação esperando sinal} other{{count} ações esperando sinal}}",
+  "@runPendingSync": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runUndo": "Desfazer",
+  "runDoneDelivered": "Parada {n} entregue",
+  "@runDoneDelivered": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "runDoneFailed": "Parada {n}: não entregue",
+  "@runDoneFailed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "runDoneSkipped": "Parada {n} pulada",
+  "@runDoneSkipped": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonAbsent": "Ninguém atendeu",
+  "reasonNotFound": "Endereço não encontrado",
+  "reasonRefused": "Recusado",
+  "reasonOther": "Outro motivo",
+  "runFinishTitle": "Encerrar o dia?",
+  "runFinishBody": "{count, plural, =0{Todas as paradas foram feitas.} =1{1 parada ainda está pendente e fica assim.} other{{count} paradas ainda estão pendentes e ficam assim.}}",
+  "@runFinishBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runFinishConfirm": "Encerrar",
+  "runReoptimizing": "Reotimizando o que falta…",
+  "runReoptimizeOffline": "Para reotimizar é preciso sinal. Suas entregas estão guardadas.",
+  "runReoptimizeFailed": "Não deu para reotimizar agora. Tente de novo.",
+  "runNoLocation": "Não achamos sua posição. Confira o GPS.",
+  "runCompleteBody": "{delivered} entregues · {failed} não entregues · {skipped} puladas",
+  "@runCompleteBody": {
+    "placeholders": {
+      "delivered": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "runBackToRoutes": "Voltar às rotas",
+  "runNoNext": "Não sobrou parada pendente na ordem.",
+  "runStops": "Paradas",
+  "runNotSaved": "Esta rota não está guardada no celular. Conecte-se à internet para abrir.",
+  "homeRunning": "Em andamento: {name}",
+  "@homeRunning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeContinue": "Continuar",
+  "proofTitle": "Comprovante",
+  "proofClose": "Fechar",
+  "proofTakePhoto": "Tirar foto",
+  "proofPhotoHint": "Opcional · porta, pacote ou quem recebeu",
+  "proofRetake": "Trocar foto",
+  "proofRemovePhoto": "Remover",
+  "proofAddPhoto": "Adicionar foto",
+  "proofCameraFailed": "Não foi possível abrir a câmera.",
+  "proofNote": "Observação",
+  "proofNoteHint": "Ex.: deixado com o porteiro Jorge",
+  "proofNoteOptional": "Observação (opcional)",
+  "proofWhatHappened": "O que aconteceu?",
+  "proofConfirmNext": "Confirmar e ir para a {n}",
+  "@proofConfirmNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proofRegisterNext": "Registrar e ir para a {n}",
+  "@proofRegisterNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "proofConfirmLast": "Confirmar e concluir",
+  "proofRegisterLast": "Registrar e concluir",
+  "proofSavedOffline": "Salvo no aparelho. Sobe quando o sinal voltar.",
+  "settingsProofOnDelivery": "Comprovante na entrega",
+  "settingsProofOnDeliveryHint": "Ao tocar em Entregue, abre foto e observação",
+  "summaryClosed": "Dia fechado.",
+  "summaryDeliveredOf": "{total, plural, =1{de 1 parada\nentregue} other{de {total} paradas\nentregues}}",
+  "@summaryDeliveredOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryDistance": "Distância",
+  "summaryTime": "Tempo na rua",
+  "summarySaved": "a menos do que rodando na ordem da lista",
+  "summaryNotDelivered": "Não entregues",
+  "summaryNotVisited": "Não visitada",
+  "summaryDuplicate": "Duplicar para amanhã"
 }

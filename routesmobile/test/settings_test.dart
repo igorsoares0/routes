@@ -84,10 +84,28 @@ void main() {
     });
   });
 
+  testWidgets('comprovante na entrega: liga por padrão e desliga', (
+    tester,
+  ) async {
+    final me = FakeMe();
+    await openSettings(tester, me);
+    final toggle = find.byType(Switch);
+    await tester.ensureVisible(toggle);
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(me.patches.last, {
+      'prefs': {'proof_on_delivery': false},
+    });
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+  });
+
   testWidgets('excluir conta pede confirmação, apaga e sai', (tester) async {
     final me = FakeMe();
     final auth = FakeAuth(user: FakeAuth.driver);
     await openSettings(tester, me, auth: auth);
+    await tester.ensureVisible(find.text('Excluir conta'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Excluir conta'));
     await tester.pumpAndSettle();
     expect(find.text('Excluir sua conta?'), findsOneWidget);
@@ -95,6 +113,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(me.deleted, false);
 
+    await tester.ensureVisible(find.text('Excluir conta'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Excluir conta'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Excluir para sempre'));

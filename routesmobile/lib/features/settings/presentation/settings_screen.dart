@@ -249,6 +249,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () => _pickServiceTime(l),
                   ),
                   _Row(
+                    title: l.settingsProofOnDelivery,
+                    subtitle: l.settingsProofOnDeliveryHint,
+                    onTap: () => _run(
+                      () => _me.setPrefs({
+                        'proof_on_delivery': !prefs.proofOnDelivery,
+                      }),
+                    ),
+                    trailing: Switch(
+                      value: prefs.proofOnDelivery,
+                      onChanged: _busy
+                          ? null
+                          : (v) => _run(
+                              () => _me.setPrefs({'proof_on_delivery': v}),
+                            ),
+                    ),
+                  ),
+                  _Row(
                     title: l.settingsDistance,
                     value: prefs.units == 'mi' ? l.unitsMi : l.unitsKm,
                     onTap: () => _pickUnits(l),
@@ -358,10 +375,12 @@ class _Row extends StatelessWidget {
     this.onTap,
     this.danger = false,
     this.last = false,
+    this.trailing,
   });
 
   final String title;
   final String? subtitle, value;
+  final Widget? trailing;
   final VoidCallback? onTap;
   final bool danger, last;
 
@@ -400,7 +419,9 @@ class _Row extends StatelessWidget {
             ),
             if (value != null)
               Text(value!, style: TextStyle(fontSize: 14.5, color: c.ink2)),
-            if (onTap != null && !danger) ...[
+            if (trailing != null)
+              trailing!
+            else if (onTap != null && !danger) ...[
               const SizedBox(width: 4),
               Icon(Icons.chevron_right, color: c.muted),
             ],

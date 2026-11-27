@@ -9,7 +9,9 @@ from app.infra import firebase
 async def test_me_defaults_and_locale_from_device(api) -> None:  # type: ignore[no-untyped-def]
     me = (await api.get("/v1/me", headers={"Accept-Language": "es-MX,es;q=0.9"})).json()
     assert me["locale"] == "es" and me["country"] == "BR"
-    assert me["prefs"] == {"units": "km", "nav_app": None, "service_time_s": 120}
+    assert me["prefs"] == {
+        "units": "km", "nav_app": None, "service_time_s": 120, "proof_on_delivery": True,
+    }  # fmt: skip
 
 
 async def test_patch_prefs_and_service_time_applies_to_new_stops(api) -> None:  # type: ignore[no-untyped-def]
@@ -19,7 +21,13 @@ async def test_patch_prefs_and_service_time_applies_to_new_stops(api) -> None:  
     )
     me = resp.json()
     assert me["locale"] == "en"
-    assert me["prefs"] == {"units": "mi", "nav_app": "waze", "service_time_s": 300}
+    assert me["prefs"] == {
+        "units": "mi", "nav_app": "waze", "service_time_s": 300, "proof_on_delivery": True,
+    }  # fmt: skip
+
+    # Desligar o comprovante na entrega (ADR-023)
+    me = (await api.patch("/v1/me", json={"prefs": {"proof_on_delivery": False}})).json()
+    assert me["prefs"]["proof_on_delivery"] is False and me["prefs"]["units"] == "mi"
 
     # nav_app "auto" volta ao padrão; os outros campos ficam
     me = (await api.patch("/v1/me", json={"prefs": {"nav_app": "auto"}})).json()

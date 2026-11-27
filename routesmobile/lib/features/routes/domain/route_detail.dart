@@ -34,8 +34,12 @@ abstract class Stop with _$Stop {
     @Default(0) int priority,
     int? sequence,
     String? eta, // ISO 8601 no fuso da rota: "2026-11-25T08:12:00-03:00"
-    @Default('pending') String status,
-    String? notes,
+    @Default('pending') String status, // pending | delivered | failed | skipped
+    String? failureReason, // absent | not_found | refused | other
+    @Default(false) bool hasPhoto,
+    String? proofNote, // observação do motorista ao concluir
+    String? notes, // recado do cliente ("Interfone 52")
+    String? completedAt, // ISO 8601 no fuso da rota
   }) = _Stop;
 
   factory Stop.fromJson(Map<String, dynamic> json) => _$StopFromJson(json);
@@ -44,6 +48,8 @@ abstract class Stop with _$Stop {
   String get title => label ?? rawAddress;
 
   bool get hasWindow => timeWindowStart != null || timeWindowEnd != null;
+
+  bool get isPending => status == 'pending';
 }
 
 @freezed
@@ -88,6 +94,9 @@ abstract class RouteDetail with _$RouteDetail {
     int? totalDistanceM,
     int? totalDurationS,
     int? originalDistanceM,
+    @Default(0) int currentLeg,
+    String? startedAt, // ISO 8601 no fuso da rota
+    String? finishedAt,
     @Default([]) List<Stop> stops,
     @Default([]) List<Leg> legs,
     @Default([]) List<Unassigned> unassigned,
@@ -107,6 +116,11 @@ abstract class RouteDetail with _$RouteDetail {
           .routeStatus;
 
   bool get isOptimized => status == 'optimized';
+  bool get isRunning => status == 'in_progress';
+  bool get isDone => status == 'done';
+
+  /// Próxima parada da execução: a primeira pendente na ordem.
+  Stop? get nextStop => ordered.where((s) => s.isPending).firstOrNull;
 
   /// Paradas na ordem otimizada (as que entraram na rota).
   List<Stop> get ordered => [

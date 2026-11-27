@@ -26,6 +26,14 @@ class Settings(BaseSettings):
     suggest_paid_min_chars: int = 4
     suggest_paid_per_user_day: int = 100
 
+    # Fotos de comprovante (doc §19: URL pré-assinada; R2 em produção, MinIO local)
+    storage_endpoint: str = "http://localhost:9010"
+    storage_access_key: str = ""
+    storage_secret_key: str = ""
+    storage_bucket: str = "rotas-proofs"
+    storage_region: str = "auto"  # R2 usa "auto"
+    photo_url_ttl_s: int = 600  # validade curta (doc §21)
+
     valhalla_url: str = "http://localhost:8002"
     vroom_url: str = "http://localhost:3000"
 

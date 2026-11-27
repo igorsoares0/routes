@@ -3,8 +3,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import current_user
 from app.db import get_session
+from app.deps import services
 from app.models import User
 from app.schemas import MePatch, UserOut
+from app.services import Services
 from app.users import service
 
 router = APIRouter(prefix="/v1/me", tags=["me"])
@@ -33,7 +35,9 @@ async def export_me(
 
 @router.delete("", status_code=204)
 async def delete_me(
-    user: User = Depends(current_user), session: AsyncSession = Depends(get_session)
+    user: User = Depends(current_user),
+    session: AsyncSession = Depends(get_session),
+    svc: Services = Depends(services),
 ) -> Response:
-    await service.delete_me(session, user)
+    await service.delete_me(session, user, svc.storage)
     return Response(status_code=204)

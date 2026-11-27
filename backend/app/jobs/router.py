@@ -37,6 +37,6 @@ async def cancel_job(
     if job.kind == "optimize_route":
         route = await session.get(Route, job.payload["route_id"])
         if route is not None and route.status == "optimizing":
-            route.status = "draft"
+            route.status = route.resting_status
     await session.refresh(job)
     return JobOut(id=job.id, kind=job.kind, status=job.status, result=job.result)

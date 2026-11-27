@@ -16,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/route_controller.dart';
+import '../../run/presentation/run_controller.dart';
 import '../../settings/presentation/me_controller.dart';
 
 const _sheetInitial = 0.5;
@@ -334,12 +335,31 @@ class _EndpointRow extends StatelessWidget {
   }
 }
 
-class _Footer extends StatelessWidget {
+class _Footer extends ConsumerStatefulWidget {
   const _Footer({required this.route});
   final RouteDetail route;
 
   @override
+  ConsumerState<_Footer> createState() => _FooterState();
+}
+
+class _FooterState extends ConsumerState<_Footer> {
+  bool _starting = false;
+
+  /// RF-40: guarda a rota no celular, marca como iniciada e abre a execução.
+  Future<void> _start() async {
+    setState(() => _starting = true);
+    try {
+      await ref.read(runActionsProvider).start(widget.route.id);
+      if (mounted) context.pushReplacement('/routes/${widget.route.id}/run');
+    } finally {
+      if (mounted) setState(() => _starting = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final route = widget.route;
     final l = AppLocalizations.of(context);
     final c = Theme.of(context).extension<RotasColors>()!;
     return Container(
@@ -369,11 +389,8 @@ class _Footer extends StatelessWidget {
               child: PrimaryButton(
                 label: l.optimizedStart,
                 icon: Icons.play_arrow,
-                onPressed: route.isOptimized
-                    ? () => ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l.optimizedStartSoon)),
-                      )
-                    : null,
+                loading: _starting,
+                onPressed: route.isOptimized ? _start : null,
               ),
             ),
           ],

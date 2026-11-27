@@ -52,6 +52,14 @@ class LocationService {
     }
   }
 
+  /// Posição enquanto a tela de execução está aberta (a cada ~10 m andados).
+  Stream<LonLat> positions() => Geolocator.getPositionStream(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 10,
+    ),
+  ).map((p) => LonLat(lon: p.longitude, lat: p.latitude));
+
   Future<void> openAppSettings() => Geolocator.openAppSettings();
 
   Future<void> openLocationSettings() => Geolocator.openLocationSettings();

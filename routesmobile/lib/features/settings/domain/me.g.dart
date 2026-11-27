@@ -10,12 +10,14 @@ _Prefs _$PrefsFromJson(Map<String, dynamic> json) => _Prefs(
   units: json['units'] as String? ?? 'km',
   navApp: json['nav_app'] as String?,
   serviceTimeS: (json['service_time_s'] as num?)?.toInt() ?? 120,
+  proofOnDelivery: json['proof_on_delivery'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$PrefsToJson(_Prefs instance) => <String, dynamic>{
   'units': instance.units,
   'nav_app': instance.navApp,
   'service_time_s': instance.serviceTimeS,
+  'proof_on_delivery': instance.proofOnDelivery,
 };
 
 _Me _$MeFromJson(Map<String, dynamic> json) => _Me(

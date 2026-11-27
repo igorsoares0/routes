@@ -28,8 +28,10 @@ class RoutesRepository {
   Future<void> rename(String id, String name) =>
       _api.patch<Map<String, dynamic>>('/v1/routes/$id', data: {'name': name});
 
-  Future<void> duplicate(String id) =>
-      _api.post<Map<String, dynamic>>('/v1/routes/$id/duplicate');
+  /// RF-10. Devolve o id da cópia.
+  Future<String> duplicate(String id) async =>
+      (await _api.post<Map<String, dynamic>>('/v1/routes/$id/duplicate'))['id']
+          as String;
 
   Future<void> delete(String id) => _api.delete('/v1/routes/$id');
 }

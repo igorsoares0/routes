@@ -62,7 +62,11 @@ def stop_out(s: Stop, tz: str | None = None) -> StopOut:
         sequence=s.sequence,
         eta=local_time(s.eta, tz),
         status=s.status,
+        failure_reason=s.failure_reason,
+        has_photo=s.proof_photo_key is not None,
+        proof_note=s.proof_note,
         notes=s.notes,
+        completed_at=local_time(s.completed_at, tz),
     )
 
 

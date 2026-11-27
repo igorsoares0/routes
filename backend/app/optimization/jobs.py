@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidState, NoGeocodedStops, NotFound, ValidationError
@@ -37,6 +37,10 @@ class Plan:
 
 def _tz(route: Route) -> ZoneInfo:
     return ZoneInfo(route.timezone or "America/Sao_Paulo")
+
+
+def _now(route: Route) -> datetime:
+    return datetime.now(_tz(route)).replace(second=0, microsecond=0)
 
 
 def _departure(route: Route) -> datetime:
@@ -106,7 +110,9 @@ async def run_optimize(session: AsyncSession, svc: Services, job_id: int, payloa
     plan = await build_plan(
         session, route, payload.get("mode", "full"), _point(payload.get("from"))
     )
-    departure = _departure(route)
+    running = route.started_at is not None and route.finished_at is None
+    # Rota em andamento: o restante sai de agora, não do horário de saída original
+    departure = _now(route) if running else _departure(route)
     extra = svc.settings.extra_package_service_s
 
     matrix = await svc.valhalla.matrix(plan.points)
@@ -122,14 +128,21 @@ async def run_optimize(session: AsyncSession, svc: Services, job_id: int, payloa
     solution = await svc.vroom.solve_jobs(matrix, vjobs, plan.end_index)
 
     if await queue.is_canceled(session, job_id):
-        route.status = "draft"
+        route.status = route.resting_status
         return {"route_id": str(route.id), "canceled": True}
 
     ordered = [plan.stops[step.location_index - 1] for step in solution.jobs]
     unassigned = [plan.stops[i - 1] for i in solution.unassigned]
     for s in plan.stops:
         s.sequence, s.eta, s.unassigned_reason = None, None, None
-    for seq, (stop, step) in enumerate(zip(ordered, solution.jobs, strict=True), start=1):
+    # Em andamento: a numeração continua depois das paradas já feitas
+    first = 1
+    if running:
+        done_max = await session.execute(
+            select(func.max(Stop.sequence)).where(Stop.route_id == route.id, Stop.status != PENDING)
+        )
+        first = (done_max.scalar_one() or 0) + 1
+    for seq, (stop, step) in enumerate(zip(ordered, solution.jobs, strict=True), start=first):
         stop.sequence = seq
         stop.eta = departure + timedelta(seconds=step.arrival_s)
     for s in unassigned:
@@ -146,8 +159,11 @@ async def run_optimize(session: AsyncSession, svc: Services, job_id: int, payloa
         route.total_duration_s = solution.jobs[-1].arrival_s + service_time(ordered[-1], extra)
     if route.original_distance_m is None:
         route.original_distance_m = _original_distance(matrix, len(plan.stops), plan.end_index)
-    route.departure_at = departure
-    route.status = "optimized"
+    if running:
+        route.status = "in_progress"
+    else:
+        route.departure_at = departure
+        route.status = "optimized"
     route.current_leg = 0
     return {"route_id": str(route.id), "unassigned": len(unassigned)}
 

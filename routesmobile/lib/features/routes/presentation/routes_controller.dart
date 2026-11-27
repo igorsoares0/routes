@@ -30,9 +30,10 @@ class RoutesController extends AsyncNotifier<List<RouteSummary>> {
     await refresh();
   }
 
-  Future<void> duplicate(String id) async {
-    await _repo.duplicate(id);
+  Future<String> duplicate(String id) async {
+    final copy = await _repo.duplicate(id);
     await refresh();
+    return copy;
   }
 
   /// Some da lista na hora; volta se o servidor recusar.

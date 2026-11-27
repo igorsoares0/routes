@@ -20,7 +20,11 @@ class NextStopCard extends StatelessWidget {
     this.chips = const [],
     this.note,
     this.actions,
+    this.flat = false,
   });
+
+  /// Sem borda nem fundo próprio: dentro da folha da execução.
+  final bool flat;
 
   final int sequence;
 
@@ -49,12 +53,16 @@ class NextStopCard extends StatelessWidget {
     final c = Theme.of(context).extension<RotasColors>()!;
     final text = Theme.of(context).textTheme;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: c.line),
-      ),
+      padding: flat
+          ? const EdgeInsets.symmetric(horizontal: 4)
+          : const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      decoration: flat
+          ? null
+          : BoxDecoration(
+              color: c.surface,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: c.line),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.infra import firebase
+from app.infra.storage import PhotoStorage
 from app.models import Job, Route, User
 from app.routes.service import route_out
 from app.schemas import MePatch, Prefs, UserOut
@@ -73,9 +74,11 @@ async def export_me(session: AsyncSession, user: User) -> dict:
     }
 
 
-async def delete_me(session: AsyncSession, user: User) -> None:
-    """RF-03. Os dados saem na hora; a conta do Firebase em seguida."""
+async def delete_me(session: AsyncSession, user: User, storage: PhotoStorage | None = None) -> None:
+    """RF-03. Os dados saem na hora (inclusive as fotos); a conta do Firebase em seguida."""
     uid = user.firebase_uid
+    if storage is not None:
+        await storage.delete_prefix(f"proofs/{user.id}/")
     await session.execute(
         delete(Route).where(Route.user_id == user.id)
     )  # paradas e trechos em cascata

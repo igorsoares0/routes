@@ -519,10 +519,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get optimizedStart => 'Start route';
 
   @override
-  String get optimizedStartSoon =>
-      'Running the route (delivered, proof) arrives in stage 4.';
-
-  @override
   String get optimizedFrom => 'Start';
 
   @override
@@ -830,4 +826,250 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestStreet => 'pick it and type the number';
+
+  @override
+  String runProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String runEndsAt(String time) {
+    return 'ends $time';
+  }
+
+  @override
+  String get runNextStop => 'Next stop';
+
+  @override
+  String get runEtaCaption => 'expected';
+
+  @override
+  String get runNavigate => 'Navigate';
+
+  @override
+  String runNavigateIn(String app) {
+    return 'in $app';
+  }
+
+  @override
+  String get runNavigateFailed => 'Couldn\'t open the navigation app.';
+
+  @override
+  String get runDelivered => 'Delivered';
+
+  @override
+  String get runNotDelivered => 'Not delivered';
+
+  @override
+  String get runSkip => 'Skip';
+
+  @override
+  String get runSkipped => 'Skipped';
+
+  @override
+  String get runReoptimize => 'Re-optimize';
+
+  @override
+  String get runFinishDay => 'End day';
+
+  @override
+  String runArrived(int meters) {
+    return 'Arrived? You\'re $meters m away.';
+  }
+
+  @override
+  String get runMarkDelivered => 'Mark delivered';
+
+  @override
+  String runPendingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actions waiting for signal',
+      one: '1 action waiting for signal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runUndo => 'Undo';
+
+  @override
+  String runDoneDelivered(int n) {
+    return 'Stop $n delivered';
+  }
+
+  @override
+  String runDoneFailed(int n) {
+    return 'Stop $n: not delivered';
+  }
+
+  @override
+  String runDoneSkipped(int n) {
+    return 'Stop $n skipped';
+  }
+
+  @override
+  String get reasonAbsent => 'Nobody answered';
+
+  @override
+  String get reasonNotFound => 'Address not found';
+
+  @override
+  String get reasonRefused => 'Refused';
+
+  @override
+  String get reasonOther => 'Other reason';
+
+  @override
+  String get runFinishTitle => 'End the day?';
+
+  @override
+  String runFinishBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops are still pending and will stay that way.',
+      one: '1 stop is still pending and will stay that way.',
+      zero: 'All stops are done.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runFinishConfirm => 'End';
+
+  @override
+  String get runReoptimizing => 'Re-optimizing what\'s left…';
+
+  @override
+  String get runReoptimizeOffline =>
+      'Re-optimizing needs a signal. Your deliveries are saved.';
+
+  @override
+  String get runReoptimizeFailed => 'Couldn\'t re-optimize now. Try again.';
+
+  @override
+  String get runNoLocation => 'We couldn\'t find your location. Check the GPS.';
+
+  @override
+  String runCompleteBody(int delivered, int failed, int skipped) {
+    return '$delivered delivered · $failed not delivered · $skipped skipped';
+  }
+
+  @override
+  String get runBackToRoutes => 'Back to routes';
+
+  @override
+  String get runNoNext => 'No pending stops left in the order.';
+
+  @override
+  String get runStops => 'Stops';
+
+  @override
+  String get runNotSaved =>
+      'This route isn\'t saved on the phone. Connect to the internet to open it.';
+
+  @override
+  String homeRunning(String name) {
+    return 'In progress: $name';
+  }
+
+  @override
+  String get homeContinue => 'Continue';
+
+  @override
+  String get proofTitle => 'Proof of delivery';
+
+  @override
+  String get proofClose => 'Close';
+
+  @override
+  String get proofTakePhoto => 'Take photo';
+
+  @override
+  String get proofPhotoHint => 'Optional · door, package or who received it';
+
+  @override
+  String get proofRetake => 'Retake';
+
+  @override
+  String get proofRemovePhoto => 'Remove';
+
+  @override
+  String get proofAddPhoto => 'Add photo';
+
+  @override
+  String get proofCameraFailed => 'Couldn\'t open the camera.';
+
+  @override
+  String get proofNote => 'Note';
+
+  @override
+  String get proofNoteHint => 'E.g. left with the doorman';
+
+  @override
+  String get proofNoteOptional => 'Note (optional)';
+
+  @override
+  String get proofWhatHappened => 'What happened?';
+
+  @override
+  String proofConfirmNext(int n) {
+    return 'Confirm and go to $n';
+  }
+
+  @override
+  String proofRegisterNext(int n) {
+    return 'Save and go to $n';
+  }
+
+  @override
+  String get proofConfirmLast => 'Confirm and finish';
+
+  @override
+  String get proofRegisterLast => 'Save and finish';
+
+  @override
+  String get proofSavedOffline =>
+      'Saved on the phone. Uploads when the signal is back.';
+
+  @override
+  String get settingsProofOnDelivery => 'Proof on delivery';
+
+  @override
+  String get settingsProofOnDeliveryHint =>
+      'Tapping Delivered opens photo and note';
+
+  @override
+  String get summaryClosed => 'Day closed.';
+
+  @override
+  String summaryDeliveredOf(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'of $total stops\ndelivered',
+      one: 'of 1 stop\ndelivered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryDistance => 'Distance';
+
+  @override
+  String get summaryTime => 'Time on the road';
+
+  @override
+  String get summarySaved => 'less than driving in list order';
+
+  @override
+  String get summaryNotDelivered => 'Not delivered';
+
+  @override
+  String get summaryNotVisited => 'Not visited';
+
+  @override
+  String get summaryDuplicate => 'Duplicate for tomorrow';
 }

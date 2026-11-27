@@ -20,6 +20,7 @@ from app.schemas import (
 )
 from app.services import Services
 from app.stops.service import owned_route
+from app.sync.service import photo_prefix
 
 router = APIRouter(prefix="/v1/routes", tags=["routes"])
 
@@ -69,8 +70,11 @@ async def delete_route(
     route_id: uuid.UUID,
     user: User = Depends(current_user),
     session: AsyncSession = Depends(get_session),
+    svc: Services = Depends(services),
 ) -> Response:
     await session.delete(await owned_route(session, user, route_id))
+    await session.flush()
+    await svc.storage.delete_prefix(photo_prefix(user.id, route_id))  # fotos do comprovante
     return Response(status_code=204)
 
 

@@ -20,12 +20,15 @@ class Prefs(BaseModel):
     # None = automático (doc §19: Waze se instalado; senão Google Maps; Apple Maps no iOS)
     nav_app: Literal["waze", "google_maps", "apple_maps"] | None = None
     service_time_s: int = Field(default=120, ge=0, le=3600)  # tempo em cada parada
+    # "Entregue" abre o comprovante (foto/observação). Desligado: marca direto.
+    proof_on_delivery: bool = True
 
 
 class PrefsPatch(BaseModel):
     units: Literal["km", "mi"] | None = None
     nav_app: Literal["waze", "google_maps", "apple_maps", "auto"] | None = None
     service_time_s: int | None = Field(default=None, ge=0, le=3600)
+    proof_on_delivery: bool | None = None
 
 
 class UserOut(BaseModel):
@@ -91,7 +94,11 @@ class StopOut(BaseModel):
     sequence: int | None
     eta: datetime | None
     status: str
-    notes: str | None
+    failure_reason: str | None = None
+    has_photo: bool = False
+    proof_note: str | None = None  # observação do motorista ao concluir
+    notes: str | None  # recado do cliente
+    completed_at: datetime | None = None
 
 
 class LegOut(BaseModel):
@@ -124,6 +131,8 @@ class RouteOut(BaseModel):
     total_distance_m: int | None
     total_duration_s: int | None
     original_distance_m: int | None
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
     stops: list[StopOut]
     legs: list[LegOut]
     unassigned: list[UnassignedOut]
@@ -226,3 +235,61 @@ class JobOut(BaseModel):
     status: str
     result: dict | None
     error: str | None = None
+
+
+# --- Execução da rota e sincronização (doc §14, §15; RF-40 a RF-46) ---
+
+StopStatus = Literal["pending", "delivered", "failed", "skipped"]  # pending = desfazer
+FailureReason = Literal["absent", "not_found", "refused", "other"]
+
+
+class StopComplete(BaseModel):
+    status: StopStatus
+    failure_reason: FailureReason | None = None
+    notes: str | None = Field(None, max_length=1000)
+    photo_key: str | None = Field(None, max_length=300)
+    # Quando o motorista tocou no botão (pode ter sido sem sinal). Desempata conflitos.
+    client_updated_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def _reason(self) -> "StopComplete":
+        if self.status == "failed" and self.failure_reason is None:
+            raise ValueError("failed needs failure_reason")
+        if self.status != "failed":
+            self.failure_reason = None
+        return self
+
+
+class PhotoUrlIn(BaseModel):
+    content_type: Literal["image/webp", "image/jpeg"] = "image/webp"
+
+
+class PhotoUrlOut(BaseModel):
+    key: str
+    upload_url: str
+    content_type: str
+    expires_in: int
+
+
+class SyncChange(BaseModel):
+    id: str = Field(max_length=64)  # id da mudança no celular, devolvido no resultado
+    type: Literal["stop.complete", "route.start", "route.finish"]
+    stop_id: uuid.UUID | None = None
+    route_id: uuid.UUID | None = None
+    data: dict = Field(default_factory=dict)
+    client_updated_at: datetime | None = None
+
+
+class SyncIn(BaseModel):
+    changes: list[SyncChange] = Field(max_length=500)
+
+
+class SyncResult(BaseModel):
+    id: str
+    status: Literal["applied", "stale", "rejected"]
+    server_updated_at: datetime | None = None
+    error: str | None = None  # código do catálogo, quando rejeitada
+
+
+class SyncOut(BaseModel):
+    results: list[SyncResult]

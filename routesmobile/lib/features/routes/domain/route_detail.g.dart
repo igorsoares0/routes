@@ -40,7 +40,11 @@ _Stop _$StopFromJson(Map<String, dynamic> json) => _Stop(
   sequence: (json['sequence'] as num?)?.toInt(),
   eta: json['eta'] as String?,
   status: json['status'] as String? ?? 'pending',
+  failureReason: json['failure_reason'] as String?,
+  hasPhoto: json['has_photo'] as bool? ?? false,
+  proofNote: json['proof_note'] as String?,
   notes: json['notes'] as String?,
+  completedAt: json['completed_at'] as String?,
 );
 
 Map<String, dynamic> _$StopToJson(_Stop instance) => <String, dynamic>{
@@ -61,7 +65,11 @@ Map<String, dynamic> _$StopToJson(_Stop instance) => <String, dynamic>{
   'sequence': instance.sequence,
   'eta': instance.eta,
   'status': instance.status,
+  'failure_reason': instance.failureReason,
+  'has_photo': instance.hasPhoto,
+  'proof_note': instance.proofNote,
   'notes': instance.notes,
+  'completed_at': instance.completedAt,
 };
 
 _Leg _$LegFromJson(Map<String, dynamic> json) => _Leg(
@@ -108,6 +116,9 @@ _RouteDetail _$RouteDetailFromJson(Map<String, dynamic> json) => _RouteDetail(
   totalDistanceM: (json['total_distance_m'] as num?)?.toInt(),
   totalDurationS: (json['total_duration_s'] as num?)?.toInt(),
   originalDistanceM: (json['original_distance_m'] as num?)?.toInt(),
+  currentLeg: (json['current_leg'] as num?)?.toInt() ?? 0,
+  startedAt: json['started_at'] as String?,
+  finishedAt: json['finished_at'] as String?,
   stops:
       (json['stops'] as List<dynamic>?)
           ?.map((e) => Stop.fromJson(e as Map<String, dynamic>))
@@ -140,6 +151,9 @@ Map<String, dynamic> _$RouteDetailToJson(_RouteDetail instance) =>
       'total_distance_m': instance.totalDistanceM,
       'total_duration_s': instance.totalDurationS,
       'original_distance_m': instance.originalDistanceM,
+      'current_leg': instance.currentLeg,
+      'started_at': instance.startedAt,
+      'finished_at': instance.finishedAt,
       'stops': instance.stops.map((e) => e.toJson()).toList(),
       'legs': instance.legs.map((e) => e.toJson()).toList(),
       'unassigned': instance.unassigned.map((e) => e.toJson()).toList(),

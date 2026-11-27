@@ -35,11 +35,13 @@ O Postgres usa a porta **5440** (5432–5435 já são usadas por outros projetos
 Os containers **não ligam sozinhos** com o Docker (economia de memória). Para ligar e desligar:
 
 ```bash
-docker compose up -d     # liga banco, Valhalla e VROOM (~800 MB)
+docker compose up -d     # liga banco, Valhalla, VROOM e MinIO (~900 MB)
 docker compose stop      # desliga e libera a memória; os dados ficam
 ```
 
 O worker reconecta sozinho se o banco reiniciar.
+
+Fotos de comprovante: MinIO local nas portas **9010** (API) e **9011** (console; 9000–9001 já são usadas por outro projeto). O bucket é criado no primeiro envio. Em produção, Cloudflare R2: muda só `STORAGE_*` no `.env`. No celular por cabo, além da porta 8000, rode `adb reverse tcp:9010 tcp:9010`.
 
 ## API v1 (doc §14)
 
@@ -62,6 +64,10 @@ Configuração do Firebase: `FIREBASE_PROJECT_ID` no `.env` e a chave de serviç
 | PUT | `/v1/routes/{id}/order` | Reordenar à mão, sem reotimizar (RF-34) |
 | POST | `/v1/routes/{id}/optimize` | Otimizar (`full` ou `remaining` a partir de `from`); responde 202 com o job |
 | GET | `/v1/jobs/{id}` · POST `/v1/jobs/{id}/cancel` | Acompanhar / cancelar job |
+| POST | `/v1/routes/{id}/start` · `/finish` | Iniciar (RF-40) / encerrar antes do fim (RF-46). A rota também encerra sozinha na última parada |
+| POST | `/v1/stops/{id}/complete` | Entregue, não entregue (com motivo), pulada; `pending` desfaz (RF-42) |
+| POST | `/v1/stops/{id}/photo-url` | URL pré-assinada para o app enviar a foto direto ao armazenamento (RF-43) |
+| POST | `/v1/sync` | Lote do que foi feito sem sinal: `route.start`, `stop.complete`, `route.finish`. Vale a mudança mais recente pelo relógio do celular; a mais antiga volta `stale` (RF-45) |
 
 Erros no formato `{"error": {"code", "message", "details"}}`, com os códigos do catálogo do doc.
 
@@ -79,7 +85,7 @@ Cadeia: **CNEFE (grátis) → cache → HERE (paga) → conferência**.
 
 ```bash
 PYTHONPATH=. uv run pytest -m "not slow"   # banco de teste rotas_test, HERE falsa
-PYTHONPATH=. uv run pytest                 # inclui otimização com Valhalla e VROOM reais
+PYTHONPATH=. uv run pytest                 # inclui Valhalla, VROOM e MinIO reais
 uv run ruff check . && uv run ruff format --check .
 ```
 
@@ -102,7 +108,7 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 | Errado sem aviso, com a regra do bairro | 4% | 4% |
 | Marcados para conferir, com a regra | 14% | 38% |
 
-## Diferenças em relação ao documento (registradas como ADRs 015 a 020, doc v1.4)
+## Diferenças em relação ao documento (registradas como ADRs 015 a 023, doc v1.7)
 
 | Onde | Diferença | Motivo |
 | --- | --- | --- |
@@ -112,6 +118,7 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 | `stops.created_at` | Coluna nova (migração 0002) | Ordem estável das paradas antes de otimizar |
 | `stops.geocode_label`, `stops.district` | Colunas novas (migração 0003) | Mostrar "Rua X, 123 · Bairro" na lista, como nos mockups |
 | `street_index` (view materializada), `usage_daily.suggestions_paid` | Migrações 0004 e 0005 | Autocompletar rápido (44 mil ruas em vez de 2 milhões de endereços) e limite diário de sugestões pagas por usuário |
+| `stops.proof_note` (migração 0006), `prefs.proof_on_delivery` | Observação do comprovante em coluna própria; ajuste "Comprovante na entrega" | Não apagar o recado do cliente; quem não precisa de foto marca "Entregue" direto |
 | `pick` em `POST /stops` | Parada escolhida no autocompletar entra já localizada | Não pagar a HERE de novo pela mesma parada |
 | `app/models.py` | Um arquivo de modelos em vez de um por módulo | Evita importações circulares; o resto segue a estrutura do §10 |
 | Testes | Banco `rotas_test` no Postgres do compose, em vez de testcontainers | Menos memória nesta máquina |
@@ -119,4 +126,4 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 
 ## Fora da etapa 1
 
-Execução da rota e comprovante (etapa 4), assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.
+Assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.

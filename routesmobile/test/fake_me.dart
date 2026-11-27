@@ -27,6 +27,8 @@ class FakeMe extends MeRepository {
       prefs: me.prefs.copyWith(
         units: p['units'] as String? ?? me.prefs.units,
         serviceTimeS: p['service_time_s'] as int? ?? me.prefs.serviceTimeS,
+        proofOnDelivery:
+            p['proof_on_delivery'] as bool? ?? me.prefs.proofOnDelivery,
         navApp: p.containsKey('nav_app')
             ? (p['nav_app'] == 'auto' ? null : p['nav_app'] as String?)
             : me.prefs.navApp,

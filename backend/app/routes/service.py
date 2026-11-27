@@ -160,6 +160,8 @@ async def route_out(session: AsyncSession, route: Route) -> RouteOut:
         total_distance_m=route.total_distance_m,
         total_duration_s=route.total_duration_s,
         original_distance_m=route.original_distance_m,
+        started_at=local_time(route.started_at, route.timezone),
+        finished_at=local_time(route.finished_at, route.timezone),
         stops=[stop_out(s, route.timezone) for s in stops],
         legs=[
             LegOut(

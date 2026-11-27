@@ -19,6 +19,8 @@ import '../features/optimize/presentation/reorder_screen.dart';
 import '../features/review/presentation/review_screen.dart';
 import '../features/routes/presentation/route_screen.dart';
 import '../features/routes/presentation/routes_screen.dart';
+import '../features/run/presentation/proof_screen.dart';
+import '../features/run/presentation/run_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/stops/presentation/paste_stops_screen.dart';
 
@@ -107,6 +109,21 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'reorder',
             builder: (_, state) =>
                 ReorderScreen(routeId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'run',
+            builder: (_, state) =>
+                RunScreen(routeId: state.pathParameters['id']!),
+            routes: [
+              GoRoute(
+                path: 'proof/:stopId',
+                builder: (_, state) => ProofScreen(
+                  routeId: state.pathParameters['id']!,
+                  stopId: state.pathParameters['stopId']!,
+                  failed: state.uri.queryParameters['failed'] == '1',
+                ),
+              ),
+            ],
           ),
         ],
       ),

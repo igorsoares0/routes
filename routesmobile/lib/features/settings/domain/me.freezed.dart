@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Prefs {
 
- String get units; String? get navApp; int get serviceTimeS;
+ String get units; String? get navApp; int get serviceTimeS; bool get proofOnDelivery;
 /// Create a copy of Prefs
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PrefsCopyWith<Prefs> get copyWith => _$PrefsCopyWithImpl<Prefs>(this as Prefs, 
 @override
 bool operator ==(Object other) {
   final _this = this as Prefs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Prefs&&(identical(other.units, _this.units) || other.units == _this.units)&&(identical(other.navApp, _this.navApp) || other.navApp == _this.navApp)&&(identical(other.serviceTimeS, _this.serviceTimeS) || other.serviceTimeS == _this.serviceTimeS));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Prefs&&(identical(other.units, _this.units) || other.units == _this.units)&&(identical(other.navApp, _this.navApp) || other.navApp == _this.navApp)&&(identical(other.serviceTimeS, _this.serviceTimeS) || other.serviceTimeS == _this.serviceTimeS)&&(identical(other.proofOnDelivery, _this.proofOnDelivery) || other.proofOnDelivery == _this.proofOnDelivery));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Prefs;
-  return Object.hash(runtimeType,_this.units,_this.navApp,_this.serviceTimeS);
+  return Object.hash(runtimeType,_this.units,_this.navApp,_this.serviceTimeS,_this.proofOnDelivery);
 }
 
 @override
 String toString() {
   final _this = this as Prefs;
-  return 'Prefs(units: ${_this.units}, navApp: ${_this.navApp}, serviceTimeS: ${_this.serviceTimeS})';
+  return 'Prefs(units: ${_this.units}, navApp: ${_this.navApp}, serviceTimeS: ${_this.serviceTimeS}, proofOnDelivery: ${_this.proofOnDelivery})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PrefsCopyWith<$Res>  {
   factory $PrefsCopyWith(Prefs value, $Res Function(Prefs) _then) = _$PrefsCopyWithImpl;
 @useResult
 $Res call({
- String units, String? navApp, int serviceTimeS
+ String units, String? navApp, int serviceTimeS, bool proofOnDelivery
 });
 
 
@@ -71,12 +71,13 @@ class _$PrefsCopyWithImpl<$Res>
 
 /// Create a copy of Prefs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? units = null,Object? navApp = freezed,Object? serviceTimeS = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? units = null,Object? navApp = freezed,Object? serviceTimeS = null,Object? proofOnDelivery = null,}) {
   return _then(Prefs(
 units: null == units ? _self.units : units // ignore: cast_nullable_to_non_nullable
 as String,navApp: freezed == navApp ? _self.navApp : navApp // ignore: cast_nullable_to_non_nullable
 as String?,serviceTimeS: null == serviceTimeS ? _self.serviceTimeS : serviceTimeS // ignore: cast_nullable_to_non_nullable
-as int,
+as int,proofOnDelivery: null == proofOnDelivery ? _self.proofOnDelivery : proofOnDelivery // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String units,  String? navApp,  int serviceTimeS)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String units,  String? navApp,  int serviceTimeS,  bool proofOnDelivery)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Prefs() when $default != null:
-return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
+return $default(_that.units,_that.navApp,_that.serviceTimeS,_that.proofOnDelivery);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String units,  String? navApp,  int serviceTimeS)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String units,  String? navApp,  int serviceTimeS,  bool proofOnDelivery)  $default,) {final _that = this;
 switch (_that) {
 case _Prefs():
-return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
+return $default(_that.units,_that.navApp,_that.serviceTimeS,_that.proofOnDelivery);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String units,  String? navApp,  int serviceTimeS)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String units,  String? navApp,  int serviceTimeS,  bool proofOnDelivery)?  $default,) {final _that = this;
 switch (_that) {
 case _Prefs() when $default != null:
-return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
+return $default(_that.units,_that.navApp,_that.serviceTimeS,_that.proofOnDelivery);case _:
   return null;
 
 }
@@ -217,12 +218,13 @@ return $default(_that.units,_that.navApp,_that.serviceTimeS);case _:
 @JsonSerializable()
 
 class _Prefs implements Prefs {
-  const _Prefs({this.units = 'km', this.navApp, this.serviceTimeS = 120});
+  const _Prefs({this.units = 'km', this.navApp, this.serviceTimeS = 120, this.proofOnDelivery = true});
   factory _Prefs.fromJson(Map<String, dynamic> json) => _$PrefsFromJson(json);
 
 @override@JsonKey() final  String units;
 @override final  String? navApp;
 @override@JsonKey() final  int serviceTimeS;
+@override@JsonKey() final  bool proofOnDelivery;
 
 /// Create a copy of Prefs
 /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Prefs&&(identical(other.units, units) || other.units == units)&&(identical(other.navApp, navApp) || other.navApp == navApp)&&(identical(other.serviceTimeS, serviceTimeS) || other.serviceTimeS == serviceTimeS));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Prefs&&(identical(other.units, units) || other.units == units)&&(identical(other.navApp, navApp) || other.navApp == navApp)&&(identical(other.serviceTimeS, serviceTimeS) || other.serviceTimeS == serviceTimeS)&&(identical(other.proofOnDelivery, proofOnDelivery) || other.proofOnDelivery == proofOnDelivery));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,units,navApp,serviceTimeS);
+    return Object.hash(runtimeType,units,navApp,serviceTimeS,proofOnDelivery);
 }
 
 @override
 String toString() {
-    return 'Prefs(units: $units, navApp: $navApp, serviceTimeS: $serviceTimeS)';
+    return 'Prefs(units: $units, navApp: $navApp, serviceTimeS: $serviceTimeS, proofOnDelivery: $proofOnDelivery)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$PrefsCopyWith<$Res> implements $PrefsCopyWith<$Res> {
   factory _$PrefsCopyWith(_Prefs value, $Res Function(_Prefs) _then) = __$PrefsCopyWithImpl;
 @override @useResult
 $Res call({
- String units, String? navApp, int serviceTimeS
+ String units, String? navApp, int serviceTimeS, bool proofOnDelivery
 });
 
 
@@ -276,12 +278,13 @@ class __$PrefsCopyWithImpl<$Res>
 
 /// Create a copy of Prefs
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? units = null,Object? navApp = freezed,Object? serviceTimeS = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? units = null,Object? navApp = freezed,Object? serviceTimeS = null,Object? proofOnDelivery = null,}) {
   return _then(_Prefs(
 units: null == units ? _self.units : units // ignore: cast_nullable_to_non_nullable
 as String,navApp: freezed == navApp ? _self.navApp : navApp // ignore: cast_nullable_to_non_nullable
 as String?,serviceTimeS: null == serviceTimeS ? _self.serviceTimeS : serviceTimeS // ignore: cast_nullable_to_non_nullable
-as int,
+as int,proofOnDelivery: null == proofOnDelivery ? _self.proofOnDelivery : proofOnDelivery // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

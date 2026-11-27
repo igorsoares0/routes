@@ -94,18 +94,43 @@ async def clean_tables(database: None) -> None:
     await conn.close()
 
 
+class FakeStorage:
+    """Armazenamento de fotos falso: registra o que a API pediu, sem MinIO/R2."""
+
+    def __init__(self) -> None:
+        self.uploads: list[str] = []
+        self.deleted_prefixes: list[str] = []
+
+    async def upload_url(self, key: str, content_type: str = "image/webp") -> str:
+        self.uploads.append(key)
+        return f"http://storage.test/{key}?signed=1"
+
+    async def delete_prefix(self, prefix: str) -> int:
+        self.deleted_prefixes.append(prefix)
+        return 0
+
+
+@pytest.fixture
+def fake_storage() -> FakeStorage:
+    return FakeStorage()
+
+
 @pytest.fixture
 def fake_here() -> FakeHere:
     return FakeHere()
 
 
 @pytest.fixture
-async def svc(fake_here: FakeHere):  # type: ignore[no-untyped-def]
+async def svc(fake_here: FakeHere, fake_storage: FakeStorage):  # type: ignore[no-untyped-def]
     from app.services import build_services
 
     async with httpx.AsyncClient() as client:
         yield build_services(
-            get_settings(), client, paid_geocoder=fake_here, paid_suggester=fake_here
+            get_settings(),
+            client,
+            paid_geocoder=fake_here,
+            paid_suggester=fake_here,
+            storage=fake_storage,  # type: ignore[arg-type]
         )
 
 

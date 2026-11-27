@@ -289,7 +289,7 @@ as double,
 /// @nodoc
 mixin _$Stop {
 
- String get id; String get rawAddress; List<String> get complements; int get packageCount; LonLat? get location; String? get geocodeSource; double? get geocodeConfidence; String? get label; String? get district; bool get needsReview; String? get timeWindowStart; String? get timeWindowEnd; int get serviceTimeS; int get priority; int? get sequence; String? get eta; String get status; String? get notes;
+ String get id; String get rawAddress; List<String> get complements; int get packageCount; LonLat? get location; String? get geocodeSource; double? get geocodeConfidence; String? get label; String? get district; bool get needsReview; String? get timeWindowStart; String? get timeWindowEnd; int get serviceTimeS; int get priority; int? get sequence; String? get eta; String get status; String? get failureReason; bool get hasPhoto; String? get proofNote; String? get notes; String? get completedAt;
 /// Create a copy of Stop
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,20 +303,20 @@ $StopCopyWith<Stop> get copyWith => _$StopCopyWithImpl<Stop>(this as Stop, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Stop;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Stop&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.rawAddress, _this.rawAddress) || other.rawAddress == _this.rawAddress)&&const DeepCollectionEquality().equals(other.complements, _this.complements)&&(identical(other.packageCount, _this.packageCount) || other.packageCount == _this.packageCount)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.geocodeSource, _this.geocodeSource) || other.geocodeSource == _this.geocodeSource)&&(identical(other.geocodeConfidence, _this.geocodeConfidence) || other.geocodeConfidence == _this.geocodeConfidence)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.needsReview, _this.needsReview) || other.needsReview == _this.needsReview)&&(identical(other.timeWindowStart, _this.timeWindowStart) || other.timeWindowStart == _this.timeWindowStart)&&(identical(other.timeWindowEnd, _this.timeWindowEnd) || other.timeWindowEnd == _this.timeWindowEnd)&&(identical(other.serviceTimeS, _this.serviceTimeS) || other.serviceTimeS == _this.serviceTimeS)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence)&&(identical(other.eta, _this.eta) || other.eta == _this.eta)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.notes, _this.notes) || other.notes == _this.notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Stop&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.rawAddress, _this.rawAddress) || other.rawAddress == _this.rawAddress)&&const DeepCollectionEquality().equals(other.complements, _this.complements)&&(identical(other.packageCount, _this.packageCount) || other.packageCount == _this.packageCount)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.geocodeSource, _this.geocodeSource) || other.geocodeSource == _this.geocodeSource)&&(identical(other.geocodeConfidence, _this.geocodeConfidence) || other.geocodeConfidence == _this.geocodeConfidence)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.needsReview, _this.needsReview) || other.needsReview == _this.needsReview)&&(identical(other.timeWindowStart, _this.timeWindowStart) || other.timeWindowStart == _this.timeWindowStart)&&(identical(other.timeWindowEnd, _this.timeWindowEnd) || other.timeWindowEnd == _this.timeWindowEnd)&&(identical(other.serviceTimeS, _this.serviceTimeS) || other.serviceTimeS == _this.serviceTimeS)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence)&&(identical(other.eta, _this.eta) || other.eta == _this.eta)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.failureReason, _this.failureReason) || other.failureReason == _this.failureReason)&&(identical(other.hasPhoto, _this.hasPhoto) || other.hasPhoto == _this.hasPhoto)&&(identical(other.proofNote, _this.proofNote) || other.proofNote == _this.proofNote)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Stop;
-  return Object.hash(runtimeType,_this.id,_this.rawAddress,const DeepCollectionEquality().hash(_this.complements),_this.packageCount,_this.location,_this.geocodeSource,_this.geocodeConfidence,_this.label,_this.district,_this.needsReview,_this.timeWindowStart,_this.timeWindowEnd,_this.serviceTimeS,_this.priority,_this.sequence,_this.eta,_this.status,_this.notes);
+  return Object.hashAll([runtimeType,_this.id,_this.rawAddress,const DeepCollectionEquality().hash(_this.complements),_this.packageCount,_this.location,_this.geocodeSource,_this.geocodeConfidence,_this.label,_this.district,_this.needsReview,_this.timeWindowStart,_this.timeWindowEnd,_this.serviceTimeS,_this.priority,_this.sequence,_this.eta,_this.status,_this.failureReason,_this.hasPhoto,_this.proofNote,_this.notes,_this.completedAt]);
 }
 
 @override
 String toString() {
   final _this = this as Stop;
-  return 'Stop(id: ${_this.id}, rawAddress: ${_this.rawAddress}, complements: ${_this.complements}, packageCount: ${_this.packageCount}, location: ${_this.location}, geocodeSource: ${_this.geocodeSource}, geocodeConfidence: ${_this.geocodeConfidence}, label: ${_this.label}, district: ${_this.district}, needsReview: ${_this.needsReview}, timeWindowStart: ${_this.timeWindowStart}, timeWindowEnd: ${_this.timeWindowEnd}, serviceTimeS: ${_this.serviceTimeS}, priority: ${_this.priority}, sequence: ${_this.sequence}, eta: ${_this.eta}, status: ${_this.status}, notes: ${_this.notes})';
+  return 'Stop(id: ${_this.id}, rawAddress: ${_this.rawAddress}, complements: ${_this.complements}, packageCount: ${_this.packageCount}, location: ${_this.location}, geocodeSource: ${_this.geocodeSource}, geocodeConfidence: ${_this.geocodeConfidence}, label: ${_this.label}, district: ${_this.district}, needsReview: ${_this.needsReview}, timeWindowStart: ${_this.timeWindowStart}, timeWindowEnd: ${_this.timeWindowEnd}, serviceTimeS: ${_this.serviceTimeS}, priority: ${_this.priority}, sequence: ${_this.sequence}, eta: ${_this.eta}, status: ${_this.status}, failureReason: ${_this.failureReason}, hasPhoto: ${_this.hasPhoto}, proofNote: ${_this.proofNote}, notes: ${_this.notes}, completedAt: ${_this.completedAt})';
 }
 
 
@@ -327,7 +327,7 @@ abstract mixin class $StopCopyWith<$Res>  {
   factory $StopCopyWith(Stop value, $Res Function(Stop) _then) = _$StopCopyWithImpl;
 @useResult
 $Res call({
- String id, String rawAddress, List<String> complements, int packageCount, LonLat? location, String? geocodeSource, double? geocodeConfidence, String? label, String? district, bool needsReview, String? timeWindowStart, String? timeWindowEnd, int serviceTimeS, int priority, int? sequence, String? eta, String status, String? notes
+ String id, String rawAddress, List<String> complements, int packageCount, LonLat? location, String? geocodeSource, double? geocodeConfidence, String? label, String? district, bool needsReview, String? timeWindowStart, String? timeWindowEnd, int serviceTimeS, int priority, int? sequence, String? eta, String status, String? failureReason, bool hasPhoto, String? proofNote, String? notes, String? completedAt
 });
 
 
@@ -344,7 +344,7 @@ class _$StopCopyWithImpl<$Res>
 
 /// Create a copy of Stop
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? rawAddress = null,Object? complements = null,Object? packageCount = null,Object? location = freezed,Object? geocodeSource = freezed,Object? geocodeConfidence = freezed,Object? label = freezed,Object? district = freezed,Object? needsReview = null,Object? timeWindowStart = freezed,Object? timeWindowEnd = freezed,Object? serviceTimeS = null,Object? priority = null,Object? sequence = freezed,Object? eta = freezed,Object? status = null,Object? notes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? rawAddress = null,Object? complements = null,Object? packageCount = null,Object? location = freezed,Object? geocodeSource = freezed,Object? geocodeConfidence = freezed,Object? label = freezed,Object? district = freezed,Object? needsReview = null,Object? timeWindowStart = freezed,Object? timeWindowEnd = freezed,Object? serviceTimeS = null,Object? priority = null,Object? sequence = freezed,Object? eta = freezed,Object? status = null,Object? failureReason = freezed,Object? hasPhoto = null,Object? proofNote = freezed,Object? notes = freezed,Object? completedAt = freezed,}) {
   return _then(Stop(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,rawAddress: null == rawAddress ? _self.rawAddress : rawAddress // ignore: cast_nullable_to_non_nullable
@@ -363,7 +363,11 @@ as int,priority: null == priority ? _self.priority : priority // ignore: cast_nu
 as int,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int?,eta: freezed == eta ? _self.eta : eta // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String,failureReason: freezed == failureReason ? _self.failureReason : failureReason // ignore: cast_nullable_to_non_nullable
+as String?,hasPhoto: null == hasPhoto ? _self.hasPhoto : hasPhoto // ignore: cast_nullable_to_non_nullable
+as bool,proofNote: freezed == proofNote ? _self.proofNote : proofNote // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -461,10 +465,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? failureReason,  bool hasPhoto,  String? proofNote,  String? notes,  String? completedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Stop() when $default != null:
-return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.notes);case _:
+return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.failureReason,_that.hasPhoto,_that.proofNote,_that.notes,_that.completedAt);case _:
   return orElse();
 
 }
@@ -482,10 +486,10 @@ return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? failureReason,  bool hasPhoto,  String? proofNote,  String? notes,  String? completedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Stop():
-return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.notes);case _:
+return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.failureReason,_that.hasPhoto,_that.proofNote,_that.notes,_that.completedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -502,10 +506,10 @@ return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String rawAddress,  List<String> complements,  int packageCount,  LonLat? location,  String? geocodeSource,  double? geocodeConfidence,  String? label,  String? district,  bool needsReview,  String? timeWindowStart,  String? timeWindowEnd,  int serviceTimeS,  int priority,  int? sequence,  String? eta,  String status,  String? failureReason,  bool hasPhoto,  String? proofNote,  String? notes,  String? completedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Stop() when $default != null:
-return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.notes);case _:
+return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_that.location,_that.geocodeSource,_that.geocodeConfidence,_that.label,_that.district,_that.needsReview,_that.timeWindowStart,_that.timeWindowEnd,_that.serviceTimeS,_that.priority,_that.sequence,_that.eta,_that.status,_that.failureReason,_that.hasPhoto,_that.proofNote,_that.notes,_that.completedAt);case _:
   return null;
 
 }
@@ -517,7 +521,7 @@ return $default(_that.id,_that.rawAddress,_that.complements,_that.packageCount,_
 @JsonSerializable()
 
 class _Stop extends Stop {
-  const _Stop({required this.id, required this.rawAddress,  List<String> complements = const [], this.packageCount = 1, this.location, this.geocodeSource, this.geocodeConfidence, this.label, this.district, this.needsReview = false, this.timeWindowStart, this.timeWindowEnd, this.serviceTimeS = 60, this.priority = 0, this.sequence, this.eta, this.status = 'pending', this.notes}): _complements = complements,super._();
+  const _Stop({required this.id, required this.rawAddress,  List<String> complements = const [], this.packageCount = 1, this.location, this.geocodeSource, this.geocodeConfidence, this.label, this.district, this.needsReview = false, this.timeWindowStart, this.timeWindowEnd, this.serviceTimeS = 60, this.priority = 0, this.sequence, this.eta, this.status = 'pending', this.failureReason, this.hasPhoto = false, this.proofNote, this.notes, this.completedAt}): _complements = complements,super._();
   factory _Stop.fromJson(Map<String, dynamic> json) => _$StopFromJson(json);
 
 @override final  String id;
@@ -543,7 +547,11 @@ class _Stop extends Stop {
 @override final  int? sequence;
 @override final  String? eta;
 @override@JsonKey() final  String status;
+@override final  String? failureReason;
+@override@JsonKey() final  bool hasPhoto;
+@override final  String? proofNote;
 @override final  String? notes;
+@override final  String? completedAt;
 
 /// Create a copy of Stop
 /// with the given fields replaced by the non-null parameter values.
@@ -558,18 +566,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Stop&&(identical(other.id, id) || other.id == id)&&(identical(other.rawAddress, rawAddress) || other.rawAddress == rawAddress)&&const DeepCollectionEquality().equals(other.complements, _complements)&&(identical(other.packageCount, packageCount) || other.packageCount == packageCount)&&(identical(other.location, location) || other.location == location)&&(identical(other.geocodeSource, geocodeSource) || other.geocodeSource == geocodeSource)&&(identical(other.geocodeConfidence, geocodeConfidence) || other.geocodeConfidence == geocodeConfidence)&&(identical(other.label, label) || other.label == label)&&(identical(other.district, district) || other.district == district)&&(identical(other.needsReview, needsReview) || other.needsReview == needsReview)&&(identical(other.timeWindowStart, timeWindowStart) || other.timeWindowStart == timeWindowStart)&&(identical(other.timeWindowEnd, timeWindowEnd) || other.timeWindowEnd == timeWindowEnd)&&(identical(other.serviceTimeS, serviceTimeS) || other.serviceTimeS == serviceTimeS)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.eta, eta) || other.eta == eta)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Stop&&(identical(other.id, id) || other.id == id)&&(identical(other.rawAddress, rawAddress) || other.rawAddress == rawAddress)&&const DeepCollectionEquality().equals(other.complements, _complements)&&(identical(other.packageCount, packageCount) || other.packageCount == packageCount)&&(identical(other.location, location) || other.location == location)&&(identical(other.geocodeSource, geocodeSource) || other.geocodeSource == geocodeSource)&&(identical(other.geocodeConfidence, geocodeConfidence) || other.geocodeConfidence == geocodeConfidence)&&(identical(other.label, label) || other.label == label)&&(identical(other.district, district) || other.district == district)&&(identical(other.needsReview, needsReview) || other.needsReview == needsReview)&&(identical(other.timeWindowStart, timeWindowStart) || other.timeWindowStart == timeWindowStart)&&(identical(other.timeWindowEnd, timeWindowEnd) || other.timeWindowEnd == timeWindowEnd)&&(identical(other.serviceTimeS, serviceTimeS) || other.serviceTimeS == serviceTimeS)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.eta, eta) || other.eta == eta)&&(identical(other.status, status) || other.status == status)&&(identical(other.failureReason, failureReason) || other.failureReason == failureReason)&&(identical(other.hasPhoto, hasPhoto) || other.hasPhoto == hasPhoto)&&(identical(other.proofNote, proofNote) || other.proofNote == proofNote)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,rawAddress,const DeepCollectionEquality().hash(_complements),packageCount,location,geocodeSource,geocodeConfidence,label,district,needsReview,timeWindowStart,timeWindowEnd,serviceTimeS,priority,sequence,eta,status,notes);
+    return Object.hashAll([runtimeType,id,rawAddress,const DeepCollectionEquality().hash(_complements),packageCount,location,geocodeSource,geocodeConfidence,label,district,needsReview,timeWindowStart,timeWindowEnd,serviceTimeS,priority,sequence,eta,status,failureReason,hasPhoto,proofNote,notes,completedAt]);
 }
 
 @override
 String toString() {
-    return 'Stop(id: $id, rawAddress: $rawAddress, complements: $complements, packageCount: $packageCount, location: $location, geocodeSource: $geocodeSource, geocodeConfidence: $geocodeConfidence, label: $label, district: $district, needsReview: $needsReview, timeWindowStart: $timeWindowStart, timeWindowEnd: $timeWindowEnd, serviceTimeS: $serviceTimeS, priority: $priority, sequence: $sequence, eta: $eta, status: $status, notes: $notes)';
+    return 'Stop(id: $id, rawAddress: $rawAddress, complements: $complements, packageCount: $packageCount, location: $location, geocodeSource: $geocodeSource, geocodeConfidence: $geocodeConfidence, label: $label, district: $district, needsReview: $needsReview, timeWindowStart: $timeWindowStart, timeWindowEnd: $timeWindowEnd, serviceTimeS: $serviceTimeS, priority: $priority, sequence: $sequence, eta: $eta, status: $status, failureReason: $failureReason, hasPhoto: $hasPhoto, proofNote: $proofNote, notes: $notes, completedAt: $completedAt)';
 }
 
 
@@ -580,7 +588,7 @@ abstract mixin class _$StopCopyWith<$Res> implements $StopCopyWith<$Res> {
   factory _$StopCopyWith(_Stop value, $Res Function(_Stop) _then) = __$StopCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String rawAddress, List<String> complements, int packageCount, LonLat? location, String? geocodeSource, double? geocodeConfidence, String? label, String? district, bool needsReview, String? timeWindowStart, String? timeWindowEnd, int serviceTimeS, int priority, int? sequence, String? eta, String status, String? notes
+ String id, String rawAddress, List<String> complements, int packageCount, LonLat? location, String? geocodeSource, double? geocodeConfidence, String? label, String? district, bool needsReview, String? timeWindowStart, String? timeWindowEnd, int serviceTimeS, int priority, int? sequence, String? eta, String status, String? failureReason, bool hasPhoto, String? proofNote, String? notes, String? completedAt
 });
 
 
@@ -597,7 +605,7 @@ class __$StopCopyWithImpl<$Res>
 
 /// Create a copy of Stop
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? rawAddress = null,Object? complements = null,Object? packageCount = null,Object? location = freezed,Object? geocodeSource = freezed,Object? geocodeConfidence = freezed,Object? label = freezed,Object? district = freezed,Object? needsReview = null,Object? timeWindowStart = freezed,Object? timeWindowEnd = freezed,Object? serviceTimeS = null,Object? priority = null,Object? sequence = freezed,Object? eta = freezed,Object? status = null,Object? notes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? rawAddress = null,Object? complements = null,Object? packageCount = null,Object? location = freezed,Object? geocodeSource = freezed,Object? geocodeConfidence = freezed,Object? label = freezed,Object? district = freezed,Object? needsReview = null,Object? timeWindowStart = freezed,Object? timeWindowEnd = freezed,Object? serviceTimeS = null,Object? priority = null,Object? sequence = freezed,Object? eta = freezed,Object? status = null,Object? failureReason = freezed,Object? hasPhoto = null,Object? proofNote = freezed,Object? notes = freezed,Object? completedAt = freezed,}) {
   return _then(_Stop(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,rawAddress: null == rawAddress ? _self.rawAddress : rawAddress // ignore: cast_nullable_to_non_nullable
@@ -616,7 +624,11 @@ as int,priority: null == priority ? _self.priority : priority // ignore: cast_nu
 as int,sequence: freezed == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int?,eta: freezed == eta ? _self.eta : eta // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String,failureReason: freezed == failureReason ? _self.failureReason : failureReason // ignore: cast_nullable_to_non_nullable
+as String?,hasPhoto: null == hasPhoto ? _self.hasPhoto : hasPhoto // ignore: cast_nullable_to_non_nullable
+as bool,proofNote: freezed == proofNote ? _self.proofNote : proofNote // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1198,7 +1210,7 @@ as String,
 /// @nodoc
 mixin _$RouteDetail {
 
- String get id; String get name; String get status; String? get timezone; String? get departureAt; LonLat? get start; String? get startAddress; String get endMode; LonLat? get end; String? get endAddress; int? get totalDistanceM; int? get totalDurationS; int? get originalDistanceM; List<Stop> get stops; List<Leg> get legs; List<Unassigned> get unassigned;
+ String get id; String get name; String get status; String? get timezone; String? get departureAt; LonLat? get start; String? get startAddress; String get endMode; LonLat? get end; String? get endAddress; int? get totalDistanceM; int? get totalDurationS; int? get originalDistanceM; int get currentLeg; String? get startedAt; String? get finishedAt; List<Stop> get stops; List<Leg> get legs; List<Unassigned> get unassigned;
 /// Create a copy of RouteDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1212,20 +1224,20 @@ $RouteDetailCopyWith<RouteDetail> get copyWith => _$RouteDetailCopyWithImpl<Rout
 @override
 bool operator ==(Object other) {
   final _this = this as RouteDetail;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&(identical(other.departureAt, _this.departureAt) || other.departureAt == _this.departureAt)&&(identical(other.start, _this.start) || other.start == _this.start)&&(identical(other.startAddress, _this.startAddress) || other.startAddress == _this.startAddress)&&(identical(other.endMode, _this.endMode) || other.endMode == _this.endMode)&&(identical(other.end, _this.end) || other.end == _this.end)&&(identical(other.endAddress, _this.endAddress) || other.endAddress == _this.endAddress)&&(identical(other.totalDistanceM, _this.totalDistanceM) || other.totalDistanceM == _this.totalDistanceM)&&(identical(other.totalDurationS, _this.totalDurationS) || other.totalDurationS == _this.totalDurationS)&&(identical(other.originalDistanceM, _this.originalDistanceM) || other.originalDistanceM == _this.originalDistanceM)&&const DeepCollectionEquality().equals(other.stops, _this.stops)&&const DeepCollectionEquality().equals(other.legs, _this.legs)&&const DeepCollectionEquality().equals(other.unassigned, _this.unassigned));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.timezone, _this.timezone) || other.timezone == _this.timezone)&&(identical(other.departureAt, _this.departureAt) || other.departureAt == _this.departureAt)&&(identical(other.start, _this.start) || other.start == _this.start)&&(identical(other.startAddress, _this.startAddress) || other.startAddress == _this.startAddress)&&(identical(other.endMode, _this.endMode) || other.endMode == _this.endMode)&&(identical(other.end, _this.end) || other.end == _this.end)&&(identical(other.endAddress, _this.endAddress) || other.endAddress == _this.endAddress)&&(identical(other.totalDistanceM, _this.totalDistanceM) || other.totalDistanceM == _this.totalDistanceM)&&(identical(other.totalDurationS, _this.totalDurationS) || other.totalDurationS == _this.totalDurationS)&&(identical(other.originalDistanceM, _this.originalDistanceM) || other.originalDistanceM == _this.originalDistanceM)&&(identical(other.currentLeg, _this.currentLeg) || other.currentLeg == _this.currentLeg)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&const DeepCollectionEquality().equals(other.stops, _this.stops)&&const DeepCollectionEquality().equals(other.legs, _this.legs)&&const DeepCollectionEquality().equals(other.unassigned, _this.unassigned));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RouteDetail;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.status,_this.timezone,_this.departureAt,_this.start,_this.startAddress,_this.endMode,_this.end,_this.endAddress,_this.totalDistanceM,_this.totalDurationS,_this.originalDistanceM,const DeepCollectionEquality().hash(_this.stops),const DeepCollectionEquality().hash(_this.legs),const DeepCollectionEquality().hash(_this.unassigned));
+  return Object.hashAll([runtimeType,_this.id,_this.name,_this.status,_this.timezone,_this.departureAt,_this.start,_this.startAddress,_this.endMode,_this.end,_this.endAddress,_this.totalDistanceM,_this.totalDurationS,_this.originalDistanceM,_this.currentLeg,_this.startedAt,_this.finishedAt,const DeepCollectionEquality().hash(_this.stops),const DeepCollectionEquality().hash(_this.legs),const DeepCollectionEquality().hash(_this.unassigned)]);
 }
 
 @override
 String toString() {
   final _this = this as RouteDetail;
-  return 'RouteDetail(id: ${_this.id}, name: ${_this.name}, status: ${_this.status}, timezone: ${_this.timezone}, departureAt: ${_this.departureAt}, start: ${_this.start}, startAddress: ${_this.startAddress}, endMode: ${_this.endMode}, end: ${_this.end}, endAddress: ${_this.endAddress}, totalDistanceM: ${_this.totalDistanceM}, totalDurationS: ${_this.totalDurationS}, originalDistanceM: ${_this.originalDistanceM}, stops: ${_this.stops}, legs: ${_this.legs}, unassigned: ${_this.unassigned})';
+  return 'RouteDetail(id: ${_this.id}, name: ${_this.name}, status: ${_this.status}, timezone: ${_this.timezone}, departureAt: ${_this.departureAt}, start: ${_this.start}, startAddress: ${_this.startAddress}, endMode: ${_this.endMode}, end: ${_this.end}, endAddress: ${_this.endAddress}, totalDistanceM: ${_this.totalDistanceM}, totalDurationS: ${_this.totalDurationS}, originalDistanceM: ${_this.originalDistanceM}, currentLeg: ${_this.currentLeg}, startedAt: ${_this.startedAt}, finishedAt: ${_this.finishedAt}, stops: ${_this.stops}, legs: ${_this.legs}, unassigned: ${_this.unassigned})';
 }
 
 
@@ -1236,7 +1248,7 @@ abstract mixin class $RouteDetailCopyWith<$Res>  {
   factory $RouteDetailCopyWith(RouteDetail value, $Res Function(RouteDetail) _then) = _$RouteDetailCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String status, String? timezone, String? departureAt, LonLat? start, String? startAddress, String endMode, LonLat? end, String? endAddress, int? totalDistanceM, int? totalDurationS, int? originalDistanceM, List<Stop> stops, List<Leg> legs, List<Unassigned> unassigned
+ String id, String name, String status, String? timezone, String? departureAt, LonLat? start, String? startAddress, String endMode, LonLat? end, String? endAddress, int? totalDistanceM, int? totalDurationS, int? originalDistanceM, int currentLeg, String? startedAt, String? finishedAt, List<Stop> stops, List<Leg> legs, List<Unassigned> unassigned
 });
 
 
@@ -1253,7 +1265,7 @@ class _$RouteDetailCopyWithImpl<$Res>
 
 /// Create a copy of RouteDetail
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? status = null,Object? timezone = freezed,Object? departureAt = freezed,Object? start = freezed,Object? startAddress = freezed,Object? endMode = null,Object? end = freezed,Object? endAddress = freezed,Object? totalDistanceM = freezed,Object? totalDurationS = freezed,Object? originalDistanceM = freezed,Object? stops = null,Object? legs = null,Object? unassigned = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? status = null,Object? timezone = freezed,Object? departureAt = freezed,Object? start = freezed,Object? startAddress = freezed,Object? endMode = null,Object? end = freezed,Object? endAddress = freezed,Object? totalDistanceM = freezed,Object? totalDurationS = freezed,Object? originalDistanceM = freezed,Object? currentLeg = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? stops = null,Object? legs = null,Object? unassigned = null,}) {
   return _then(RouteDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -1268,7 +1280,10 @@ as LonLat?,endAddress: freezed == endAddress ? _self.endAddress : endAddress // 
 as String?,totalDistanceM: freezed == totalDistanceM ? _self.totalDistanceM : totalDistanceM // ignore: cast_nullable_to_non_nullable
 as int?,totalDurationS: freezed == totalDurationS ? _self.totalDurationS : totalDurationS // ignore: cast_nullable_to_non_nullable
 as int?,originalDistanceM: freezed == originalDistanceM ? _self.originalDistanceM : originalDistanceM // ignore: cast_nullable_to_non_nullable
-as int?,stops: null == stops ? _self.stops : stops // ignore: cast_nullable_to_non_nullable
+as int?,currentLeg: null == currentLeg ? _self.currentLeg : currentLeg // ignore: cast_nullable_to_non_nullable
+as int,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as String?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
+as String?,stops: null == stops ? _self.stops : stops // ignore: cast_nullable_to_non_nullable
 as List<Stop>,legs: null == legs ? _self.legs : legs // ignore: cast_nullable_to_non_nullable
 as List<Leg>,unassigned: null == unassigned ? _self.unassigned : unassigned // ignore: cast_nullable_to_non_nullable
 as List<Unassigned>,
@@ -1380,10 +1395,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  int currentLeg,  String? startedAt,  String? finishedAt,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RouteDetail() when $default != null:
-return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.stops,_that.legs,_that.unassigned);case _:
+return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.currentLeg,_that.startedAt,_that.finishedAt,_that.stops,_that.legs,_that.unassigned);case _:
   return orElse();
 
 }
@@ -1401,10 +1416,10 @@ return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  int currentLeg,  String? startedAt,  String? finishedAt,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)  $default,) {final _that = this;
 switch (_that) {
 case _RouteDetail():
-return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.stops,_that.legs,_that.unassigned);case _:
+return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.currentLeg,_that.startedAt,_that.finishedAt,_that.stops,_that.legs,_that.unassigned);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1421,10 +1436,10 @@ return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String status,  String? timezone,  String? departureAt,  LonLat? start,  String? startAddress,  String endMode,  LonLat? end,  String? endAddress,  int? totalDistanceM,  int? totalDurationS,  int? originalDistanceM,  int currentLeg,  String? startedAt,  String? finishedAt,  List<Stop> stops,  List<Leg> legs,  List<Unassigned> unassigned)?  $default,) {final _that = this;
 switch (_that) {
 case _RouteDetail() when $default != null:
-return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.stops,_that.legs,_that.unassigned);case _:
+return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureAt,_that.start,_that.startAddress,_that.endMode,_that.end,_that.endAddress,_that.totalDistanceM,_that.totalDurationS,_that.originalDistanceM,_that.currentLeg,_that.startedAt,_that.finishedAt,_that.stops,_that.legs,_that.unassigned);case _:
   return null;
 
 }
@@ -1436,7 +1451,7 @@ return $default(_that.id,_that.name,_that.status,_that.timezone,_that.departureA
 @JsonSerializable()
 
 class _RouteDetail extends RouteDetail {
-  const _RouteDetail({required this.id, required this.name, required this.status, this.timezone, this.departureAt, this.start, this.startAddress, this.endMode = 'none', this.end, this.endAddress, this.totalDistanceM, this.totalDurationS, this.originalDistanceM,  List<Stop> stops = const [],  List<Leg> legs = const [],  List<Unassigned> unassigned = const []}): _stops = stops,_legs = legs,_unassigned = unassigned,super._();
+  const _RouteDetail({required this.id, required this.name, required this.status, this.timezone, this.departureAt, this.start, this.startAddress, this.endMode = 'none', this.end, this.endAddress, this.totalDistanceM, this.totalDurationS, this.originalDistanceM, this.currentLeg = 0, this.startedAt, this.finishedAt,  List<Stop> stops = const [],  List<Leg> legs = const [],  List<Unassigned> unassigned = const []}): _stops = stops,_legs = legs,_unassigned = unassigned,super._();
   factory _RouteDetail.fromJson(Map<String, dynamic> json) => _$RouteDetailFromJson(json);
 
 @override final  String id;
@@ -1452,6 +1467,9 @@ class _RouteDetail extends RouteDetail {
 @override final  int? totalDistanceM;
 @override final  int? totalDurationS;
 @override final  int? originalDistanceM;
+@override@JsonKey() final  int currentLeg;
+@override final  String? startedAt;
+@override final  String? finishedAt;
  final  List<Stop> _stops;
 @override@JsonKey() List<Stop> get stops {
   if (_stops is EqualUnmodifiableListView) return _stops;
@@ -1487,18 +1505,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.departureAt, departureAt) || other.departureAt == departureAt)&&(identical(other.start, start) || other.start == start)&&(identical(other.startAddress, startAddress) || other.startAddress == startAddress)&&(identical(other.endMode, endMode) || other.endMode == endMode)&&(identical(other.end, end) || other.end == end)&&(identical(other.endAddress, endAddress) || other.endAddress == endAddress)&&(identical(other.totalDistanceM, totalDistanceM) || other.totalDistanceM == totalDistanceM)&&(identical(other.totalDurationS, totalDurationS) || other.totalDurationS == totalDurationS)&&(identical(other.originalDistanceM, originalDistanceM) || other.originalDistanceM == originalDistanceM)&&const DeepCollectionEquality().equals(other.stops, _stops)&&const DeepCollectionEquality().equals(other.legs, _legs)&&const DeepCollectionEquality().equals(other.unassigned, _unassigned));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.timezone, timezone) || other.timezone == timezone)&&(identical(other.departureAt, departureAt) || other.departureAt == departureAt)&&(identical(other.start, start) || other.start == start)&&(identical(other.startAddress, startAddress) || other.startAddress == startAddress)&&(identical(other.endMode, endMode) || other.endMode == endMode)&&(identical(other.end, end) || other.end == end)&&(identical(other.endAddress, endAddress) || other.endAddress == endAddress)&&(identical(other.totalDistanceM, totalDistanceM) || other.totalDistanceM == totalDistanceM)&&(identical(other.totalDurationS, totalDurationS) || other.totalDurationS == totalDurationS)&&(identical(other.originalDistanceM, originalDistanceM) || other.originalDistanceM == originalDistanceM)&&(identical(other.currentLeg, currentLeg) || other.currentLeg == currentLeg)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&const DeepCollectionEquality().equals(other.stops, _stops)&&const DeepCollectionEquality().equals(other.legs, _legs)&&const DeepCollectionEquality().equals(other.unassigned, _unassigned));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,status,timezone,departureAt,start,startAddress,endMode,end,endAddress,totalDistanceM,totalDurationS,originalDistanceM,const DeepCollectionEquality().hash(_stops),const DeepCollectionEquality().hash(_legs),const DeepCollectionEquality().hash(_unassigned));
+    return Object.hashAll([runtimeType,id,name,status,timezone,departureAt,start,startAddress,endMode,end,endAddress,totalDistanceM,totalDurationS,originalDistanceM,currentLeg,startedAt,finishedAt,const DeepCollectionEquality().hash(_stops),const DeepCollectionEquality().hash(_legs),const DeepCollectionEquality().hash(_unassigned)]);
 }
 
 @override
 String toString() {
-    return 'RouteDetail(id: $id, name: $name, status: $status, timezone: $timezone, departureAt: $departureAt, start: $start, startAddress: $startAddress, endMode: $endMode, end: $end, endAddress: $endAddress, totalDistanceM: $totalDistanceM, totalDurationS: $totalDurationS, originalDistanceM: $originalDistanceM, stops: $stops, legs: $legs, unassigned: $unassigned)';
+    return 'RouteDetail(id: $id, name: $name, status: $status, timezone: $timezone, departureAt: $departureAt, start: $start, startAddress: $startAddress, endMode: $endMode, end: $end, endAddress: $endAddress, totalDistanceM: $totalDistanceM, totalDurationS: $totalDurationS, originalDistanceM: $originalDistanceM, currentLeg: $currentLeg, startedAt: $startedAt, finishedAt: $finishedAt, stops: $stops, legs: $legs, unassigned: $unassigned)';
 }
 
 
@@ -1509,7 +1527,7 @@ abstract mixin class _$RouteDetailCopyWith<$Res> implements $RouteDetailCopyWith
   factory _$RouteDetailCopyWith(_RouteDetail value, $Res Function(_RouteDetail) _then) = __$RouteDetailCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String status, String? timezone, String? departureAt, LonLat? start, String? startAddress, String endMode, LonLat? end, String? endAddress, int? totalDistanceM, int? totalDurationS, int? originalDistanceM, List<Stop> stops, List<Leg> legs, List<Unassigned> unassigned
+ String id, String name, String status, String? timezone, String? departureAt, LonLat? start, String? startAddress, String endMode, LonLat? end, String? endAddress, int? totalDistanceM, int? totalDurationS, int? originalDistanceM, int currentLeg, String? startedAt, String? finishedAt, List<Stop> stops, List<Leg> legs, List<Unassigned> unassigned
 });
 
 
@@ -1526,7 +1544,7 @@ class __$RouteDetailCopyWithImpl<$Res>
 
 /// Create a copy of RouteDetail
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? status = null,Object? timezone = freezed,Object? departureAt = freezed,Object? start = freezed,Object? startAddress = freezed,Object? endMode = null,Object? end = freezed,Object? endAddress = freezed,Object? totalDistanceM = freezed,Object? totalDurationS = freezed,Object? originalDistanceM = freezed,Object? stops = null,Object? legs = null,Object? unassigned = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? status = null,Object? timezone = freezed,Object? departureAt = freezed,Object? start = freezed,Object? startAddress = freezed,Object? endMode = null,Object? end = freezed,Object? endAddress = freezed,Object? totalDistanceM = freezed,Object? totalDurationS = freezed,Object? originalDistanceM = freezed,Object? currentLeg = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? stops = null,Object? legs = null,Object? unassigned = null,}) {
   return _then(_RouteDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -1541,7 +1559,10 @@ as LonLat?,endAddress: freezed == endAddress ? _self.endAddress : endAddress // 
 as String?,totalDistanceM: freezed == totalDistanceM ? _self.totalDistanceM : totalDistanceM // ignore: cast_nullable_to_non_nullable
 as int?,totalDurationS: freezed == totalDurationS ? _self.totalDurationS : totalDurationS // ignore: cast_nullable_to_non_nullable
 as int?,originalDistanceM: freezed == originalDistanceM ? _self.originalDistanceM : originalDistanceM // ignore: cast_nullable_to_non_nullable
-as int?,stops: null == stops ? _self._stops : stops // ignore: cast_nullable_to_non_nullable
+as int?,currentLeg: null == currentLeg ? _self.currentLeg : currentLeg // ignore: cast_nullable_to_non_nullable
+as int,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as String?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
+as String?,stops: null == stops ? _self._stops : stops // ignore: cast_nullable_to_non_nullable
 as List<Stop>,legs: null == legs ? _self._legs : legs // ignore: cast_nullable_to_non_nullable
 as List<Leg>,unassigned: null == unassigned ? _self._unassigned : unassigned // ignore: cast_nullable_to_non_nullable
 as List<Unassigned>,

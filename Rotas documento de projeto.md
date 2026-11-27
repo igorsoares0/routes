@@ -2,12 +2,15 @@
 
 Nov 24, 2026 · @igor
 
-Nome provisório. Versão 1.4, 25/11/2026.
+Nome provisório. Versão 1.7, 26/11/2026.
 
 ## Histórico de mudanças
 
 | Versão | Mudança |
 | --- | --- |
+| 1.7 | Etapa 4, comprovante (ADR-023): observação do comprovante em coluna própria; ajuste "Comprovante na entrega". |
+| 1.6 | Etapa 4, backend (ADR-022): desfazer parada, encerrar antes do fim, fim automático na última parada, conclusão inicia a rota; reotimizar no meio da rota mantém "em andamento". |
+| 1.5 | Etapa 3 (ADR-021): autocompletar em três camadas (base local, HERE como reserva com limites, texto livre); índice de ruas; parada escolhida numa sugestão entra já localizada. |
 | 1.4 | Etapa 2 do app (ADR-020): cada parada guarda o endereço como foi encontrado e o bairro. |
 | 1.3 | Decisões da etapa 1 do backend (ADRs 015 a 019): tipo do logradouro separado na base de endereços; cache guarda também "não encontrado" da HERE; bairro diferente do digitado vai para conferência; ordem de criação das paradas; testes no Postgres do compose. |
 | 1.2 | Lançamento global; Valhalla com o planeta no lugar de OSRM + roteamento hospedado; Overture para todos os países cobertos; app em português, inglês e espanhol; preço por país; GDPR junto com LGPD; gestão de frota removida do produto (registrada em `docs/ideias.md`). |
@@ -285,6 +288,9 @@ Só o Caddy fica exposto: o app chega à API por HTTPS com o token do Firebase e
 | 018 | `stops.created_at` | Ordem estável das paradas antes de otimizar e para calcular a distância original | — |
 | 019 | Testes num banco separado do Postgres do compose (`rotas_test`) em vez de testcontainers; modelos ORM num só arquivo (`app/models.py`) | Pouca memória na máquina de desenvolvimento; evita importações circulares | CI com Postgres de serviço |
 | 020 | `stops.geocode_label` e `stops.district`: endereço como foi encontrado e bairro | A lista mostra "Rua X, 123 · Bairro" sem nova consulta; o bairro ajuda o motorista a notar pino no lugar errado | — |
+| 021 | Autocompletar (RF-11) em três camadas: base local (CNEFE; Overture depois) → HERE Autosuggest só se a base não achar, com 4+ letras, até 100 sugestões pagas por usuário/dia e dentro do teto diário → texto livre. Índice `street_index` (view materializada de ruas); `usage_daily.suggestions_paid`; `POST /stops` aceita `pick` (sugestão escolhida entra já localizada) | Fora do Brasil e em ruas novas a base local não basta; a chave da HERE fica só no servidor; sugestão em menos de 0,1 s sem varrer milhões de endereços; não pagar duas vezes pela mesma parada | Gasto com sugestões pagas alto \[calibrar\] |
+| 022 | Execução: `status: "pending"` em `/complete` desfaz; `POST /routes/{id}/finish` encerra antes do fim (pendentes ficam); a rota encerra sozinha quando não sobra parada pendente na ordem, e desfazer reabre; concluir parada de rota otimizada não iniciada a inicia; `/sync` aceita `route.start`, `stop.complete`, `route.finish`; conflito pela mudança mais recente no relógio do celular (igual = reenvio, aceito); foto só vale em `proofs/{usuário}/{rota}/`; reotimizar o restante com a rota em andamento mantém o status e continua a numeração | Toque errado é comum com pressa; o motorista nem sempre termina tudo; sem sinal a ordem de chegada das mudanças não é garantida; o reenvio após resposta perdida não pode duplicar efeito | Relógio do celular errado decide conflito \[aceitável: só a mesma pessoa mexe na rota\] |
+| 023 | Comprovante: `stops.proof_note` guarda a observação do motorista ao concluir (o recado do cliente fica em `notes`); preferência `proof_on_delivery` (padrão ligado): "Entregue" abre o comprovante, desligado marca direto; "Não entregue" sempre abre (precisa do motivo) | Observação de entrega apagava o recado do cliente; foto em toda entrega custa um toque a mais em dias de 100+ paradas, mas é a regra de algumas empresas | Motorista desliga e depois precisa da foto \[ele pode religar a qualquer momento\] |
 
 ## 9. Infraestrutura e deploy
 
@@ -459,6 +465,7 @@ CREATE TABLE stops (
   status TEXT NOT NULL DEFAULT 'pending',       -- pending | delivered | failed | skipped
   failure_reason TEXT,                          -- absent | not_found | refused | other
   proof_photo_key TEXT,
+  proof_note TEXT,                              -- observação do comprovante (ADR-023)
   notes TEXT,
   completed_at TIMESTAMPTZ,
   client_updated_at TIMESTAMPTZ,
@@ -571,8 +578,17 @@ CREATE TABLE usage_daily (
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
   day DATE,
   optimizations INT NOT NULL DEFAULT 0,
+  suggestions_paid INT NOT NULL DEFAULT 0,      -- autocompletar pago (ADR-021)
   PRIMARY KEY (user_id, day)
 );
+
+-- Índice de ruas para o autocompletar (ADR-021); atualizado após cada carga de base
+CREATE MATERIALIZED VIEW street_index AS
+  SELECT country, city_code, street_type, street_norm, neighborhood, count(*) AS addresses,
+         ST_Centroid(ST_Collect(location::geometry))::geography AS center
+  FROM addresses GROUP BY country, city_code, street_type, street_norm, neighborhood;
+CREATE INDEX ON street_index USING gin (street_norm gin_trgm_ops);
+CREATE INDEX ON street_index USING gist (center);
 ```
 
 ## 12. Geocodificação e agrupamento
@@ -684,6 +700,7 @@ Prefixo `/v1`. Autenticação `Authorization: Bearer <token Firebase>` em tudo, 
 | GET | `/jobs/{id}` | — |
 | POST | `/jobs/{id}/cancel` | — |
 | POST | `/routes/{id}/start` | RF-40 |
+| POST | `/routes/{id}/finish` | RF-46 (ADR-022) |
 | POST | `/stops/{id}/complete` | RF-42 |
 | POST | `/stops/{id}/photo-url` | RF-43 |
 | POST | `/sync` | RF-45 |

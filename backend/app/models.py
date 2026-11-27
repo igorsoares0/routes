@@ -76,10 +76,17 @@ class Route(Base):
     total_distance_m: Mapped[int | None] = mapped_column(Integer)
     total_duration_s: Mapped[int | None] = mapped_column(Integer)
     original_distance_m: Mapped[int | None] = mapped_column(Integer)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+    @property
+    def resting_status(self) -> str:
+        """Status a que a rota volta se a otimização for cancelada ou falhar."""
+        return "in_progress" if self.started_at and not self.finished_at else "draft"
 
     start_lon = column_property(_x(start_location))
     start_lat = column_property(_y(start_location))
@@ -111,7 +118,12 @@ class Stop(Base):
     unassigned_reason: Mapped[str | None] = mapped_column(Text)
     eta: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(Text, server_default="pending")
+    failure_reason: Mapped[str | None] = mapped_column(Text)
+    proof_photo_key: Mapped[str | None] = mapped_column(Text)
+    proof_note: Mapped[str | None] = mapped_column(Text)  # observação do comprovante
     notes: Mapped[str | None] = mapped_column(Text)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    client_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.clock_timestamp()
     )

@@ -68,5 +68,7 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Sua localização vira a partida da rota e aparece no mapa durante as entregas. Ela não sai do celular.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Para tirar a foto do comprovante de entrega.</string>
 </dict>
 </plist>

@@ -904,12 +904,6 @@ abstract class AppLocalizations {
   /// **'Iniciar rota'**
   String get optimizedStart;
 
-  /// No description provided for @optimizedStartSoon.
-  ///
-  /// In pt, this message translates to:
-  /// **'Iniciar a rota (entregar, comprovante) chega na etapa 4.'**
-  String get optimizedStartSoon;
-
   /// No description provided for @optimizedFrom.
   ///
   /// In pt, this message translates to:
@@ -1479,6 +1473,396 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'escolha e digite o número'**
   String get suggestStreet;
+
+  /// No description provided for @runProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'{done} de {total}'**
+  String runProgress(int done, int total);
+
+  /// No description provided for @runEndsAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'fim {time}'**
+  String runEndsAt(String time);
+
+  /// No description provided for @runNextStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima parada'**
+  String get runNextStop;
+
+  /// No description provided for @runEtaCaption.
+  ///
+  /// In pt, this message translates to:
+  /// **'previsto'**
+  String get runEtaCaption;
+
+  /// No description provided for @runNavigate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Navegar'**
+  String get runNavigate;
+
+  /// No description provided for @runNavigateIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'no {app}'**
+  String runNavigateIn(String app);
+
+  /// No description provided for @runNavigateFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o app de navegação.'**
+  String get runNavigateFailed;
+
+  /// No description provided for @runDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entregue'**
+  String get runDelivered;
+
+  /// No description provided for @runNotDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não entregue'**
+  String get runNotDelivered;
+
+  /// No description provided for @runSkip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get runSkip;
+
+  /// No description provided for @runSkipped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pulada'**
+  String get runSkipped;
+
+  /// No description provided for @runReoptimize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reotimizar'**
+  String get runReoptimize;
+
+  /// No description provided for @runFinishDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar dia'**
+  String get runFinishDay;
+
+  /// No description provided for @runArrived.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chegou? Está a {meters} m.'**
+  String runArrived(int meters);
+
+  /// No description provided for @runMarkDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar entregue'**
+  String get runMarkDelivered;
+
+  /// No description provided for @runPendingSync.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 ação esperando sinal} other{{count} ações esperando sinal}}'**
+  String runPendingSync(int count);
+
+  /// No description provided for @runUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get runUndo;
+
+  /// No description provided for @runDoneDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parada {n} entregue'**
+  String runDoneDelivered(int n);
+
+  /// No description provided for @runDoneFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parada {n}: não entregue'**
+  String runDoneFailed(int n);
+
+  /// No description provided for @runDoneSkipped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parada {n} pulada'**
+  String runDoneSkipped(int n);
+
+  /// No description provided for @reasonAbsent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém atendeu'**
+  String get reasonAbsent;
+
+  /// No description provided for @reasonNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereço não encontrado'**
+  String get reasonNotFound;
+
+  /// No description provided for @reasonRefused.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recusado'**
+  String get reasonRefused;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro motivo'**
+  String get reasonOther;
+
+  /// No description provided for @runFinishTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar o dia?'**
+  String get runFinishTitle;
+
+  /// No description provided for @runFinishBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Todas as paradas foram feitas.} =1{1 parada ainda está pendente e fica assim.} other{{count} paradas ainda estão pendentes e ficam assim.}}'**
+  String runFinishBody(int count);
+
+  /// No description provided for @runFinishConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar'**
+  String get runFinishConfirm;
+
+  /// No description provided for @runReoptimizing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reotimizando o que falta…'**
+  String get runReoptimizing;
+
+  /// No description provided for @runReoptimizeOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para reotimizar é preciso sinal. Suas entregas estão guardadas.'**
+  String get runReoptimizeOffline;
+
+  /// No description provided for @runReoptimizeFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para reotimizar agora. Tente de novo.'**
+  String get runReoptimizeFailed;
+
+  /// No description provided for @runNoLocation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achamos sua posição. Confira o GPS.'**
+  String get runNoLocation;
+
+  /// No description provided for @runCompleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{delivered} entregues · {failed} não entregues · {skipped} puladas'**
+  String runCompleteBody(int delivered, int failed, int skipped);
+
+  /// No description provided for @runBackToRoutes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar às rotas'**
+  String get runBackToRoutes;
+
+  /// No description provided for @runNoNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não sobrou parada pendente na ordem.'**
+  String get runNoNext;
+
+  /// No description provided for @runStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'Paradas'**
+  String get runStops;
+
+  /// No description provided for @runNotSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta rota não está guardada no celular. Conecte-se à internet para abrir.'**
+  String get runNotSaved;
+
+  /// No description provided for @homeRunning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em andamento: {name}'**
+  String homeRunning(String name);
+
+  /// No description provided for @homeContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get homeContinue;
+
+  /// No description provided for @proofTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comprovante'**
+  String get proofTitle;
+
+  /// No description provided for @proofClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get proofClose;
+
+  /// No description provided for @proofTakePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar foto'**
+  String get proofTakePhoto;
+
+  /// No description provided for @proofPhotoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional · porta, pacote ou quem recebeu'**
+  String get proofPhotoHint;
+
+  /// No description provided for @proofRetake.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar foto'**
+  String get proofRetake;
+
+  /// No description provided for @proofRemovePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover'**
+  String get proofRemovePhoto;
+
+  /// No description provided for @proofAddPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar foto'**
+  String get proofAddPhoto;
+
+  /// No description provided for @proofCameraFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir a câmera.'**
+  String get proofCameraFailed;
+
+  /// No description provided for @proofNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Observação'**
+  String get proofNote;
+
+  /// No description provided for @proofNoteHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: deixado com o porteiro Jorge'**
+  String get proofNoteHint;
+
+  /// No description provided for @proofNoteOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Observação (opcional)'**
+  String get proofNoteOptional;
+
+  /// No description provided for @proofWhatHappened.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que aconteceu?'**
+  String get proofWhatHappened;
+
+  /// No description provided for @proofConfirmNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar e ir para a {n}'**
+  String proofConfirmNext(int n);
+
+  /// No description provided for @proofRegisterNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registrar e ir para a {n}'**
+  String proofRegisterNext(int n);
+
+  /// No description provided for @proofConfirmLast.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar e concluir'**
+  String get proofConfirmLast;
+
+  /// No description provided for @proofRegisterLast.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registrar e concluir'**
+  String get proofRegisterLast;
+
+  /// No description provided for @proofSavedOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo no aparelho. Sobe quando o sinal voltar.'**
+  String get proofSavedOffline;
+
+  /// No description provided for @settingsProofOnDelivery.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comprovante na entrega'**
+  String get settingsProofOnDelivery;
+
+  /// No description provided for @settingsProofOnDeliveryHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao tocar em Entregue, abre foto e observação'**
+  String get settingsProofOnDeliveryHint;
+
+  /// No description provided for @summaryClosed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia fechado.'**
+  String get summaryClosed;
+
+  /// No description provided for @summaryDeliveredOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'{total, plural, =1{de 1 parada\nentregue} other{de {total} paradas\nentregues}}'**
+  String summaryDeliveredOf(int total);
+
+  /// No description provided for @summaryDistance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Distância'**
+  String get summaryDistance;
+
+  /// No description provided for @summaryTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo na rua'**
+  String get summaryTime;
+
+  /// No description provided for @summarySaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'a menos do que rodando na ordem da lista'**
+  String get summarySaved;
+
+  /// No description provided for @summaryNotDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não entregues'**
+  String get summaryNotDelivered;
+
+  /// No description provided for @summaryNotVisited.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não visitada'**
+  String get summaryNotVisited;
+
+  /// No description provided for @summaryDuplicate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar para amanhã'**
+  String get summaryDuplicate;
 }
 
 class _AppLocalizationsDelegate
