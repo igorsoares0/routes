@@ -18,6 +18,7 @@ import '../features/optimize/presentation/out_of_route_screen.dart';
 import '../features/optimize/presentation/reorder_screen.dart';
 import '../features/review/presentation/review_screen.dart';
 import '../features/routes/presentation/route_screen.dart';
+import '../features/paywall/presentation/paywall_screen.dart';
 import '../features/routes/presentation/routes_screen.dart';
 import '../features/run/presentation/proof_screen.dart';
 import '../features/run/presentation/run_screen.dart';
@@ -60,6 +61,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: '/paywall',
+        builder: (_, state) =>
+            PaywallScreen(reason: state.uri.queryParameters['reason']),
+      ),
       GoRoute(
         path: '/login',
         builder: (_, _) => const LoginScreen(),

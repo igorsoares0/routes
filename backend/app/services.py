@@ -14,6 +14,7 @@ from app.geocoding.providers.here_suggest import HereSuggester
 from app.geocoding.service import GeocodingService, ReviewPolicy
 from app.geocoding.suggest import SuggestService
 from app.geocoding.types import Geocoder, Suggester
+from app.infra.revenuecat import RevenueCatClient
 from app.infra.storage import PhotoStorage
 from app.optimization.valhalla import ValhallaClient
 from app.optimization.vroom import VroomClient
@@ -28,6 +29,7 @@ class Services:
     valhalla: ValhallaClient
     vroom: VroomClient
     storage: PhotoStorage
+    revenuecat: RevenueCatClient
 
 
 def build_services(
@@ -36,6 +38,7 @@ def build_services(
     paid_geocoder: Geocoder | None = None,
     paid_suggester: Suggester | None = None,
     storage: PhotoStorage | None = None,
+    revenuecat: RevenueCatClient | None = None,
 ) -> Services:
     sm = sessionmaker()
     budget = PgCallBudget(sm, cfg.here_max_calls_per_day)
@@ -62,4 +65,8 @@ def build_services(
         valhalla=ValhallaClient(client, cfg.valhalla_url),
         vroom=VroomClient(client, cfg.vroom_url),
         storage=storage or PhotoStorage(cfg),
+        revenuecat=revenuecat
+        or RevenueCatClient(
+            client, cfg.revenuecat_api_key, cfg.revenuecat_api_url, cfg.revenuecat_entitlement
+        ),
     )

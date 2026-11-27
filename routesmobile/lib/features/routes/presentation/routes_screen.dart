@@ -10,6 +10,7 @@ import '../../../core/format/units.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../run/presentation/run_controller.dart';
 import '../../settings/presentation/me_controller.dart';
 import '../domain/route_summary.dart';
@@ -42,6 +43,10 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
   }
 
   void _showError(Object e) {
+    if (isPlanLimit(e)) {
+      openPaywall(context); // ex.: duplicar rota maior que o plano grátis
+      return;
+    }
     final l = AppLocalizations.of(context);
     final msg = e is ApiError && e.isNetwork ? l.errorNetwork : l.errorGeneric;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));

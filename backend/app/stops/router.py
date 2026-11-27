@@ -33,6 +33,9 @@ async def add_stops(
     route = await service.owned_route(session, user, route_id)
     service.ensure_editable(route)
     if len(body.stops) > svc.settings.sync_geocode_max_entries:
+        # Lista grande vai para job: o limite do plano responde já, não no fim do job
+        ctx = await service.route_context(svc, route)
+        await service.check_stop_limit(session, route, [e.raw_address for e in body.stops], ctx)
         payload = {
             "route_id": str(route.id),
             "entries": [e.model_dump() for e in body.stops],

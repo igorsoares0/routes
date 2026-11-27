@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:routesmobile/features/settings/domain/me.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:routesmobile/core/prefs.dart';
 import 'package:routesmobile/features/routes/domain/route_summary.dart';
@@ -51,7 +52,31 @@ void main() {
     expect(find.text('Automático'), findsOneWidget); // app de navegação
     expect(find.text('2 min'), findsOneWidget); // tempo em cada parada
     expect(find.text('Quilômetros'), findsOneWidget);
-    expect(find.text('Em breve'), findsNWidgets(2)); // assinatura: etapa 5
+    expect(find.text('Plano grátis'), findsOneWidget);
+    expect(find.text('Ver o Pro'), findsOneWidget);
+  });
+
+  testWidgets('Pro em teste: mostra até quando e avisa ao excluir a conta', (
+    tester,
+  ) async {
+    final me = FakeMe();
+    me.me = me.me.copyWith(
+      plan: const Plan(
+        pro: true,
+        proUntil: '2026-12-04T12:00:00+00:00',
+        proStatus: 'in_trial',
+        maxStops: 250,
+        optimizationsPerDay: 100,
+      ),
+    );
+    await openSettings(tester, me);
+    expect(find.text('Teste grátis até 04/12'), findsOneWidget);
+    expect(find.text('Pro'), findsOneWidget); // selo no topo
+    await tester.ensureVisible(find.text('Excluir conta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Excluir conta'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cancele no Google Play'), findsOneWidget);
   });
 
   testWidgets('milhas: salva e a lista de rotas passa a mostrar mi', (

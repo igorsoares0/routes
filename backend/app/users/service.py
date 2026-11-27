@@ -12,11 +12,12 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.core import plans
 from app.infra import firebase
 from app.infra.storage import PhotoStorage
 from app.models import Job, Route, User
 from app.routes.service import route_out
-from app.schemas import MePatch, Prefs, UserOut
+from app.schemas import MePatch, PlanOut, Prefs, UserOut
 
 log = logging.getLogger("rotas.users")
 
@@ -26,7 +27,20 @@ def prefs_of(user: User) -> Prefs:
     return Prefs(**(user.prefs or {}))
 
 
-def user_out(user: User) -> UserOut:
+async def plan_out(session: AsyncSession, user: User) -> PlanOut:
+    plan = await plans.plan_for(session, user)
+    used = await plans.optimizations_used(session, user.id, plans.usage_day(None))
+    return PlanOut(
+        pro=plan.pro,
+        pro_until=plan.pro_until,
+        pro_status=user.pro_status if plan.pro else None,
+        max_stops=plan.max_stops,
+        optimizations_per_day=plan.optimizations_per_day,
+        optimizations_today=used,
+    )
+
+
+def user_out(user: User, plan: PlanOut | None = None) -> UserOut:
     return UserOut(
         id=user.id,
         email=user.email,
@@ -34,6 +48,7 @@ def user_out(user: User) -> UserOut:
         locale=user.locale,
         country=user.country,
         prefs=prefs_of(user),
+        plan=plan,
         created_at=user.created_at,
     )
 

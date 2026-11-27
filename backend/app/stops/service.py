@@ -18,7 +18,8 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.core.errors import InvalidState, NotFound, RouteTooLarge, ValidationError
+from app.core import plans
+from app.core.errors import InvalidState, NotFound, ValidationError
 from app.geocoding.normalize import cache_key, normalize
 from app.geocoding.service import GeocodedStop, GeocodeUsage, GeoContext
 from app.geocoding.types import GeocodeResult
@@ -115,6 +116,8 @@ async def add_stops(
     """service_s: tempo em cada parada das paradas novas (preferência do usuário, RF-02)."""
     ensure_editable(route)
     ctx = await route_context(svc, route)
+    # Limite do plano ANTES de localizar: nenhuma consulta paga para paradas que não vão caber
+    await check_stop_limit(session, route, [e.raw_address for e in entries], ctx)
     usage = GeocodeUsage()
     # Escolhidas no autocompletar já vêm localizadas; as outras passam pela cadeia (doc §12).
     typed = [e.raw_address for e in entries if e.pick is None]
@@ -141,11 +144,6 @@ async def add_stops(
             new_count += 1
         touched[id(stop)] = stop
 
-    total = len(existing) + new_count
-    if total > svc.settings.max_stops:
-        raise RouteTooLarge(
-            f"max {svc.settings.max_stops} stops", limit=svc.settings.max_stops, current=total
-        )
     invalidate_order(route)
     await session.flush()
     stops = list(touched.values())
@@ -156,6 +154,20 @@ async def add_stops(
         summary=AddSummary(entries=len(entries), stops=len(stops), grouped=grouped),
         usage=usage,
     )
+
+
+async def check_stop_limit(
+    session: AsyncSession, route: Route, raw_addresses: list[str], ctx: GeoContext
+) -> None:
+    """Quantas paradas a rota teria depois de agrupar (a chave sai do texto, sem consulta)."""
+    keys = (
+        (await session.execute(select(Stop.address_key).where(Stop.route_id == route.id)))
+        .scalars()
+        .all()
+    )
+    known = {k for k in keys if k}
+    new = {cache_key(normalize(raw, ctx.city_hint).query) for raw in raw_addresses} - known
+    plans.ensure_stops(await plans.plan_of_owner(session, route.user_id), len(keys) + len(new))
 
 
 def _picked(entry: NewStop, ctx: GeoContext) -> GeocodedStop:
@@ -275,8 +287,9 @@ async def ungroup_stop(session: AsyncSession, stop: Stop, route: Route) -> list[
     total = (
         await session.execute(select(func.count()).where(Stop.route_id == route.id))
     ).scalar_one()
-    if total + stop.package_count - 1 > get_settings().max_stops:
-        raise RouteTooLarge("ungroup would exceed stop limit")
+    plans.ensure_stops(
+        await plans.plan_of_owner(session, route.user_id), total + stop.package_count - 1
+    )
     complements = list(stop.complements or [])
     created = []
     for i in range(1, stop.package_count):

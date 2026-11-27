@@ -12,6 +12,7 @@ import asyncio
 import logging
 import uuid
 from collections.abc import Awaitable, Callable
+from datetime import date
 
 import asyncpg
 import httpx
@@ -19,6 +20,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.core import plans
 from app.core.errors import DomainError, GeocoderUnavailable, RoutingUnavailable
 from app.db import dispose, sessionmaker
 from app.infra import queue
@@ -65,6 +67,7 @@ async def process_one(svc: Services) -> bool:
                 route = await s.get(Route, uuid.UUID(job["payload"]["route_id"]))
                 if route is not None and route.status == "optimizing":
                     route.status = route.resting_status
+                await _refund(s, job)
             await s.commit()
         log.warning("job %s %s → %s (%s)", job["id"], job["kind"], status, exc)
     return True
@@ -113,3 +116,10 @@ async def _serve(svc: Services, dsn: str, stop: asyncio.Event) -> None:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     asyncio.run(run())
+
+
+async def _refund(session: AsyncSession, job: dict) -> None:
+    """Otimização que falhou de vez não conta no limite do dia (RF-35)."""
+    day = job["payload"].get("usage_day")
+    if day and job.get("user_id"):
+        await plans.refund_optimization(session, job["user_id"], date.fromisoformat(day))

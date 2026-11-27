@@ -293,9 +293,294 @@ as bool,
 
 
 /// @nodoc
+mixin _$Plan {
+
+ bool get pro; String? get proUntil; String? get proStatus; int get maxStops; int get optimizationsPerDay; int get optimizationsToday;
+/// Create a copy of Plan
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlanCopyWith<Plan> get copyWith => _$PlanCopyWithImpl<Plan>(this as Plan, _$identity);
+
+  /// Serializes this Plan to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Plan;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Plan&&(identical(other.pro, _this.pro) || other.pro == _this.pro)&&(identical(other.proUntil, _this.proUntil) || other.proUntil == _this.proUntil)&&(identical(other.proStatus, _this.proStatus) || other.proStatus == _this.proStatus)&&(identical(other.maxStops, _this.maxStops) || other.maxStops == _this.maxStops)&&(identical(other.optimizationsPerDay, _this.optimizationsPerDay) || other.optimizationsPerDay == _this.optimizationsPerDay)&&(identical(other.optimizationsToday, _this.optimizationsToday) || other.optimizationsToday == _this.optimizationsToday));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Plan;
+  return Object.hash(runtimeType,_this.pro,_this.proUntil,_this.proStatus,_this.maxStops,_this.optimizationsPerDay,_this.optimizationsToday);
+}
+
+@override
+String toString() {
+  final _this = this as Plan;
+  return 'Plan(pro: ${_this.pro}, proUntil: ${_this.proUntil}, proStatus: ${_this.proStatus}, maxStops: ${_this.maxStops}, optimizationsPerDay: ${_this.optimizationsPerDay}, optimizationsToday: ${_this.optimizationsToday})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PlanCopyWith<$Res>  {
+  factory $PlanCopyWith(Plan value, $Res Function(Plan) _then) = _$PlanCopyWithImpl;
+@useResult
+$Res call({
+ bool pro, String? proUntil, String? proStatus, int maxStops, int optimizationsPerDay, int optimizationsToday
+});
+
+
+
+
+}
+/// @nodoc
+class _$PlanCopyWithImpl<$Res>
+    implements $PlanCopyWith<$Res> {
+  _$PlanCopyWithImpl(this._self, this._then);
+
+  final Plan _self;
+  final $Res Function(Plan) _then;
+
+/// Create a copy of Plan
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? pro = null,Object? proUntil = freezed,Object? proStatus = freezed,Object? maxStops = null,Object? optimizationsPerDay = null,Object? optimizationsToday = null,}) {
+  return _then(Plan(
+pro: null == pro ? _self.pro : pro // ignore: cast_nullable_to_non_nullable
+as bool,proUntil: freezed == proUntil ? _self.proUntil : proUntil // ignore: cast_nullable_to_non_nullable
+as String?,proStatus: freezed == proStatus ? _self.proStatus : proStatus // ignore: cast_nullable_to_non_nullable
+as String?,maxStops: null == maxStops ? _self.maxStops : maxStops // ignore: cast_nullable_to_non_nullable
+as int,optimizationsPerDay: null == optimizationsPerDay ? _self.optimizationsPerDay : optimizationsPerDay // ignore: cast_nullable_to_non_nullable
+as int,optimizationsToday: null == optimizationsToday ? _self.optimizationsToday : optimizationsToday // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Plan].
+extension PlanPatterns on Plan {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Plan value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Plan() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Plan value)  $default,){
+final _that = this;
+switch (_that) {
+case _Plan():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Plan value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Plan() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool pro,  String? proUntil,  String? proStatus,  int maxStops,  int optimizationsPerDay,  int optimizationsToday)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Plan() when $default != null:
+return $default(_that.pro,_that.proUntil,_that.proStatus,_that.maxStops,_that.optimizationsPerDay,_that.optimizationsToday);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool pro,  String? proUntil,  String? proStatus,  int maxStops,  int optimizationsPerDay,  int optimizationsToday)  $default,) {final _that = this;
+switch (_that) {
+case _Plan():
+return $default(_that.pro,_that.proUntil,_that.proStatus,_that.maxStops,_that.optimizationsPerDay,_that.optimizationsToday);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool pro,  String? proUntil,  String? proStatus,  int maxStops,  int optimizationsPerDay,  int optimizationsToday)?  $default,) {final _that = this;
+switch (_that) {
+case _Plan() when $default != null:
+return $default(_that.pro,_that.proUntil,_that.proStatus,_that.maxStops,_that.optimizationsPerDay,_that.optimizationsToday);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Plan extends Plan {
+  const _Plan({this.pro = false, this.proUntil, this.proStatus, this.maxStops = 15, this.optimizationsPerDay = 1, this.optimizationsToday = 0}): super._();
+  factory _Plan.fromJson(Map<String, dynamic> json) => _$PlanFromJson(json);
+
+@override@JsonKey() final  bool pro;
+@override final  String? proUntil;
+@override final  String? proStatus;
+@override@JsonKey() final  int maxStops;
+@override@JsonKey() final  int optimizationsPerDay;
+@override@JsonKey() final  int optimizationsToday;
+
+/// Create a copy of Plan
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PlanCopyWith<_Plan> get copyWith => __$PlanCopyWithImpl<_Plan>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PlanToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Plan&&(identical(other.pro, pro) || other.pro == pro)&&(identical(other.proUntil, proUntil) || other.proUntil == proUntil)&&(identical(other.proStatus, proStatus) || other.proStatus == proStatus)&&(identical(other.maxStops, maxStops) || other.maxStops == maxStops)&&(identical(other.optimizationsPerDay, optimizationsPerDay) || other.optimizationsPerDay == optimizationsPerDay)&&(identical(other.optimizationsToday, optimizationsToday) || other.optimizationsToday == optimizationsToday));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,pro,proUntil,proStatus,maxStops,optimizationsPerDay,optimizationsToday);
+}
+
+@override
+String toString() {
+    return 'Plan(pro: $pro, proUntil: $proUntil, proStatus: $proStatus, maxStops: $maxStops, optimizationsPerDay: $optimizationsPerDay, optimizationsToday: $optimizationsToday)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PlanCopyWith<$Res> implements $PlanCopyWith<$Res> {
+  factory _$PlanCopyWith(_Plan value, $Res Function(_Plan) _then) = __$PlanCopyWithImpl;
+@override @useResult
+$Res call({
+ bool pro, String? proUntil, String? proStatus, int maxStops, int optimizationsPerDay, int optimizationsToday
+});
+
+
+
+
+}
+/// @nodoc
+class __$PlanCopyWithImpl<$Res>
+    implements _$PlanCopyWith<$Res> {
+  __$PlanCopyWithImpl(this._self, this._then);
+
+  final _Plan _self;
+  final $Res Function(_Plan) _then;
+
+/// Create a copy of Plan
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? pro = null,Object? proUntil = freezed,Object? proStatus = freezed,Object? maxStops = null,Object? optimizationsPerDay = null,Object? optimizationsToday = null,}) {
+  return _then(_Plan(
+pro: null == pro ? _self.pro : pro // ignore: cast_nullable_to_non_nullable
+as bool,proUntil: freezed == proUntil ? _self.proUntil : proUntil // ignore: cast_nullable_to_non_nullable
+as String?,proStatus: freezed == proStatus ? _self.proStatus : proStatus // ignore: cast_nullable_to_non_nullable
+as String?,maxStops: null == maxStops ? _self.maxStops : maxStops // ignore: cast_nullable_to_non_nullable
+as int,optimizationsPerDay: null == optimizationsPerDay ? _self.optimizationsPerDay : optimizationsPerDay // ignore: cast_nullable_to_non_nullable
+as int,optimizationsToday: null == optimizationsToday ? _self.optimizationsToday : optimizationsToday // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Me {
 
- String get id; String? get email; String? get displayName; String get locale; String? get country; Prefs get prefs;
+ String get id; String? get email; String? get displayName; String get locale; String? get country; Prefs get prefs; Plan? get plan;
 /// Create a copy of Me
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +594,20 @@ $MeCopyWith<Me> get copyWith => _$MeCopyWithImpl<Me>(this as Me, _$identity);
 @override
 bool operator ==(Object other) {
   final _this = this as Me;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Me&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.locale, _this.locale) || other.locale == _this.locale)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.prefs, _this.prefs) || other.prefs == _this.prefs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Me&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.locale, _this.locale) || other.locale == _this.locale)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.prefs, _this.prefs) || other.prefs == _this.prefs)&&(identical(other.plan, _this.plan) || other.plan == _this.plan));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Me;
-  return Object.hash(runtimeType,_this.id,_this.email,_this.displayName,_this.locale,_this.country,_this.prefs);
+  return Object.hash(runtimeType,_this.id,_this.email,_this.displayName,_this.locale,_this.country,_this.prefs,_this.plan);
 }
 
 @override
 String toString() {
   final _this = this as Me;
-  return 'Me(id: ${_this.id}, email: ${_this.email}, displayName: ${_this.displayName}, locale: ${_this.locale}, country: ${_this.country}, prefs: ${_this.prefs})';
+  return 'Me(id: ${_this.id}, email: ${_this.email}, displayName: ${_this.displayName}, locale: ${_this.locale}, country: ${_this.country}, prefs: ${_this.prefs}, plan: ${_this.plan})';
 }
 
 
@@ -333,11 +618,11 @@ abstract mixin class $MeCopyWith<$Res>  {
   factory $MeCopyWith(Me value, $Res Function(Me) _then) = _$MeCopyWithImpl;
 @useResult
 $Res call({
- String id, String? email, String? displayName, String locale, String? country, Prefs prefs
+ String id, String? email, String? displayName, String locale, String? country, Prefs prefs, Plan? plan
 });
 
 
-$PrefsCopyWith<$Res> get prefs;
+$PrefsCopyWith<$Res> get prefs;$PlanCopyWith<$Res>? get plan;
 
 }
 /// @nodoc
@@ -350,7 +635,7 @@ class _$MeCopyWithImpl<$Res>
 
 /// Create a copy of Me
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = freezed,Object? displayName = freezed,Object? locale = null,Object? country = freezed,Object? prefs = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = freezed,Object? displayName = freezed,Object? locale = null,Object? country = freezed,Object? prefs = null,Object? plan = freezed,}) {
   return _then(Me(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -358,7 +643,8 @@ as String?,displayName: freezed == displayName ? _self.displayName : displayName
 as String?,locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
 as String,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String?,prefs: null == prefs ? _self.prefs : prefs // ignore: cast_nullable_to_non_nullable
-as Prefs,
+as Prefs,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as Plan?,
   ));
 }
 /// Create a copy of Me
@@ -369,6 +655,18 @@ $PrefsCopyWith<$Res> get prefs {
   
   return $PrefsCopyWith<$Res>(_self.prefs, (value) {
     return _then(_self.copyWith(prefs: value));
+  });
+}/// Create a copy of Me
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlanCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $PlanCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
   });
 }
 }
@@ -452,10 +750,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs,  Plan? plan)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Me() when $default != null:
-return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs);case _:
+return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs,_that.plan);case _:
   return orElse();
 
 }
@@ -473,10 +771,10 @@ return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.countr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs,  Plan? plan)  $default,) {final _that = this;
 switch (_that) {
 case _Me():
-return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs);case _:
+return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs,_that.plan);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -493,10 +791,10 @@ return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.countr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? email,  String? displayName,  String locale,  String? country,  Prefs prefs,  Plan? plan)?  $default,) {final _that = this;
 switch (_that) {
 case _Me() when $default != null:
-return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs);case _:
+return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.country,_that.prefs,_that.plan);case _:
   return null;
 
 }
@@ -508,7 +806,7 @@ return $default(_that.id,_that.email,_that.displayName,_that.locale,_that.countr
 @JsonSerializable()
 
 class _Me implements Me {
-  const _Me({required this.id, this.email, this.displayName, required this.locale, this.country, this.prefs = const Prefs()});
+  const _Me({required this.id, this.email, this.displayName, required this.locale, this.country, this.prefs = const Prefs(), this.plan});
   factory _Me.fromJson(Map<String, dynamic> json) => _$MeFromJson(json);
 
 @override final  String id;
@@ -517,6 +815,7 @@ class _Me implements Me {
 @override final  String locale;
 @override final  String? country;
 @override@JsonKey() final  Prefs prefs;
+@override final  Plan? plan;
 
 /// Create a copy of Me
 /// with the given fields replaced by the non-null parameter values.
@@ -531,18 +830,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Me&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.country, country) || other.country == country)&&(identical(other.prefs, prefs) || other.prefs == prefs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Me&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.country, country) || other.country == country)&&(identical(other.prefs, prefs) || other.prefs == prefs)&&(identical(other.plan, plan) || other.plan == plan));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,email,displayName,locale,country,prefs);
+    return Object.hash(runtimeType,id,email,displayName,locale,country,prefs,plan);
 }
 
 @override
 String toString() {
-    return 'Me(id: $id, email: $email, displayName: $displayName, locale: $locale, country: $country, prefs: $prefs)';
+    return 'Me(id: $id, email: $email, displayName: $displayName, locale: $locale, country: $country, prefs: $prefs, plan: $plan)';
 }
 
 
@@ -553,11 +852,11 @@ abstract mixin class _$MeCopyWith<$Res> implements $MeCopyWith<$Res> {
   factory _$MeCopyWith(_Me value, $Res Function(_Me) _then) = __$MeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? email, String? displayName, String locale, String? country, Prefs prefs
+ String id, String? email, String? displayName, String locale, String? country, Prefs prefs, Plan? plan
 });
 
 
-@override $PrefsCopyWith<$Res> get prefs;
+@override $PrefsCopyWith<$Res> get prefs;@override $PlanCopyWith<$Res>? get plan;
 
 }
 /// @nodoc
@@ -570,7 +869,7 @@ class __$MeCopyWithImpl<$Res>
 
 /// Create a copy of Me
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = freezed,Object? displayName = freezed,Object? locale = null,Object? country = freezed,Object? prefs = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = freezed,Object? displayName = freezed,Object? locale = null,Object? country = freezed,Object? prefs = null,Object? plan = freezed,}) {
   return _then(_Me(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -578,7 +877,8 @@ as String?,displayName: freezed == displayName ? _self.displayName : displayName
 as String?,locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
 as String,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String?,prefs: null == prefs ? _self.prefs : prefs // ignore: cast_nullable_to_non_nullable
-as Prefs,
+as Prefs,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as Plan?,
   ));
 }
 
@@ -590,6 +890,18 @@ $PrefsCopyWith<$Res> get prefs {
   
   return $PrefsCopyWith<$Res>(_self.prefs, (value) {
     return _then(_self.copyWith(prefs: value));
+  });
+}/// Create a copy of Me
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlanCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $PlanCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
   });
 }
 }

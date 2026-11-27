@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/api/api_error_text.dart';
 import '../../../core/format/clock.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/format/units.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/routes_controller.dart';
 import '../../settings/presentation/me_controller.dart';
@@ -40,10 +40,7 @@ class _SummaryViewState extends ConsumerState<SummaryView> {
       context.go('/');
       context.push('/routes/$copy');
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(apiErrorText(AppLocalizations.of(context), e))),
-      );
+      if (mounted) showApiError(context, e); // limite do plano abre o paywall
     } finally {
       if (mounted) setState(() => _duplicating = false);
     }

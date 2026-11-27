@@ -31,6 +31,21 @@ class PrefsPatch(BaseModel):
     proof_on_delivery: bool | None = None
 
 
+class PlanOut(BaseModel):
+    """Plano do usuário: o app mostra "12 de 15 paradas" e abre o paywall sem esperar a API."""
+
+    pro: bool
+    pro_until: datetime | None
+    pro_status: str | None = None  # active | in_trial | billing_issue | expired
+    max_stops: int
+    optimizations_per_day: int
+    optimizations_today: int
+
+
+class FakePurchaseIn(BaseModel):
+    action: Literal["buy", "expire"]
+
+
 class UserOut(BaseModel):
     id: uuid.UUID
     email: str | None
@@ -38,6 +53,7 @@ class UserOut(BaseModel):
     locale: str
     country: str | None
     prefs: Prefs
+    plan: PlanOut | None = None
     created_at: datetime
 
 

@@ -16,6 +16,7 @@ import '../../../core/widgets/info_chip.dart';
 import '../../../core/widgets/next_stop_card.dart';
 import '../../../core/widgets/stop_badge.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../settings/presentation/me_controller.dart';
 import '../data/run_repository.dart';
@@ -144,6 +145,10 @@ class _RunScreenState extends ConsumerState<RunScreen> {
           _snack(l.runReoptimizeOffline);
         case ReoptimizeResult.failed:
           _snack(l.runReoptimizeFailed);
+        case ReoptimizeResult.planLimit:
+          if (await openPaywall(context, reason: 'optimizations') && mounted) {
+            await _reoptimize(); // virou Pro: reotimiza agora
+          }
       }
     } finally {
       if (mounted) setState(() => _busy = false);

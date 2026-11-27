@@ -10,6 +10,7 @@ String apiErrorText(AppLocalizations l, Object error) {
     'invalid_state' || 'route_busy' => l.errorInvalidState,
     'geocoder_budget_exceeded' || 'geocoder_unavailable' => l.errorBudget,
     'validation_error' => l.errorValidation,
+    'plan_limit_stops' || 'plan_limit_optimizations' => l.errorPlanLimit,
     _ => l.errorGeneric,
   };
 }

@@ -11,6 +11,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../address/data/suggest_repository.dart';
 import '../../address/presentation/address_field.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/route_controller.dart';
@@ -205,13 +206,7 @@ class _ConfigureScreenState extends ConsumerState<ConfigureScreen> {
         context.pushReplacement('/routes/${r.id}/optimizing?job=$jobId');
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(apiErrorText(AppLocalizations.of(context), e)),
-          ),
-        );
-      }
+      if (mounted) showApiError(context, e); // limite do plano abre o paywall
     } finally {
       if (mounted) setState(() => _busy = false);
     }

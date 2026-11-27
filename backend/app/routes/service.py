@@ -5,6 +5,7 @@ import uuid
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import plans
 from app.core.errors import InvalidState, NoGeocodedStops, RouteBusy, ValidationError
 from app.geocoding.service import GeocodeUsage
 from app.infra import queue
@@ -198,13 +199,18 @@ async def duplicate_route(session: AsyncSession, user: User, route: Route) -> Ro
         end_location=point_wkt(route.end_lon, route.end_lat) if route.end_lon is not None else None,
         end_address=route.end_address,
     )
+    stops = (
+        (
+            await session.execute(
+                select(Stop).where(Stop.route_id == route.id).order_by(Stop.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    plans.ensure_stops(await plans.plan_for(session, user), len(stops))
     session.add(copy)
     await session.flush()
-    stops = (
-        await session.execute(
-            select(Stop).where(Stop.route_id == route.id).order_by(Stop.created_at)
-        )
-    ).scalars()
     for s in stops:
         session.add(
             Stop(
@@ -257,10 +263,17 @@ async def request_optimize(
             Stop.route_id == route.id, Stop.status == "pending", Stop.location.isnot(None)
         )
     )
-    if not has_stops.scalar_one():
+    pending = has_stops.scalar_one()
+    if not pending:
         raise NoGeocodedStops("no pending stops with coordinates")
 
-    payload: dict = {"route_id": str(route.id), "mode": body.mode}
+    # Limites do plano (RF-17, RF-35): rota grande de quando era Pro, e otimizações do dia
+    plan = await plans.plan_for(session, user)
+    plans.ensure_stops(plan, pending)
+    day = plans.usage_day(route.timezone)
+    await plans.take_optimization(session, user.id, plan, day)
+
+    payload: dict = {"route_id": str(route.id), "mode": body.mode, "usage_day": day.isoformat()}
     if body.from_:
         payload["from"] = {"lon": body.from_.lon, "lat": body.from_.lat}
     route.status = "optimizing"

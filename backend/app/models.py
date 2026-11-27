@@ -52,6 +52,9 @@ class User(Base):
     country: Mapped[str | None] = mapped_column(String(2))
     locale: Mapped[str] = mapped_column(Text, server_default="pt-BR")
     prefs: Mapped[dict] = mapped_column(JSONB, server_default="{}")
+    pro_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # active | in_trial | billing_issue | expired (webhook do RevenueCat)
+    pro_status: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

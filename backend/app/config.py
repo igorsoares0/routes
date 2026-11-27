@@ -53,6 +53,19 @@ class Settings(BaseSettings):
     # Tempo de serviço padrão por parada e acréscimo por pacote extra, em segundos. [calibrar]
     default_service_s: int = 120
     extra_package_service_s: int = 20
+    # Assinatura (doc §17): RevenueCat. Vazios = desligado (desenvolvimento sem loja).
+    # webhook_auth: valor exato do cabeçalho Authorization configurado no painel do RevenueCat.
+    revenuecat_webhook_auth: str = ""
+    revenuecat_api_key: str = ""  # chave secreta (sk_...), só no servidor
+    revenuecat_api_url: str = "https://api.revenuecat.com/v1"
+    revenuecat_entitlement: str = "pro"
+    # Só desenvolvimento: compra simulada (POST /v1/billing/fake) para testar o paywall sem loja
+    billing_fake: bool = False
+
+    # Planos (doc §17, RF-17, RF-35). Paradas do grátis vêm de country_config (padrão abaixo).
+    free_max_stops: int = 15
+    free_optimizations_per_day: int = 1
+    pro_optimizations_per_day: int = 100  # proteção contra abuso [calibrar]
     max_stops: int = 250
     # Até quantas entradas a API geocodifica na hora; acima disso vira job (doc §14).
     sync_geocode_max_entries: int = 50

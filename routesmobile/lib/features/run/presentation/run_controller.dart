@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/location/location_service.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/routes_controller.dart';
@@ -30,7 +31,7 @@ final localRunningProvider = FutureProvider.autoDispose<List<RouteDetail>>(
   (ref) => ref.watch(runRepositoryProvider).running(),
 );
 
-enum ReoptimizeResult { done, offline, failed }
+enum ReoptimizeResult { done, offline, failed, planLimit }
 
 /// Ações da tela de execução.
 class RunActions {
@@ -80,8 +81,11 @@ class RunActions {
       await repo.waitForJob(job);
       await _run.download(routeId);
       return ReoptimizeResult.done;
-    } catch (_) {
-      return ReoptimizeResult.failed;
+    } catch (e) {
+      // Grátis: a otimização do dia já foi usada (doc: reotimizar conta)
+      return isPlanLimit(e)
+          ? ReoptimizeResult.planLimit
+          : ReoptimizeResult.failed;
     }
   }
 }

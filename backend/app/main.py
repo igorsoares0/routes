@@ -7,6 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.billing.router import router as billing_router
 from app.config import get_settings
 from app.core.errors import DomainError
 from app.db import dispose
@@ -43,6 +44,7 @@ app.include_router(stops_router)
 app.include_router(jobs_router)
 app.include_router(geocode_router)
 app.include_router(sync_router)
+app.include_router(billing_router)
 
 
 def _error(status: int, code: str, message: str, details: dict) -> JSONResponse:

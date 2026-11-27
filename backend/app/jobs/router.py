@@ -1,6 +1,9 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import plans
 from app.core.auth import current_user
 from app.core.errors import InvalidState, NotFound
 from app.db import get_session
@@ -38,5 +41,7 @@ async def cancel_job(
         route = await session.get(Route, job.payload["route_id"])
         if route is not None and route.status == "optimizing":
             route.status = route.resting_status
+        if day := job.payload.get("usage_day"):  # cancelada não conta no limite do dia
+            await plans.refund_optimization(session, user.id, date.fromisoformat(day))
     await session.refresh(job)
     return JobOut(id=job.id, kind=job.kind, status=job.status, result=job.result)

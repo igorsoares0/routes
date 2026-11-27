@@ -71,6 +71,24 @@ Configuração do Firebase: `FIREBASE_PROJECT_ID` no `.env` e a chave de serviç
 
 Erros no formato `{"error": {"code", "message", "details"}}`, com os códigos do catálogo do doc.
 
+## Planos (doc §17, RF-17, RF-35)
+
+Regras só em `app/core/plans.py`:
+
+| | Grátis | Pro (`users.pro_until` no futuro) |
+| --- | --- | --- |
+| Paradas por rota (depois de agrupar) | 15 (`country_config.free_max_stops`) | 250 |
+| Otimizações por dia (fuso da rota) | 1 | 100, só contra abuso [calibrar] |
+| Passou do limite | 402 `plan_limit_stops` / `plan_limit_optimizations` (o app abre o paywall) | 413 `route_too_large` |
+
+- O limite de paradas é conferido **antes** de localizar os endereços: nada de consulta paga para paradas que não cabem.
+- Otimização cancelada ou que falhou de vez volta para o saldo do dia. Reordenar à mão não conta.
+- Execução da rota (iniciar, entregar, sincronizar) nunca é limitada.
+- `GET /v1/me` traz `plan` (Pro, limite de paradas, otimizações usadas hoje) para o app mostrar "12 de 15 paradas".
+- Assinatura (RevenueCat): `POST /v1/webhooks/revenuecat` recebe os avisos da loja (autenticado pelo cabeçalho `Authorization` configurado no painel, `REVENUECAT_WEBHOOK_AUTH`). Cada aviso é guardado em `billing_events` (o mesmo id, uma vez só) e o estado do assinante é consultado na API do RevenueCat (`REVENUECAT_API_KEY`, chave secreta) para gravar `pro_until` e `pro_status`. RevenueCat fora do ar: 503, e ele reenvia.
+- `POST /v1/billing/refresh`: o app pede a atualização logo depois de comprar ou restaurar, sem esperar o aviso.
+- Desenvolvimento, sem a loja ligada: `PYTHONPATH=. uv run python scripts/dev_pro.py` deixa as contas do banco local Pro (`--off` volta ao grátis).
+
 ## Geocodificação (doc §12)
 
 Cadeia: **CNEFE (grátis) → cache → HERE (paga) → conferência**.
@@ -126,4 +144,4 @@ Resultados de 25/11/2026 (50 endereços do Censo por cidade, só HERE):
 
 ## Fora da etapa 1
 
-Assinatura e limites do plano grátis (etapa 5), outros países (Overture), servidor de produção.
+Paywall e compra pela loja no app (etapa 5), outros países (Overture), servidor de produção.

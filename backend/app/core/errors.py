@@ -39,6 +39,16 @@ class GeocoderBudgetExceeded(DomainError):
     code = "geocoder_budget_exceeded"
 
 
+class BillingUnavailable(DomainError):
+    status_code = 503
+    code = "billing_unavailable"
+
+
+class WebhookUnauthorized(DomainError):
+    status_code = 401
+    code = "invalid_webhook_auth"
+
+
 class RoutingUnavailable(DomainError):
     status_code = 503
     code = "routing_unavailable"
@@ -60,6 +70,16 @@ class Forbidden(DomainError):
 class NotFound(DomainError):
     status_code = 404
     code = "not_found"
+
+
+class PlanLimitStops(DomainError):
+    status_code = 402
+    code = "plan_limit_stops"
+
+
+class PlanLimitOptimizations(DomainError):
+    status_code = 402
+    code = "plan_limit_optimizations"
 
 
 class RouteBusy(DomainError):

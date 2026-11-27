@@ -343,7 +343,6 @@
   "serviceTimeHint": "Vale para as paradas que você adicionar daqui pra frente.",
   "settingsSubscription": "ASSINATURA",
   "settingsPlanFreeRow": "Plano grátis",
-  "settingsSoon": "Em breve",
   "settingsRestore": "Restaurar compras",
   "settingsYourData": "SEUS DADOS",
   "settingsExport": "Exportar meus dados",
@@ -536,5 +535,85 @@
   "summarySaved": "a menos do que rodando na ordem da lista",
   "summaryNotDelivered": "Não entregues",
   "summaryNotVisited": "Não visitada",
-  "summaryDuplicate": "Duplicar para amanhã"
+  "summaryDuplicate": "Duplicar para amanhã",
+  "commonClose": "Fechar",
+  "paywallStopsLabel": "paradas por rota",
+  "paywallTitle": "Rota do tamanho do seu dia.",
+  "paywallReasonStops": "O plano grátis vai até {limit} paradas por rota.",
+  "@paywallReasonStops": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallReasonOptimizations": "A otimização grátis de hoje já foi usada.",
+  "paywallBenefitStops": "Até {max} paradas por rota",
+  "@paywallBenefitStops": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallBenefitStopsHint": "Endereços repetidos contam como uma só.",
+  "paywallBenefitOptimize": "Otimize quantas vezes precisar",
+  "paywallBenefitOptimizeHint": "Cliente mudou o horário? Reotimiza no meio da rota.",
+  "paywallBenefitTrial": "{days} dias grátis no seu dia real",
+  "@paywallBenefitTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallBenefitTrialHint": "Testa com a sua rota antes de pagar.",
+  "paywallPlanName": "Pro mensal",
+  "paywallCancelAnytime": "Cancele na loja quando quiser",
+  "paywallPerMonth": "por mês, após o teste",
+  "paywallStartTrial": "Começar {days} dias grátis",
+  "@paywallStartTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPrivacy": "Privacidade",
+  "paywallTerms": "Termos",
+  "paywallWelcome": "Pronto! Você é Pro.",
+  "paywallNothingToRestore": "Nenhuma assinatura encontrada nesta conta.",
+  "paywallStoreError": "A loja não respondeu. Tente de novo.",
+  "paywallFakeNote": "Compra simulada (desenvolvimento)",
+  "routeStopsOfLimit": "{count} de {limit} paradas",
+  "@routeStopsOfLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPlanPro": "Pro",
+  "settingsPlanProUntil": "Pro até {date}",
+  "@settingsPlanProUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPlanTrialUntil": "Teste grátis até {date}",
+  "@settingsPlanTrialUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSeePro": "Ver o Pro",
+  "deleteBodyPro": "Sua assinatura Pro continua na loja: cancele no Google Play para não ser cobrado.",
+  "errorPlanLimit": "Seu plano não permite isso."
 }

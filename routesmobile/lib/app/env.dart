@@ -16,6 +16,12 @@ class Env {
     defaultValue: '639881165162-4o7nieu17v3jo3d7esfalfkq5329uk3r.apps.googleusercontent.com',
   );
 
+  /// Chave pública do RevenueCat para Android (goog_...; não é segredo, doc §17).
+  /// Vazia = compra simulada no servidor de desenvolvimento.
+  static const revenuecatAndroidKey = String.fromEnvironment(
+    'REVENUECAT_ANDROID_KEY',
+  );
+
   /// Termos e política de privacidade (doc §21). Vazios até os documentos existirem.
   static const termsUrl = String.fromEnvironment('TERMS_URL');
   static const privacyUrl = String.fromEnvironment('PRIVACY_URL');

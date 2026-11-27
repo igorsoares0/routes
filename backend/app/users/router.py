@@ -13,8 +13,10 @@ router = APIRouter(prefix="/v1/me", tags=["me"])
 
 
 @router.get("", response_model=UserOut)
-async def get_me(user: User = Depends(current_user)) -> UserOut:
-    return service.user_out(user)
+async def get_me(
+    user: User = Depends(current_user), session: AsyncSession = Depends(get_session)
+) -> UserOut:
+    return service.user_out(user, await service.plan_out(session, user))
 
 
 @router.patch("", response_model=UserOut)
@@ -23,7 +25,8 @@ async def patch_me(
     user: User = Depends(current_user),
     session: AsyncSession = Depends(get_session),
 ) -> UserOut:
-    return service.user_out(await service.patch_me(session, user, body))
+    user = await service.patch_me(session, user, body)
+    return service.user_out(user, await service.plan_out(session, user))
 
 
 @router.get("/export")

@@ -12,6 +12,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/location/location_service.dart';
 import '../../address/data/suggest_repository.dart';
 import '../../address/presentation/address_field.dart';
+import '../../paywall/presentation/plan_limit.dart';
+import '../../settings/domain/me.dart';
+import '../../settings/presentation/me_controller.dart';
 import '../../stops/presentation/stop_edit_sheet.dart';
 import '../domain/route_detail.dart';
 import 'route_controller.dart';
@@ -61,10 +64,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
   }
 
   void _error(Object e) {
-    if (!mounted) return;
-    final l = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(apiErrorText(l, e))));
+    if (mounted) showApiError(context, e); // limite do plano abre o paywall
   }
 
   @override
@@ -190,6 +190,7 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
                   onEdit: _edit,
                   onDelete: (s) =>
                       _controller.deleteStop(s.id).catchError(_error),
+                  plan: ref.watch(planProvider),
                 ),
                 AsyncError(:final error) => Center(
                   child: Padding(
@@ -241,8 +242,11 @@ class _Body extends StatelessWidget {
     required this.onPaste,
     required this.onEdit,
     required this.onDelete,
+    this.plan,
   });
 
+  /// Plano grátis: contador "12 de 15 paradas" (doc §6, tela 3).
+  final Plan? plan;
   final RouteDetail detail;
   final List<String> locating;
   final LonLat? near;
@@ -289,22 +293,33 @@ class _Body extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(text: '${l.routeStopsHeader}  '),
-                TextSpan(
-                  text: '${stops.length}',
-                  style: TextStyle(
-                    fontFamily: 'GeistMono',
-                    color: c.muted,
-                    fontWeight: FontWeight.w500,
+          padding: const EdgeInsets.fromLTRB(20, 18, 12, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: '${l.routeStopsHeader}  '),
+                      TextSpan(
+                        text: '${stops.length}',
+                        style: TextStyle(
+                          fontFamily: 'GeistMono',
+                          color: c.muted,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
-            ),
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+              ),
+              if (plan != null && plan!.free)
+                _StopsOfLimit(count: stops.length, limit: plan!.maxStops),
+            ],
           ),
         ),
         if (review > 0)
@@ -388,6 +403,33 @@ class _Body extends StatelessWidget {
       onRemove: () => onDelete(s),
       removeTooltip: l.commonRemove,
       showDivider: !last,
+    );
+  }
+}
+
+/// "12 de 15 paradas": no limite fica âmbar; tocar abre o paywall.
+class _StopsOfLimit extends StatelessWidget {
+  const _StopsOfLimit({required this.count, required this.limit});
+
+  final int count, limit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = Theme.of(context).extension<RotasColors>()!;
+    final full = count >= limit;
+    return TextButton(
+      onPressed: () => openPaywall(context),
+      style: TextButton.styleFrom(
+        foregroundColor: full ? c.onWarnTint : c.muted,
+        backgroundColor: full ? c.warnTint : null,
+        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+      ),
+      child: Text(
+        l.routeStopsOfLimit(count, limit),
+        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

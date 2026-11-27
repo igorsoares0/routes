@@ -27,6 +27,11 @@ final meControllerProvider = AsyncNotifierProvider<MeController, Me?>(
 );
 
 /// Unidade de distância escolhida ("km" ou "mi"); km até a conta carregar.
+/// Plano da conta (null enquanto a conta não carregou).
+final planProvider = Provider<Plan?>(
+  (ref) => ref.watch(meControllerProvider).value?.plan,
+);
+
 /// "Entregue" abre o comprovante? (Ajustes; padrão ligado, ADR-023)
 final proofOnDeliveryProvider = Provider<bool>(
   (ref) => ref.watch(meControllerProvider).value?.prefs.proofOnDelivery ?? true,

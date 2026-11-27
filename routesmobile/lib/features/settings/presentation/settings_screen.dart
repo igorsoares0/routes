@@ -12,7 +12,10 @@ import '../../../core/auth/auth_service.dart';
 import '../../../core/locale.dart';
 import '../../../core/theme/rotas_theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/format/dates.dart';
 import '../../auth/presentation/login_screen.dart' show pickLanguage;
+import '../../paywall/data/purchases.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../data/me_repository.dart';
 import '../domain/me.dart';
 import 'me_controller.dart';
@@ -108,13 +111,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   });
 
+  /// RF-52: restaurar compras (outro celular, reinstalou o app).
+  Future<void> _restore(AppLocalizations l) => _run(() async {
+    final plan = await ref.read(purchasesProvider).restore();
+    ref.invalidate(meControllerProvider);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(plan.pro ? l.paywallWelcome : l.paywallNothingToRestore),
+      ),
+    );
+  });
+
+  String _day(String? iso) => iso == null
+      ? ''
+      : formatShortDate(
+          DateTime.parse(iso).toLocal(),
+          Localizations.localeOf(context).toLanguageTag(),
+        );
+
   Future<void> _delete(AppLocalizations l) async {
     final c = Theme.of(context).extension<RotasColors>()!;
+    final pro = ref.read(planProvider)?.pro ?? false;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.deleteTitle),
-        content: Text(l.deleteBody),
+        // Assinatura ativa continua na loja (doc §21, RF-03): avisar
+        content: Text(
+          pro ? '${l.deleteBody}\n\n${l.deleteBodyPro}' : l.deleteBody,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -146,6 +172,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final user = ref.watch(authStateProvider).value;
     final me = ref.watch(meControllerProvider).value;
     final prefs = me?.prefs ?? const Prefs();
+    final plan = me?.plan;
     final language = switch (ref.watch(localeProvider)?.languageCode) {
       'pt' => 'Português',
       'en' => 'English',
@@ -219,15 +246,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: c.divider,
+                    color: plan?.pro ?? false ? c.accent : c.divider,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    l.settingsPlanFree,
+                    plan?.pro ?? false ? l.settingsPlanPro : l.settingsPlanFree,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: c.ink2,
+                      color: plan?.pro ?? false ? c.onAccent : c.ink2,
                     ),
                   ),
                 ),
@@ -283,10 +310,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             _Card(
               child: Column(
                 children: [
-                  _Row(title: l.settingsPlanFreeRow, value: l.settingsSoon),
+                  if (plan != null && plan.pro)
+                    _Row(
+                      title: plan.proStatus == 'in_trial'
+                          ? l.settingsPlanTrialUntil(_day(plan.proUntil))
+                          : l.settingsPlanProUntil(_day(plan.proUntil)),
+                    )
+                  else
+                    _Row(
+                      title: l.settingsPlanFreeRow,
+                      value: l.settingsSeePro,
+                      onTap: () => openPaywall(context),
+                    ),
                   _Row(
                     title: l.settingsRestore,
-                    value: l.settingsSoon,
+                    onTap: _busy ? null : () => _restore(l),
                     last: true,
                   ),
                 ],

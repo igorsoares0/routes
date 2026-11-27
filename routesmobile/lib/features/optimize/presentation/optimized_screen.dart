@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/api/api_error_text.dart';
 import '../../../core/format/clock.dart';
 import '../../../core/format/units.dart';
 import '../../../core/map/route_map_view.dart';
@@ -13,6 +12,7 @@ import '../../../core/widgets/info_chip.dart';
 import '../../../core/widgets/rotas_bottom_sheet.dart';
 import '../../../core/widgets/stop_list_tile.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../paywall/presentation/plan_limit.dart';
 import '../../routes/data/route_repository.dart';
 import '../../routes/domain/route_detail.dart';
 import '../../routes/presentation/route_controller.dart';
@@ -47,13 +47,7 @@ class _OptimizedScreenState extends ConsumerState<OptimizedScreen> {
         );
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(apiErrorText(AppLocalizations.of(context), e)),
-          ),
-        );
-      }
+      if (mounted) showApiError(context, e); // limite do plano abre o paywall
     } finally {
       if (mounted) setState(() => _busy = false);
     }

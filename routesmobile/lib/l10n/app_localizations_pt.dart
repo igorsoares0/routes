@@ -781,9 +781,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsPlanFreeRow => 'Plano grátis';
 
   @override
-  String get settingsSoon => 'Em breve';
-
-  @override
   String get settingsRestore => 'Restaurar compras';
 
   @override
@@ -1074,4 +1071,107 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get summaryDuplicate => 'Duplicar para amanhã';
+
+  @override
+  String get commonClose => 'Fechar';
+
+  @override
+  String get paywallStopsLabel => 'paradas por rota';
+
+  @override
+  String get paywallTitle => 'Rota do tamanho do seu dia.';
+
+  @override
+  String paywallReasonStops(int limit) {
+    return 'O plano grátis vai até $limit paradas por rota.';
+  }
+
+  @override
+  String get paywallReasonOptimizations =>
+      'A otimização grátis de hoje já foi usada.';
+
+  @override
+  String paywallBenefitStops(int max) {
+    return 'Até $max paradas por rota';
+  }
+
+  @override
+  String get paywallBenefitStopsHint =>
+      'Endereços repetidos contam como uma só.';
+
+  @override
+  String get paywallBenefitOptimize => 'Otimize quantas vezes precisar';
+
+  @override
+  String get paywallBenefitOptimizeHint =>
+      'Cliente mudou o horário? Reotimiza no meio da rota.';
+
+  @override
+  String paywallBenefitTrial(int days) {
+    return '$days dias grátis no seu dia real';
+  }
+
+  @override
+  String get paywallBenefitTrialHint => 'Testa com a sua rota antes de pagar.';
+
+  @override
+  String get paywallPlanName => 'Pro mensal';
+
+  @override
+  String get paywallCancelAnytime => 'Cancele na loja quando quiser';
+
+  @override
+  String get paywallPerMonth => 'por mês, após o teste';
+
+  @override
+  String paywallStartTrial(int days) {
+    return 'Começar $days dias grátis';
+  }
+
+  @override
+  String get paywallPrivacy => 'Privacidade';
+
+  @override
+  String get paywallTerms => 'Termos';
+
+  @override
+  String get paywallWelcome => 'Pronto! Você é Pro.';
+
+  @override
+  String get paywallNothingToRestore =>
+      'Nenhuma assinatura encontrada nesta conta.';
+
+  @override
+  String get paywallStoreError => 'A loja não respondeu. Tente de novo.';
+
+  @override
+  String get paywallFakeNote => 'Compra simulada (desenvolvimento)';
+
+  @override
+  String routeStopsOfLimit(int count, int limit) {
+    return '$count de $limit paradas';
+  }
+
+  @override
+  String get settingsPlanPro => 'Pro';
+
+  @override
+  String settingsPlanProUntil(String date) {
+    return 'Pro até $date';
+  }
+
+  @override
+  String settingsPlanTrialUntil(String date) {
+    return 'Teste grátis até $date';
+  }
+
+  @override
+  String get settingsSeePro => 'Ver o Pro';
+
+  @override
+  String get deleteBodyPro =>
+      'Sua assinatura Pro continua na loja: cancele no Google Play para não ser cobrado.';
+
+  @override
+  String get errorPlanLimit => 'Seu plano não permite isso.';
 }

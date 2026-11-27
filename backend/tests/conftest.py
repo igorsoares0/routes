@@ -14,6 +14,9 @@ os.environ["DATABASE_URL"] = (
     ADMIN_URL.rsplit("/", 1)[0].replace("postgresql://", "postgresql+asyncpg://") + f"/{TEST_DB}"
 )
 os.environ["HERE_API_KEY"] = ""  # garantia extra: nunca a chave real nos testes
+os.environ["REVENUECAT_API_KEY"] = ""  # nem a do RevenueCat
+os.environ["REVENUECAT_WEBHOOK_AUTH"] = ""
+os.environ["BILLING_FAKE"] = "false"  # os testes ligam quando precisam
 os.environ["AUTH_MODE"] = "dev"  # login de verdade só nos testes de auth (verificador falso)
 os.environ["CITY_HINT"] = "Testopolis, RS"
 
@@ -89,7 +92,14 @@ async def database() -> None:
 async def clean_tables(database: None) -> None:
     conn = await asyncpg.connect(os.environ["DATABASE_URL"].replace("+asyncpg", ""))
     await conn.execute(
-        "TRUNCATE users, routes, stops, route_legs, jobs, geocode_cache, geocode_log CASCADE"
+        "TRUNCATE users, routes, stops, route_legs, jobs, geocode_cache, geocode_log,"
+        " billing_events CASCADE"
+    )
+    # O usuário padrão dos testes ("dev") é Pro: os testes de regras de rota não esbarram no
+    # limite do grátis. Os testes de plano usam outro usuário (X-Dev-User), criado grátis.
+    await conn.execute(
+        """INSERT INTO users (firebase_uid, display_name, country, locale, pro_until, pro_status)
+           VALUES ('dev', 'dev', 'BR', 'pt-BR', now() + interval '10 years', 'active')"""
     )
     await conn.close()
 
@@ -110,6 +120,32 @@ class FakeStorage:
         return 0
 
 
+class FakeRevenueCat:
+    """RevenueCat falso: estado por app_user_id; `down` simula a API fora do ar."""
+
+    def __init__(self) -> None:
+        from app.infra.revenuecat import ProState
+
+        self.states: dict[str, ProState] = {}
+        self.none = ProState(None, None)
+        self.down = False
+        self.enabled = True
+        self.calls: list[str] = []
+
+    async def pro_state(self, app_user_id: str):  # type: ignore[no-untyped-def]
+        from app.core.errors import BillingUnavailable
+
+        self.calls.append(app_user_id)
+        if self.down:
+            raise BillingUnavailable("down")
+        return self.states.get(app_user_id, self.none)
+
+
+@pytest.fixture
+def fake_revenuecat() -> FakeRevenueCat:
+    return FakeRevenueCat()
+
+
 @pytest.fixture
 def fake_storage() -> FakeStorage:
     return FakeStorage()
@@ -121,7 +157,7 @@ def fake_here() -> FakeHere:
 
 
 @pytest.fixture
-async def svc(fake_here: FakeHere, fake_storage: FakeStorage):  # type: ignore[no-untyped-def]
+async def svc(fake_here: FakeHere, fake_storage: FakeStorage, fake_revenuecat: FakeRevenueCat):  # type: ignore[no-untyped-def]
     from app.services import build_services
 
     async with httpx.AsyncClient() as client:
@@ -131,6 +167,7 @@ async def svc(fake_here: FakeHere, fake_storage: FakeStorage):  # type: ignore[n
             paid_geocoder=fake_here,
             paid_suggester=fake_here,
             storage=fake_storage,  # type: ignore[arg-type]
+            revenuecat=fake_revenuecat,  # type: ignore[arg-type]
         )
 
 

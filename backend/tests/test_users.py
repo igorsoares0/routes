@@ -7,7 +7,9 @@ from app.infra import firebase
 
 
 async def test_me_defaults_and_locale_from_device(api) -> None:  # type: ignore[no-untyped-def]
-    me = (await api.get("/v1/me", headers={"Accept-Language": "es-MX,es;q=0.9"})).json()
+    me = (
+        await api.get("/v1/me", headers={"Accept-Language": "es-MX,es;q=0.9", "X-Dev-User": "novo"})
+    ).json()
     assert me["locale"] == "es" and me["country"] == "BR"
     assert me["prefs"] == {
         "units": "km", "nav_app": None, "service_time_s": 120, "proof_on_delivery": True,

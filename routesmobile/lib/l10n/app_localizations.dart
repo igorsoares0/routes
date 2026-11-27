@@ -1384,12 +1384,6 @@ abstract class AppLocalizations {
   /// **'Plano grátis'**
   String get settingsPlanFreeRow;
 
-  /// No description provided for @settingsSoon.
-  ///
-  /// In pt, this message translates to:
-  /// **'Em breve'**
-  String get settingsSoon;
-
   /// No description provided for @settingsRestore.
   ///
   /// In pt, this message translates to:
@@ -1863,6 +1857,174 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Duplicar para amanhã'**
   String get summaryDuplicate;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get commonClose;
+
+  /// No description provided for @paywallStopsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'paradas por rota'**
+  String get paywallStopsLabel;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rota do tamanho do seu dia.'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallReasonStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'O plano grátis vai até {limit} paradas por rota.'**
+  String paywallReasonStops(int limit);
+
+  /// No description provided for @paywallReasonOptimizations.
+  ///
+  /// In pt, this message translates to:
+  /// **'A otimização grátis de hoje já foi usada.'**
+  String get paywallReasonOptimizations;
+
+  /// No description provided for @paywallBenefitStops.
+  ///
+  /// In pt, this message translates to:
+  /// **'Até {max} paradas por rota'**
+  String paywallBenefitStops(int max);
+
+  /// No description provided for @paywallBenefitStopsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Endereços repetidos contam como uma só.'**
+  String get paywallBenefitStopsHint;
+
+  /// No description provided for @paywallBenefitOptimize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimize quantas vezes precisar'**
+  String get paywallBenefitOptimize;
+
+  /// No description provided for @paywallBenefitOptimizeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cliente mudou o horário? Reotimiza no meio da rota.'**
+  String get paywallBenefitOptimizeHint;
+
+  /// No description provided for @paywallBenefitTrial.
+  ///
+  /// In pt, this message translates to:
+  /// **'{days} dias grátis no seu dia real'**
+  String paywallBenefitTrial(int days);
+
+  /// No description provided for @paywallBenefitTrialHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Testa com a sua rota antes de pagar.'**
+  String get paywallBenefitTrialHint;
+
+  /// No description provided for @paywallPlanName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pro mensal'**
+  String get paywallPlanName;
+
+  /// No description provided for @paywallCancelAnytime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancele na loja quando quiser'**
+  String get paywallCancelAnytime;
+
+  /// No description provided for @paywallPerMonth.
+  ///
+  /// In pt, this message translates to:
+  /// **'por mês, após o teste'**
+  String get paywallPerMonth;
+
+  /// No description provided for @paywallStartTrial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar {days} dias grátis'**
+  String paywallStartTrial(int days);
+
+  /// No description provided for @paywallPrivacy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Privacidade'**
+  String get paywallPrivacy;
+
+  /// No description provided for @paywallTerms.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos'**
+  String get paywallTerms;
+
+  /// No description provided for @paywallWelcome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto! Você é Pro.'**
+  String get paywallWelcome;
+
+  /// No description provided for @paywallNothingToRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma assinatura encontrada nesta conta.'**
+  String get paywallNothingToRestore;
+
+  /// No description provided for @paywallStoreError.
+  ///
+  /// In pt, this message translates to:
+  /// **'A loja não respondeu. Tente de novo.'**
+  String get paywallStoreError;
+
+  /// No description provided for @paywallFakeNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra simulada (desenvolvimento)'**
+  String get paywallFakeNote;
+
+  /// No description provided for @routeStopsOfLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} de {limit} paradas'**
+  String routeStopsOfLimit(int count, int limit);
+
+  /// No description provided for @settingsPlanPro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pro'**
+  String get settingsPlanPro;
+
+  /// No description provided for @settingsPlanProUntil.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pro até {date}'**
+  String settingsPlanProUntil(String date);
+
+  /// No description provided for @settingsPlanTrialUntil.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teste grátis até {date}'**
+  String settingsPlanTrialUntil(String date);
+
+  /// No description provided for @settingsSeePro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver o Pro'**
+  String get settingsSeePro;
+
+  /// No description provided for @deleteBodyPro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua assinatura Pro continua na loja: cancele no Google Play para não ser cobrado.'**
+  String get deleteBodyPro;
+
+  /// No description provided for @errorPlanLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu plano não permite isso.'**
+  String get errorPlanLimit;
 }
 
 class _AppLocalizationsDelegate
